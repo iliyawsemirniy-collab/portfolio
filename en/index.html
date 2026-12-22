@@ -7,7 +7,7 @@
 <meta name="description" content="Video editing, 2D/3D motion graphics, sales videos, Reels and localization into 12 languages.">
 <meta property="og:title" content="Ilya — Video Editor & Motion Designer">
 <meta property="og:description" content="Video editing, 2D/3D motion graphics, sales videos, Reels and localization into 12 languages.">
-<meta property="og:image" content="../media/showreel.jpg">
+<meta property="og:image" content="../media/showreel.jpg?v=5">
 <meta name="theme-color" content="#05070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -253,7 +253,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 </div></div></nav>
 
 <header class="hero">
-  <video class="bg" src="../media/showreel_bg.mp4" poster="../media/showreel.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <video class="bg" src="../media/showreel_bg.mp4?v=5" poster="../media/showreel.jpg?v=5" autoplay muted loop playsinline preload="auto"></video>
   <div class="wrap">
     <div>
       <div class="tag"><i></i>rec · editing · 2d/3d motion · sales videos</div>
@@ -267,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 
     <div class="mon">
       <div class="scr" id="monScr">
-        <video id="reel" src="../media/showreel.mp4" poster="../media/showreel.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <video id="reel" src="../media/showreel.mp4?v=5" poster="../media/showreel.jpg?v=5" autoplay muted loop playsinline preload="auto"></video>
         <div class="top-hud">
           <span class="badge-live" id="reelLbl">CRYPTO · 2D/3D GRAPHICS</span>
           <span class="res">1080p · 30fps</span>
@@ -369,7 +369,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
   </div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=5"></script>
 <script>
 const W = window.WORKS;
 const BY_ID = Object.fromEntries(W.map(w => [w.id, w]));
@@ -416,8 +416,8 @@ function setMute(muted){
   sndWave.setAttribute('d', muted ? 'm23 9-6 6m0-6 6 6' : 'M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14');
 }
 document.getElementById('reelMute').onclick = e => { e.stopPropagation(); setMute(!reel.muted); reel.play().catch(()=>{}); };
-document.getElementById('openReelBtn').onclick = () => openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4'}, true);
-document.getElementById('reelFull').onclick = e => { e.stopPropagation(); openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4'}, true); };
+document.getElementById('openReelBtn').onclick = () => openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4?v=5'}, true);
+document.getElementById('reelFull').onclick = e => { e.stopPropagation(); openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4?v=5'}, true); };
 document.getElementById('monScr').onclick = () => { setMute(!reel.muted); reel.play().catch(()=>{}); };
 
 (function tick(){
