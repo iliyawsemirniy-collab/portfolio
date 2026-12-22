@@ -11,9 +11,9 @@ window.WORKS=[
   "title": "Крипто-разбор: 2D/3D графика на каждую мысль",
   "badge": "2D/3D",
   "dur": 64,
-  "src": "media/cb_k1.mp4",
-  "poster": "media/cb_k1.jpg",
-  "full": "media/full/cb_k1.mp4"
+  "src": "media/cb_k1.mp4?v=6",
+  "poster": "media/cb_k1.jpg?v=6",
+  "full": "media/full/cb_k1.mp4?v=6"
  },
  {
   "id": "cb_k3",
@@ -26,10 +26,10 @@ window.WORKS=[
   "niche": "крипта · 3D-графика",
   "title": "Трейдинг и риски: 3D-башня монет, стекло, хук",
   "badge": "3D",
-  "dur": 50,
-  "src": "media/cb_k3.mp4",
-  "poster": "media/cb_k3.jpg",
-  "full": "media/full/cb_k3.mp4"
+  "dur": 49,
+  "src": "media/cb_k3.mp4?v=6",
+  "poster": "media/cb_k3.jpg?v=6",
+  "full": "media/full/cb_k3.mp4?v=6"
  },
  {
   "id": "anya_zhor",
@@ -134,9 +134,9 @@ window.WORKS=[
   "title": "Лишайник на деревьях: разметка в кадре и трекинг",
   "badge": "трекинг",
   "dur": 57,
-  "src": "media/sad_z6.mp4",
-  "poster": "media/sad_z6.jpg",
-  "full": "media/full/sad_z6.mp4"
+  "src": "media/sad_z6.mp4?v=6",
+  "poster": "media/sad_z6.jpg?v=6",
+  "full": "media/full/sad_z6.mp4?v=6"
  },
  {
   "id": "lar_99",
@@ -149,9 +149,9 @@ window.WORKS=[
   "title": "Анатомия без мифов: анимированный атлас и 2 камеры",
   "badge": "атлас",
   "dur": 49,
-  "src": "media/lar_99.mp4",
-  "poster": "media/lar_99.jpg",
-  "full": "media/full/lar_99.mp4"
+  "src": "media/lar_99.mp4?v=6",
+  "poster": "media/lar_99.jpg?v=6",
+  "full": "media/full/lar_99.mp4?v=6"
  },
  {
   "id": "kochkin",

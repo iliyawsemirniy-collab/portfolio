@@ -7,7 +7,7 @@
 <meta name="description" content="Монтаж видео, 2D/3D графика на каждый смысл, продающие ролики, рилсы и переводы на 12 языков.">
 <meta property="og:title" content="Илья — монтаж и моушн-графика">
 <meta property="og:description" content="Монтаж видео, 2D/3D графика на каждый смысл, продающие ролики, рилсы и переводы на 12 языков.">
-<meta property="og:image" content="media/showreel.jpg?v=5">
+<meta property="og:image" content="media/showreel.jpg?v=6">
 <meta name="theme-color" content="#05070a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,11 +31,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 video{display:block}
 .wrap{width:min(1280px,100% - 32px);margin:0 auto}
 
-/* Subtle cinema film grain */
-.grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.055;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+/* Static subtle film grain (zero GPU animation overhead) */
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.038;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* Top scroll playhead ruler */
 .ruler-top{position:fixed;top:0;left:0;right:0;height:20px;z-index:65;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,10,.94),transparent)}
@@ -60,7 +58,7 @@ nav.top .bar{display:flex;align-items:center;gap:18px;padding:10px 14px 10px 18p
 
 /* HERO */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate;padding:112px 0 64px}
-.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:blur(32px) saturate(1.1) brightness(.36);transform:scale(1.18)}
+.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.52;pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;
   background:radial-gradient(65% 65% at 74% 42%,rgba(244,114,182,.13),transparent 60%),
              radial-gradient(55% 55% at 22% 28%,rgba(255,90,60,.11),transparent 62%),
@@ -88,10 +86,10 @@ h1 span{display:block;font-size:.58em;font-weight:700;letter-spacing:-.025em;mar
 .mon .scr{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer}
 .mon video{width:100%;height:100%;object-fit:cover}
 .mon .top-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;gap:8px}
-.mon .badge-live{font:500 10.5px var(--mono);letter-spacing:.12em;padding:6px 10px;border-radius:7px;background:rgba(5,7,10,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:var(--warm);text-transform:uppercase}
-.mon .res{font:500 10.5px var(--mono);padding:6px 9px;border-radius:7px;background:rgba(5,7,10,.72);border:1px solid rgba(255,255,255,.1);color:#c7d0db}
+.mon .badge-live{font:500 10.5px var(--mono);letter-spacing:.12em;padding:6px 10px;border-radius:7px;background:rgba(5,7,10,.84);border:1px solid rgba(255,255,255,.12);color:var(--warm);text-transform:uppercase}
+.mon .res{font:500 10.5px var(--mono);padding:6px 9px;border-radius:7px;background:rgba(5,7,10,.84);border:1px solid rgba(255,255,255,.1);color:#c7d0db}
 .mon .ctrls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.mon .pill-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(5,7,10,.76);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);font:500 11.5px var(--mono);letter-spacing:.06em;transition:.2s}
+.mon .pill-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(5,7,10,.86);border:1px solid rgba(255,255,255,.14);font:500 11.5px var(--mono);letter-spacing:.06em;transition:.2s}
 .mon .pill-btn:hover{border-color:var(--warm);color:var(--warm);background:rgba(15,20,28,.9)}
 .mon .pill-btn svg{width:14px;height:14px}
 .tline{margin-top:11px;padding:11px 12px 10px;border-radius:14px;background:rgba(7,10,15,.85);border:1px solid var(--line)}
@@ -253,24 +251,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 </div></div></nav>
 
 <header class="hero">
-  <video class="bg" src="media/showreel_bg.mp4?v=5" poster="media/showreel.jpg?v=5" autoplay muted loop playsinline preload="auto"></video>
+  <video class="bg" src="media/showreel_bg.mp4?v=6" poster="media/showreel.jpg?v=6" autoplay muted loop playsinline preload="auto"></video>
   <div class="wrap">
     <div>
       <div class="tag"><i></i>rec · монтаж · 2d/3d графика · продающие ролики</div>
       <h1>Илья<span>монтаж & моушн</span></h1>
       <p class="lead"><b>4,5 года в монтаже.</b> 2D/3D графика под каждый смысл, продающие ролики, говорящие головы, премиум-рилсы, подкасты и переводы на 12 языков. Монтаж, который <b>досматривают до конца</b>.</p>
       <div class="cta">
-        <button class="btn hot" id="openReelBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>Шоурил со звуком · 0:36</button>
+        <button class="btn hot" id="openReelBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>Шоурил со звуком · 0:35</button>
         <a class="btn tg" href="https://t.me/Ilushkaxr?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%98%D0%BB%D1%8C%D1%8F%21%20%F0%9F%91%8B%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0.%20%D0%9E%D0%BF%D0%B8%D1%88%D1%83%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D0%B8%20%D1%81%D0%BA%D0%B8%D0%BD%D1%83%20%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B5%D1%88%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8%3F" target="_blank" rel="noopener">Узнать стоимость ↗</a>
       </div>
     </div>
 
     <div class="mon">
       <div class="scr" id="monScr">
-        <video id="reel" src="media/showreel.mp4?v=5" poster="media/showreel.jpg?v=5" autoplay muted loop playsinline preload="auto"></video>
+        <video id="reel" src="media/showreel.mp4?v=6" poster="media/showreel.jpg?v=6" autoplay muted loop playsinline preload="auto"></video>
         <div class="top-hud">
           <span class="badge-live" id="reelLbl">КРИПТА · 2D/3D ГРАФИКА</span>
-          <span class="res">1080p · 30fps</span>
+          <span class="res">1080p · 25fps</span>
         </div>
         <div class="ctrls">
           <button class="pill-btn" id="reelMute" type="button">
@@ -281,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
         </div>
       </div>
       <div class="tline">
-        <div class="hdr"><span>SHOWREEL_2026.drp</span><b id="tlTc">00:00 / 00:36</b></div>
+        <div class="hdr"><span>SHOWREEL_2026.drp</span><b id="tlTc">00:00 / 00:35</b></div>
         <div class="lane-wrap">
           <div class="lane" id="laneV"></div>
           <div class="lane a" id="laneA"></div>
@@ -369,11 +367,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
   </div>
 </div>
 
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 const W = window.WORKS;
 const BY_ID = Object.fromEntries(W.map(w => [w.id, w]));
-const CHAPTERS = [{"t0": 0, "t1": 10, "c": "#ff5a3c", "name": "Крипта · 2D/3D", "lbl": "КРИПТА · 2D/3D ГРАФИКА"}, {"t0": 10, "t1": 16, "c": "#ffb37a", "name": "3D · Blender", "lbl": "3D-СЦЕНЫ · BLENDER"}, {"t0": 16, "t1": 22, "c": "#f472b6", "name": "Инфографика", "lbl": "МЕДИЦИНА · ИНФОГРАФИКА"}, {"t0": 22, "t1": 27, "c": "#6ee7b7", "name": "Светлый 3D", "lbl": "СВЕТЛЫЙ 3D-МОУШН И UI"}, {"t0": 27, "t1": 32, "c": "#7aa8ff", "name": "Атлас", "lbl": "АТЛАС И ТРЕКИНГ В КАДРЕ"}, {"t0": 32, "t1": 36, "c": "#c084fc", "name": "Продающие", "lbl": "МИНИМАЛИЗМ И ПРОДАЮЩИЕ"}];
+const CHAPTERS = [{"t0": 0, "t1": 7, "c": "#ff5a3c", "name": "Крипта · 2D/3D", "lbl": "КРИПТА · 2D/3D ГРАФИКА"}, {"t0": 7, "t1": 13, "c": "#ffb37a", "name": "3D-сцены", "lbl": "3D-СЦЕНЫ · BLENDER"}, {"t0": 13, "t1": 19, "c": "#f472b6", "name": "3D-рилсы", "lbl": "ТЁМНЫЕ 3D-РИЛСЫ"}, {"t0": 19, "t1": 25, "c": "#6ee7b7", "name": "Атлас", "lbl": "АТЛАС · 2 КАМЕРЫ"}, {"t0": 25, "t1": 31, "c": "#7aa8ff", "name": "Трекинг", "lbl": "ТРЕКИНГ В КАДРЕ"}, {"t0": 31, "t1": 35, "c": "#c084fc", "name": "Финал 3D", "lbl": "ФИНАЛ · 3D-СЦЕНА"}];
 const STYLES = [{"id": "cb_k1", "poster": "media/cb_k1.jpg", "tag": "2D/3D · KEYNOTE", "title": "Тёмный тех-люкс и 3D-сцены", "desc": "Графики, интерфейсы, 3D-предметы из Blender и плотная типографика на каждое слово."}, {"id": "anya_r_a1", "poster": "media/anya_r_a1.jpg", "tag": "9:16 · PREMIUM DARK", "title": "Премиум-рилсы в тёмном стиле", "desc": "Предмет-герой на весь экран, глубокий чёрный с розовым светом и чистые субтитры."}, {"id": "club_3d", "poster": "media/club_3d.jpg", "tag": "LIGHT 3D · UI MOTION", "title": "Светлый 3D и графика для курсов", "desc": "Воздушная вёрстка, анимированные цифры, сплиты со спикером и схемы для курсов."}, {"id": "sad_z6", "poster": "media/sad_z6.jpg", "tag": "TRACKING · ATLAS", "title": "Трекинг в кадре и авторский атлас", "desc": "Выноски с привязкой к движению, научные разрезы и авторские иллюстрации без шаблонов."}];
 const TABS = [{"k": "all", "n": "Все"}, {"k": "gfx", "n": "Графика и 3D"}, {"k": "conv", "n": "Продающие ролики"}, {"k": "reels", "n": "Рилсы"}, {"k": "head", "n": "Говорящая голова"}, {"k": "course", "n": "Курсы"}, {"k": "podcast", "n": "Подкасты"}, {"k": "translate", "n": "Переводы"}];
 const SPEAKERS = [["chernonog", "Станислав Черноног", "Спикер"], ["lebedeva", "Диляра Лебедева", "Гость подкаста"], ["tolstyakov", "Дмитрий Толстяков", "Гость подкаста"], ["shamil", "Шамиль Ахмадуллин", "Спикер"], ["terushkin", "Роман Терушкин", "Спикер"], ["ero", "Татьяна Бисэри", "Спикер"], ["larisa", "Лариса Семенова", "Спикер"], ["kochkin", "Павел Кочкин", "Спикер"], ["masgutov", "Руслан Масгутов", "Гость подкаста"], ["sad", "Дмитрий Звонка", "Спикер"], ["gvalov", "Артём Гвалов", "Спикер"], ["anya", "Анна Русанова", "Спикер"], ["rft", "RFT", "Подкаст"], ["infocast", "ИНФОКАСТ", "Подкаст"]];
@@ -416,17 +414,26 @@ function setMute(muted){
   sndWave.setAttribute('d', muted ? 'm23 9-6 6m0-6 6 6' : 'M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14');
 }
 document.getElementById('reelMute').onclick = e => { e.stopPropagation(); setMute(!reel.muted); reel.play().catch(()=>{}); };
-document.getElementById('openReelBtn').onclick = () => openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4?v=5'}, true);
-document.getElementById('reelFull').onclick = e => { e.stopPropagation(); openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4?v=5'}, true); };
+document.getElementById('openReelBtn').onclick = () => openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4?v=6'}, true);
+document.getElementById('reelFull').onclick = e => { e.stopPropagation(); openModal({title:'Showreel 2026', kind:'head', full:PFX+'media/showreel.mp4?v=6'}, true); };
 document.getElementById('monScr').onclick = () => { setMute(!reel.muted); reel.play().catch(()=>{}); };
 
+let lastCi = -1, lastSec = -1;
+const laneWrap = laneV.parentElement;
 (function tick(){
-  const dur = reel.duration || 36, cur = reel.currentTime || 0;
-  tlHead.style.left = Math.min(100, (cur/dur)*100) + '%';
-  tlTc.textContent = `0${fmt(cur)} / 0${fmt(dur)}`;
-  let ci = CHAPTERS.findIndex(c => cur >= c.t0 && cur < c.t1); if(ci < 0) ci = CHAPTERS.length - 1;
-  reelLbl.textContent = CHAPTERS[ci].lbl;
-  [...laneV.children].forEach((el, i) => el.classList.toggle('on', i === ci));
+  if (!reel.paused){
+    const dur = reel.duration || 35, cur = reel.currentTime || 0;
+    const w = laneWrap.clientWidth || 1;
+    tlHead.style.transform = `translate3d(${(Math.min(1, cur/dur)*w).toFixed(1)}px,0,0)`;
+    const sec = Math.floor(cur);
+    if (sec !== lastSec){ lastSec = sec; tlTc.textContent = `0${fmt(cur)} / 0${fmt(dur)}`; }
+    let ci = CHAPTERS.findIndex(c => cur >= c.t0 && cur < c.t1); if(ci < 0) ci = CHAPTERS.length - 1;
+    if (ci !== lastCi){
+      lastCi = ci;
+      reelLbl.textContent = CHAPTERS[ci].lbl;
+      [...laneV.children].forEach((el, i) => el.classList.toggle('on', i === ci));
+    }
+  }
   requestAnimationFrame(tick);
 })();
 
