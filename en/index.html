@@ -2,15 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ILYA · Video Editing & 3D Motion</title>
 <meta name="description" content="High-end video editing, custom 2D/3D motion graphics, sales videos, dark luxury Reels and 12-language localization.">
 <meta property="og:title" content="ILYA · Video Editing & 3D Motion">
 <meta property="og:description" content="High-end video editing, custom 2D/3D motion graphics, sales videos, dark luxury Reels and 12-language localization.">
 <meta property="og:image" content="https://iliyawsemirniy-collab.github.io/portfolio/media/showreel.jpg?v=11">
 <meta name="theme-color" content="#06040f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305040d'/%3E%3Cpolygon points='16,7 25,23 7,23' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -38,7 +36,6 @@ video,img,svg{display:block}
 .scroll-beam{position:fixed;top:0;left:0;height:2px;width:0;z-index:80;pointer-events:none;
   background:linear-gradient(90deg,var(--gold),var(--amber),var(--rose));box-shadow:0 0 14px var(--gold)}
 
-/* Ambient Deep-Space Starfield + Scroll Warp + Meteors + Stardust Cursor Trail */
 #spaceCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .grain{position:fixed;inset:0;z-index:75;pointer-events:none;opacity:.024;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -62,11 +59,12 @@ video,img,svg{display:block}
 .on-dot:hover i{background:var(--gold);border-color:var(--gold);transform:scale(1.2)}
 .on-dot.on i{background:var(--gold);border-color:#fff;box-shadow:0 0 14px var(--gold),0 0 0 4px rgba(255,208,147,.18);transform:scale(1.18)}
 
-/* TOP NAVIGATION */
-nav.top{position:fixed;top:0;left:0;right:0;z-index:70;padding-top:env(safe-area-inset-top);
-  transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
-nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
-  border-bottom-color:rgba(255,255,255,.08)}
+/* TOP NAVIGATION (with solid top bleed shield so iOS 26 never leaks content above bar!) */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:70;
+  transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.92);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom-color:rgba(255,255,255,.09)}
+nav.top.scrolled::before,nav.top.menu-open::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:var(--bg);pointer-events:none}
 .nav-in{width:min(1320px,100% - 40px);margin:0 auto;height:74px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .nav-grp{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:700;letter-spacing:.03em;color:rgba(246,247,253,.8)}
 .nav-grp.r{justify-content:flex-end;gap:24px}
@@ -82,33 +80,31 @@ nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:b
   border:1px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.04);transition:all .25s;white-space:nowrap}
 .nav-contact:hover{background:#fff;color:#06040f;border-color:#fff;box-shadow:0 0 28px rgba(255,208,147,.4)}
 
-/* Mobile Burger & Cosmic Drawer Menu (Hidden on Desktop!) */
-.nav-burger{display:none;width:40px;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.04);place-items:center;position:relative;transition:border-color .2s,background .2s}
+/* Mobile Burger & Cosmic Drawer Menu (Hidden on Desktop) */
+.nav-burger{display:none;width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.05);place-items:center;position:relative;transition:border-color .2s,background .2s}
 .nav-burger:active{transform:scale(.94)}
-.nav-burger i{position:absolute;width:18px;height:1.8px;background:#fff;border-radius:2px;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.nav-burger i{position:absolute;width:17px;height:1.8px;background:#fff;border-radius:2px;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .nav-burger i:first-child{transform:translateY(-4px)}
 .nav-burger i:last-child{transform:translateY(4px)}
-.nav-burger[aria-expanded=true]{border-color:var(--gold);background:rgba(255,208,147,.12)}
+.nav-burger[aria-expanded=true]{border-color:var(--gold);background:rgba(255,208,147,.14)}
 .nav-burger[aria-expanded=true] i:first-child{transform:rotate(45deg);background:var(--gold)}
 .nav-burger[aria-expanded=true] i:last-child{transform:rotate(-45deg);background:var(--gold)}
 
 .mob-drawer{position:fixed;inset:0;z-index:66;display:flex;flex-direction:column;justify-content:space-between;
-  padding:calc(82px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));
-  background:radial-gradient(85% 60% at 80% 15%,rgba(244,114,182,.18),rgba(129,140,248,.10) 45%,rgba(6,4,15,.97) 78%),rgba(6,4,15,.96);
-  backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
-  opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .28s ease,transform .32s cubic-bezier(.16,1,.3,1);overflow-y:auto}
+  padding:72px 20px 24px;overscroll-behavior:contain;
+  background:radial-gradient(85% 60% at 80% 15%,rgba(244,114,182,.18),rgba(129,140,248,.10) 45%,rgba(6,4,15,.98) 78%),rgba(6,4,15,.97);
+  opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .24s ease,transform .28s cubic-bezier(.16,1,.3,1);overflow-y:auto}
 .mob-drawer.on{opacity:1;pointer-events:auto;transform:none}
-.md-links{display:flex;flex-direction:column;gap:4px}
-.md-lnk{display:flex;align-items:baseline;justify-content:space-between;padding:13px 6px;border-bottom:1px solid rgba(255,255,255,.08);
-  transition:color .2s,padding-left .2s}
-.md-lnk:active{color:var(--gold);padding-left:6px}
-.md-lnk .md-t{font-weight:900;font-size:25px;letter-spacing:-.02em}
+.md-links{display:flex;flex-direction:column;gap:2px}
+.md-lnk{display:flex;align-items:baseline;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.md-lnk:active{color:var(--gold)}
+.md-lnk .md-t{font-weight:900;font-size:23px;letter-spacing:-.02em}
 .md-lnk .md-n{font:500 11px var(--mono);color:var(--gold);letter-spacing:.14em}
 .md-lnk.rose .md-t{color:#fbcfe8}
 .md-lnk.rose .md-n{color:var(--rose)}
-.md-foot{display:flex;flex-direction:column;gap:14px;padding-top:24px}
-.md-cta{width:100%;height:50px;border-radius:6px;background:#fff;color:#06040f;font:700 15px var(--disp);
+.md-foot{display:flex;flex-direction:column;gap:12px;padding-top:20px}
+.md-cta{width:100%;height:48px;border-radius:6px;background:#fff;color:#06040f;font:700 15px var(--disp);
   display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 16px 40px -10px rgba(255,190,130,.55)}
 .md-cta:active{transform:scale(.98);background:var(--gold)}
 .md-meta{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--mono);color:var(--dim)}
@@ -117,7 +113,7 @@ nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:b
 /* =========================================================================
    HERO — INTERSTELLAR 3D RAYMARCHED BLACK HOLE «GARGANTUA»
    ========================================================================= */
-.hero{position:relative;height:100svh;min-height:660px;max-height:1100px;overflow:hidden;z-index:2;isolation:isolate;
+.hero{position:relative;height:100svh;height:100dvh;min-height:560px;max-height:1100px;overflow:hidden;z-index:2;isolation:isolate;
   display:flex;flex-direction:column;justify-content:space-between;align-items:center}
 #heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -148,7 +144,7 @@ nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:b
 @keyframes pulseBeam{0%,100%{opacity:.35;transform:scaleY(.72)}50%{opacity:1;transform:scaleY(1)}}
 
 /* =========================================================================
-   ANIMATED 3D PLANET WIDGET SYSTEM (Filters + Scroll-Fade Cue on Mobile)
+   ANIMATED 3D PLANET WIDGET SYSTEM
    ========================================================================= */
 .dock-shell{position:relative;margin-top:24px}
 .planet-dock{position:relative;display:flex;align-items:flex-start;gap:14px;padding:14px 6px 6px;overflow-x:auto;scrollbar-width:none;max-width:100%;
@@ -158,7 +154,6 @@ nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:b
   background:linear-gradient(90deg,transparent,rgba(255,208,147,.22) 15%,rgba(244,114,182,.26) 50%,rgba(129,140,248,.22) 85%,transparent);pointer-events:none}
 .planet-dock.rose::before{background:linear-gradient(90deg,transparent,rgba(244,114,182,.32) 20%,rgba(255,208,147,.25) 80%,transparent)}
 
-/* Dynamic horizontal scroll-fade cue on narrow screens */
 .dock-shell::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;pointer-events:none;z-index:4;
   background:linear-gradient(90deg,rgba(6,4,15,0),rgba(6,4,15,.94) 85%);opacity:0;transition:opacity .25s}
 .dock-shell.has-r::after{opacity:1}
@@ -172,7 +167,7 @@ nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:b
 
 .p-btn{--pg:var(--gold);position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;
   padding:8px 13px 10px;border-radius:14px;border:1px solid transparent;background:transparent;
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s;flex:none;min-width:108px;cursor:pointer;scroll-snap-align:center}
+  transition:transform .25s,background .25s,border-color .25s;flex:none;min-width:108px;cursor:pointer;scroll-snap-align:center}
 .p-btn:hover{transform:translateY(-4px);background:rgba(255,255,255,.03)}
 .p-btn:active{transform:scale(.95)}
 .p-btn[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
@@ -231,8 +226,8 @@ nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.86);backdrop-filter:b
    SECTIONS
    ========================================================================= */
 main{position:relative;z-index:2}
-section{padding:112px 0 0;position:relative;scroll-margin-top:24px}
-#works,#morphSec{scroll-margin-top:80px}
+section{padding:112px 0 0;position:relative;scroll-margin-top:20px}
+#works,#morphSec{scroll-margin-top:76px}
 .kick{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:inline-flex;align-items:center;gap:12px}
 .kick.rose{color:var(--rose)}
 .kick::before{content:"";width:22px;height:1px;background:currentColor;opacity:.75}
@@ -260,7 +255,13 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 @keyframes rec{50%{opacity:.25}}
 .mon-top .res{font:500 10.5px var(--mono);color:#9aa5bf;flex:none}
 .mon .scr{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer}
-.mon video{width:100%;height:100%;object-fit:cover}
+.mon .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.mon .scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .3s}
+.mon .scr.vplay video{opacity:1}
+.mon .scr-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(6,4,15,.22);transition:opacity .25s}
+.mon .scr.vplay .scr-play{opacity:0;pointer-events:none}
+.mon .scr-play i{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);color:#06040f;display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.65)}
+.mon .scr-play svg{width:19px;height:19px;margin-left:3px}
 .tline{margin-top:11px;padding:11px 12px 10px;border-radius:11px;background:rgba(6,4,15,.92);border:1px solid var(--line)}
 .tline .hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
 .tline .hdr-l{display:flex;align-items:center;gap:10px;font:500 10.5px var(--mono);color:var(--mute)}
@@ -292,7 +293,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .stat small{display:block;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--mute);margin-bottom:8px}
 .stat b{display:block;font-weight:900;font-size:clamp(24px,2.5vw,34px);letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
 
-/* LEVEL 02 — STICKY 4 VISUAL WORLDS (Desktop sticky rail + Mobile compact 1-screen switcher!) */
+/* LEVEL 02 — 4 VISUAL WORLDS */
 .worlds-scroll{position:relative;height:200vh;margin-top:40px}
 .worlds-sticky{position:sticky;top:96px;display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;align-items:center}
 .w-rail{border-radius:16px;background:rgba(13,9,32,.86);backdrop-filter:blur(12px);border:1px solid var(--line);
@@ -314,7 +315,6 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .w-item.on .wi-chips{display:flex}
 .w-item .wi-chips span,.w-mob-detail .wi-chips span{font:500 10px var(--mono);padding:4px 8px;border-radius:4px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#e2e8f5}
 
-/* Mobile-only compact 2x2 switcher + active info panel (hidden on desktop!) */
 .w-mob-tabs{display:none;grid-template-columns:1fr 1fr;gap:8px}
 .wm-tab{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:10px;text-align:left;
   background:rgba(13,9,32,.86);border:1px solid var(--line);transition:all .22s}
@@ -341,7 +341,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .vf-bar .vf-l i{width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);flex:none}
 .vf-bar .vf-r{color:#c8d2e6;flex:none}
 .vf-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#04030c}
-.vf-slide{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
+.vf-slide{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
 .vf-slide.on{opacity:1;transform:scale(1)}
 .vf-slide img{width:100%;height:100%;object-fit:cover}
 .vf-foot{padding:13px 18px;background:rgba(8,6,20,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -350,7 +350,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .vf-box:hover .vf-go{background:var(--gold);color:#06040f}
 
 /* =========================================================================
-   LEVEL 03 — 16:9 CARDS (0.0% CROP!)
+   LEVEL 03 — 16:9 CARDS (0% CROP, POSTER ALWAYS SAFE UNDER VIDEO!)
    ========================================================================= */
 .hgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start;margin-top:26px}
 .card{--mx:50%;--my:50%;position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;
@@ -367,10 +367,10 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .card.s12{grid-column:span 12;max-width:860px;width:100%;margin:0 auto}
 
 .card-media{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#04030a}
-.card-media img,.card-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.card-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .32s}
 .card:hover .card-media img{transform:scale(1.02)}
-.card-media video{opacity:0}
-.card.play .card-media video{opacity:1}.card.play .card-media img{opacity:0}
+.card.play .card-media video{opacity:1}
 .play-hover{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3;
   background:rgba(6,4,15,.16);opacity:0;transition:opacity .25s}
 .card:hover .play-hover{opacity:1}
@@ -378,10 +378,9 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
   display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.65);transform:scale(.88);transition:transform .25s}
 .card:hover .play-hover i{transform:scale(1)}
 .play-hover svg{width:18px;height:18px;margin-left:3px}
-/* Subtle corner play indicator shown ONLY on touch devices so users know cards are clickable videos */
-.touch-play{display:none;position:absolute;right:10px;bottom:10px;z-index:3;width:30px;height:30px;border-radius:50%;
-  background:rgba(6,4,15,.68);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.32);color:#fff;
-  place-items:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.touch-play{display:none;position:absolute;right:10px;bottom:10px;z-index:3;width:32px;height:32px;border-radius:50%;
+  background:rgba(6,4,15,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.36);color:#fff;
+  place-items:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.55)}
 .touch-play svg{width:11px;height:11px;margin-left:2px}
 
 .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;background:var(--card);border-top:1px solid rgba(255,255,255,.06);flex:1}
@@ -420,8 +419,9 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 
 /* =========================================================================
    LEVEL 05 — 9:16 3D ORBITAL REELS AROUND ROTATING ROSE WEBGL PLANET
+   Desktop: sticky 280vh scroll orbit. Mobile: ZERO scroll-trap, clean 1-screen swipeable stage!
    ========================================================================= */
-.ver-sec{padding-top:84px;position:relative}
+.ver-sec{padding-top:84px;position:relative;overflow-x:clip}
 .ver-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px}
 .mode-sw{display:inline-flex;gap:4px;padding:4px;border-radius:8px;background:rgba(15,10,36,.84);border:1px solid rgba(244,114,182,.26)}
 .mode-sw button{font:700 12.5px var(--disp);padding:8px 15px;border-radius:5px;color:var(--dim);transition:.22s;white-space:nowrap}
@@ -431,7 +431,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .orbit-scroll{position:relative;height:280vh;margin-top:14px}
 .orbit-sticky{position:sticky;top:74px;height:calc(100svh - 74px);min-height:610px;max-height:860px;
   display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;padding:12px 0 18px}
-.orbit-arena{position:relative;width:100%;flex:1;display:grid;place-items:center;cursor:grab;user-select:none;touch-action:pan-y}
+.orbit-arena{position:relative;width:100%;flex:1;display:grid;place-items:center;cursor:grab;user-select:none;touch-action:pan-y;overflow:hidden}
 .orbit-arena:active{cursor:grabbing}
 
 .orbit-track{position:absolute;width:min(1120px,94vw);height:250px;border-radius:50%;
@@ -441,25 +441,32 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
   border:1px dashed rgba(255,208,147,.2);transform:translateY(38px) rotate(-4deg);pointer-events:none;z-index:10}
 
 .orbit-planet-box{position:absolute;width:clamp(250px,30vw,420px);aspect-ratio:1;z-index:50;pointer-events:none;
-  transform:translateY(-64px);display:grid;place-items:center;filter:drop-shadow(0 0 72px rgba(244,114,182,.42))}
+  transform:translateY(-64px);display:grid;place-items:center;filter:drop-shadow(0 0 64px rgba(244,114,182,.38))}
 #reelsPlanetGL{width:100%;height:100%}
 
+/* Pure GPU compositor depth shading (::after opacity instead of slow iOS filter:brightness!) */
 .orb-card{position:absolute;left:50%;top:50%;width:clamp(158px,15.5vw,210px);border-radius:16px;overflow:hidden;
   background:#0a0717;border:1.5px solid rgba(244,114,182,.32);cursor:pointer;
-  will-change:transform,filter;transition:border-color .28s,box-shadow .28s}
+  will-change:transform,opacity;transition:border-color .28s,box-shadow .28s}
+.orb-card::after{content:"";position:absolute;inset:0;z-index:4;background:#06040f;opacity:var(--dim,0);pointer-events:none}
 .orb-card.front{border-color:rgba(244,114,182,.92);
-  box-shadow:0 36px 90px -16px rgba(0,0,0,.96),0 0 58px -10px rgba(244,114,182,.65)}
+  box-shadow:0 30px 76px -16px rgba(0,0,0,.95),0 0 50px -12px rgba(244,114,182,.6)}
 .orb-card .orb-media{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#04030a}
-.orb-card img,.orb-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.orb-card video{opacity:0}
-.orb-card.play video{opacity:1}.orb-card.play img{opacity:0}
-.orb-card .orb-play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;background:rgba(6,4,15,.15)}
+.orb-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.orb-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .32s}
+.orb-card.play video{opacity:1}
+.orb-card .orb-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .25s;background:rgba(6,4,15,.15)}
 .orb-card.front:hover .orb-play{opacity:1}
 .orb-card .orb-play i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:#06040f;display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.7)}
 .orb-card .orb-play svg{width:18px;height:18px;margin-left:3px}
 
+/* Pagination dots for instant mobile Reel switching */
+.orb-dots{display:none;justify-content:center;align-items:center;gap:7px;padding:6px 0 8px;position:relative;z-index:98}
+.orb-dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.22);transition:all .24s;padding:0}
+.orb-dot.on{width:22px;background:linear-gradient(90deg,var(--rose),var(--gold));box-shadow:0 0 12px rgba(244,114,182,.7)}
+
 .orbit-hud{position:relative;z-index:98;width:min(820px,100% - 24px);padding:14px 18px;border-radius:14px;
-  background:rgba(12,8,28,.88);backdrop-filter:blur(16px);border:1px solid rgba(244,114,182,.28);
+  background:rgba(12,8,28,.9);backdrop-filter:blur(16px);border:1px solid rgba(244,114,182,.28);
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   box-shadow:0 24px 64px rgba(0,0,0,.75)}
 .oh-info{min-width:0;flex:1}
@@ -467,7 +474,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .oh-meta b{color:var(--gold);font-weight:500}
 .oh-title{font-weight:900;font-size:clamp(15px,1.4vw,19px);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oh-ctrl{display:flex;align-items:center;gap:8px;flex:none}
-.oh-arr{width:36px;height:36px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+.oh-arr{width:36px;height:36px;border-radius:8px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
   display:grid;place-items:center;font-size:15px;color:#fff;transition:.2s}
 .oh-arr:hover{border-color:var(--rose);color:var(--rose);background:rgba(244,114,182,.12)}
 .oh-arr:active{transform:scale(.93)}
@@ -476,6 +483,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .oh-play:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .oh-play:active{transform:scale(.97)}
 .orb-hint-tag{font:500 10px var(--mono);letter-spacing:.18em;color:rgba(249,168,212,.68);margin-top:8px;text-align:center}
+.orb-hint-mob{display:none}
 
 .vgrid{display:none;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;z-index:2;margin-top:24px}
 .vgrid.show{display:grid}
@@ -541,15 +549,15 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .btn-big:active{transform:scale(.97)}
 
 footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px solid var(--line);
-  padding:24px 0 calc(28px + env(safe-area-inset-bottom));color:var(--mute);font:500 12px var(--mono)}
+  padding:24px 0 28px;color:var(--mute);font:500 12px var(--mono)}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-/* MODAL CINEMA */
-.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,4,13,.95);backdrop-filter:blur(14px);
-  padding:16px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+/* MODAL CINEMA (Native iOS-safe, poster + loading ring, 100dvh!) */
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,4,13,.96);backdrop-filter:blur(12px);
+  padding:14px;overscroll-behavior:contain;overflow-y:auto}
 .modal.on{display:grid}
-.mpanel{width:min(1140px,100%,calc((100svh - 110px) * 16 / 9));background:rgba(12,9,28,.98);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.95)}
-.mpanel.v{width:min(430px,100%,calc((100svh - 108px) * 9 / 16))}
+.mpanel{width:min(1140px,100%,calc((100svh - 110px) * 16 / 9));background:rgba(12,9,28,.99);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.95)}
+.mpanel.v{width:min(430px,100%,calc((100dvh - 96px) * 9 / 16))}
 .mhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:#ccd4e4}
 .mhead .dot{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);flex:none}
 .mhead .mt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
@@ -559,7 +567,9 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
 .mbtn:active{transform:scale(.94)}
 .frame{position:relative;background:#000;aspect-ratio:16/9}
 .mpanel.v .frame{aspect-ratio:9/16;width:100%}
-.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2}
+.m-spin{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.m-spin::after{content:"";width:32px;height:32px;border-radius:50%;border:2.5px solid rgba(255,255,255,.18);border-top-color:var(--gold);animation:spin .8s linear infinite}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -578,45 +588,60 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .orb-nav{display:none}
 }
 @media (max-width:1020px){
-  .deck-grid{grid-template-columns:1fr;gap:30px}
-  .worlds-scroll{height:auto;margin-top:24px}
+  .deck-grid{grid-template-columns:1fr;gap:28px}
+  .worlds-scroll{height:auto;margin-top:22px}
   .worlds-sticky{position:static;grid-template-columns:1fr;gap:12px}
   .w-rail{display:none}
   .w-mob-tabs{display:grid}
   .w-mob-detail{display:block}
-  .morph-grid{grid-template-columns:1fr;text-align:center;justify-items:center;gap:22px}
+  .morph-grid{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}
   .morph-side.r{text-align:center;align-items:center}
   .stats{grid-template-columns:1fr 1fr}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .speakers{grid-template-columns:repeat(4,1fr)}
+
+  /* ZERO STICKY SCROLL-TRAP ON MOBILE/TABLET! Clean 1-screen swipeable 3D Orbit! */
+  .orbit-scroll{height:auto;margin-top:6px}
+  .orbit-sticky{position:static;height:auto;min-height:0;max-height:none;padding:0;overflow:visible}
+  .orbit-arena{height:396px;flex:none;width:100%;overflow:visible}
+  .orbit-planet-box{width:238px;transform:translateY(-92px)}
+  .orbit-track{height:164px;transform:translateY(32px) rotate(-4deg)}
+  .orbit-track-2{height:124px;transform:translateY(32px) rotate(-4deg)}
+  .orb-card{width:162px;border-radius:14px}
+  .orb-dots{display:flex}
+  .orb-hint-desk{display:none}
+  .orb-hint-mob{display:block}
 }
 @media (max-width:760px){
   .hide-mob{display:none}
   .wrap{width:calc(100% - 28px)}
-  .nav-in{width:calc(100% - 28px);height:62px;grid-template-columns:auto 1fr}
+  .nav-in{width:calc(100% - 28px);height:54px;grid-template-columns:auto 1fr}
   .nav-grp.l{display:none}
-  .nav-grp.r{gap:10px}
+  .nav-grp.r{gap:9px}
   .nav-grp.r a:not(.lang-sw):not(.nav-contact){display:none}
-  .nav-mark{justify-self:start;width:34px;height:34px}
-  .nav-contact{padding:8px 14px;font-size:12px}
+  .nav-mark{justify-self:start;width:32px;height:32px}
+  .nav-mark svg{width:19px;height:19px}
+  .lang-sw{padding:4px 7px;font-size:10.5px}
+  .nav-contact{padding:7px 13px;font-size:12px}
   .nav-burger{display:grid}
 
-  .hero{min-height:580px}
-  .hero-title-wrap{margin-top:clamp(74px,11svh,98px)}
-  .hero-title{font-size:clamp(46px,13.8vw,72px);letter-spacing:.22em;text-indent:.22em}
-  .hero-sub{margin-top:10px;font-size:clamp(10px,2.85vw,12.5px);letter-spacing:.18em;text-indent:.18em}
-  .hero-bottom{gap:14px;padding:0 18px calc(22px + env(safe-area-inset-bottom));width:100%}
-  .hero-ctas{flex-direction:column;width:min(330px,100%);gap:10px}
-  .hero-ctas .btn-solid,.hero-ctas .btn-ghost{width:100%;min-height:48px;padding:13px 18px;font-size:14px}
-  .scroll-cue i{height:22px}
+  .hero{min-height:540px}
+  .hero-title-wrap{margin-top:clamp(60px,9svh,84px)}
+  .hero-title{font-size:clamp(44px,13.4vw,68px);letter-spacing:.22em;text-indent:.22em}
+  .hero-sub{margin-top:9px;font-size:clamp(10px,2.8vw,12.5px);letter-spacing:.18em;text-indent:.18em}
+  .hero-bottom{gap:11px;padding:0 18px 16px;width:100%}
+  .hero-ctas{flex-direction:column;width:min(330px,100%);gap:9px}
+  .hero-ctas .btn-solid,.hero-ctas .btn-ghost{width:100%;min-height:46px;padding:12px 18px;font-size:14px}
+  .scroll-cue{gap:5px;font-size:9.5px}
+  .scroll-cue i{height:16px}
 
-  section{padding-top:78px;scroll-margin-top:2px}
-  .deck-sec{padding-top:72px}
-  h2{font-size:clamp(28px,7.8vw,40px)}
+  section{padding-top:68px;scroll-margin-top:4px}
+  .deck-sec{padding-top:62px}
+  h2{font-size:clamp(28px,7.8vw,38px)}
   .h-rule{margin:14px 0 16px}
   .sub,.deck-copy p{font-size:15px}
-  .deck-actions{margin-top:20px}
+  .deck-actions{margin-top:18px}
   .deck-actions .btn-solid{width:100%;min-height:46px}
 
   .mon{padding:7px;border-radius:14px}
@@ -630,8 +655,8 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .lane{height:34px}
   .mon-foot{gap:5px}
   .sw-pill{font-size:9.5px;padding:3px 7px}
-  .stats{margin-top:34px}
-  .stat{padding:16px}
+  .stats{margin-top:30px}
+  .stat{padding:15px}
   .stat b{font-size:clamp(21px,6vw,27px)}
 
   .vf-bar{padding:9px 11px;font-size:9px;letter-spacing:.05em}
@@ -639,7 +664,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .vf-hint{font-size:10px;line-height:1.25}
   .vf-go{padding:8px 12px;font-size:11.5px}
 
-  .dock-shell{margin-top:18px}
+  .dock-shell{margin-top:16px}
   .planet-dock{gap:6px;padding:10px 2px 8px}
   .planet-dock::before{top:32px;left:12px;right:12px}
   .p-btn{min-width:84px;padding:6px 6px 8px;gap:7px}
@@ -649,9 +674,8 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .p-lbl{font-size:11px}
   .p-lbl sup{font-size:9px}
 
-  /* Fit ALL 4 Reels planets cleanly in 1 row with ZERO clipping even on 360px! */
-  #verTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible;padding:10px 0 6px}
-  #verTabs .p-btn{min-width:0;width:100%;padding:6px 2px 8px}
+  #verTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible;padding:8px 0 4px}
+  #verTabs .p-btn{min-width:0;width:100%;padding:5px 2px 7px}
   #verTabs .p-lbl{font-size:10.5px;letter-spacing:-.01em}
   #verDockShell::before,#verDockShell::after,#verDockShell .dock-arrow{display:none}
 
@@ -660,23 +684,20 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .card-body{padding:12px 14px 14px}
   .card.s6 .card-title,.card.s12 .card-title,.card-title{font-size:15.5px;font-weight:700}
 
-  .morph-sec{margin-top:72px;padding:56px 0}
-  .morph-stage{width:270px;height:242px}
-  .morph-ring{width:236px;height:236px}
-  .morph-ring-2{width:210px;height:210px}
+  .morph-sec{margin-top:64px;padding:48px 0}
+  .morph-stage{width:260px;height:234px}
+  .morph-ring{width:228px;height:228px}
+  .morph-ring-2{width:202px;height:202px}
   .m-pill{font-size:9.5px;padding:6px 10px}
 
-  .ver-sec{padding-top:74px;scroll-margin-top:2px}
-  .ver-head-row{gap:14px}
+  .ver-sec{padding-top:64px;scroll-margin-top:4px}
+  .ver-head-row{gap:12px;margin-bottom:8px}
   .mode-sw{width:100%;display:grid;grid-template-columns:1fr 1fr}
   .mode-sw button{min-height:40px;font-size:13px}
 
-  .orbit-scroll{height:205vh;margin-top:8px}
-  .orbit-sticky{top:62px;height:calc(100svh - 62px);min-height:540px;max-height:790px;padding:4px 0 12px}
-  .orbit-planet-box{width:clamp(235px,68vw,290px);transform:translateY(-86px)}
-  .orbit-track{height:195px;transform:translateY(34px) rotate(-4deg)}
-  .orbit-track-2{height:148px;transform:translateY(34px) rotate(-4deg)}
-  .orb-card{width:clamp(174px,49vw,206px);border-radius:15px}
+  .orbit-arena{height:386px}
+  .orbit-planet-box{width:228px;transform:translateY(-86px)}
+  .orb-card{width:156px}
   .orbit-hud{width:calc(100% - 28px);flex-direction:column;align-items:stretch;padding:11px 13px;gap:9px}
   .oh-meta{flex-wrap:wrap;font-size:10px}
   .oh-title{white-space:normal;line-height:1.25;font-size:14.5px}
@@ -701,29 +722,29 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
 
   .lane .seg::after,.tl-hint,.c-pill{display:none!important}
 
-  .finale-arch{margin-top:76px;min-height:520px}
-  .arch-content{padding:84px 16px 68px}
+  .finale-arch{margin-top:70px;min-height:500px}
+  .arch-content{padding:78px 16px 64px}
   .arch-content h2{font-size:clamp(36px,11.5vw,56px)}
   .arch-btn-wrap{margin-top:22px}
   .btn-big{width:min(320px,100%);min-height:50px;padding:15px 20px;font-size:15px}
   .arch-content .hint{font-size:14px;margin-top:18px}
 
-  footer{font-size:11px;padding:20px 0 calc(24px + env(safe-area-inset-bottom))}
+  footer{font-size:11px;padding:20px 0 24px}
   .foot-in{gap:8px}
 
-  .modal{padding:10px 10px calc(12px + env(safe-area-inset-bottom))}
+  .modal{padding:10px}
   .mpanel{width:100%;border-radius:12px}
-  .mpanel.v{width:min(380px,100%,calc((100svh - 96px) * 9 / 16))}
+  .mpanel.v{width:min(360px,100%,calc((100dvh - 86px) * 9 / 16))}
   .mhead{padding:10px 12px;gap:8px;font-size:11.5px}
   .mnav{gap:6px}
   .mbtn{min-width:36px;min-height:36px;display:inline-grid;place-items:center;padding:6px 10px;font-size:13px}
 }
-@media (max-width:760px) and (max-height:700px){
-  .hero{min-height:540px}
-  .hero-title-wrap{margin-top:68px}
-  .hero-bottom{gap:10px;padding-bottom:14px}
-  .hero-ctas .btn-solid,.hero-ctas .btn-ghost{min-height:44px;padding:11px 16px}
-  .scroll-cue i{height:14px}
+@media (max-width:760px) and (max-height:670px){
+  .hero{min-height:520px}
+  .hero-title-wrap{margin-top:58px}
+  .hero-bottom{gap:8px;padding-bottom:12px}
+  .hero-ctas .btn-solid,.hero-ctas .btn-ghost{min-height:42px;padding:10px 16px;font-size:13.5px}
+  .scroll-cue i{height:12px}
 }
 @media (max-width:380px){
   .wm-tab{padding:9px 9px;gap:6px}
@@ -816,7 +837,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
       <div class="deck-actions">
         <button class="btn-solid mag" id="openReelBtn" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>
-          Watch Full HD Showreel
+          Watch Full HD Showreel
         </button>
       </div>
     </div>
@@ -828,7 +849,9 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
           <span class="res">1080p · 25fps</span>
         </div>
         <div class="scr" id="monScr">
-          <video id="reel" src="../media/showreel.mp4?v=11" poster="../media/showreel.jpg?v=11" autoplay muted loop playsinline preload="auto"></video>
+          <img src="../media/showreel.jpg?v=11" alt="">
+          <video id="reel" src="../media/showreel.mp4?v=11" poster="../media/showreel.jpg?v=11" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>
+          <div class="scr-play" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></i></div>
         </div>
         <div class="tline">
           <div class="hdr">
@@ -872,16 +895,14 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
     <div class="kick">02 · SIGNATURE VISUAL WORLDS</div>
     <h2>A bespoke visual universe for every project</h2>
     <div class="h-rule"></div>
-    <p class="sub">4 distinct graphic styles. Switch worlds and tap the 16:9 monitor to watch the full highlight in Full HD.</p>
+    <p class="sub">4 distinct graphic styles. Switch worlds and tap the 16:9 monitor to watch the full highlight in Full HD.</p>
   </div>
   <div class="worlds-scroll" id="wScroll">
     <div class="worlds-sticky">
-      <!-- Desktop left sticky rail -->
       <div class="w-rail">
         <div class="w-prog"><i id="wBar"></i></div>
         <div id="wList" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
-      <!-- Mobile compact 2x2 switcher right ABOVE the 16:9 monitor -->
       <div class="w-mob-tabs" id="wMobTabs"></div>
       <div class="vf-box" id="vfBox">
         <div class="vf-bar">
@@ -891,10 +912,9 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
         <div class="vf-stage" id="vfStage"></div>
         <div class="vf-foot">
           <span class="vf-hint">Tap monitor to play with sound</span>
-          <span class="vf-go">Watch Full HD ↗</span>
+          <span class="vf-go">Watch Full HD ↗</span>
         </div>
       </div>
-      <!-- Mobile active world description card right BELOW the monitor -->
       <div class="w-mob-detail" id="wMobDetail"></div>
     </div>
   </div>
@@ -951,20 +971,20 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
         <div class="kick rose">04 · 9:16 ORBITAL REELS</div>
         <h2>Shorts & Reels</h2>
         <div class="h-rule"></div>
-        <p class="sub">Scroll or swipe to spin the Reels around the planet. Tap any side Reel to bring it forward, tap the front one to open Full HD.</p>
+        <p class="sub">Spin the Reels around the planet. Tap any side Reel to bring it forward, tap the center one to open Full HD.</p>
       </div>
       <div class="mode-sw" id="reelsModeSw">
         <button type="button" class="on" data-m="orbit">3D Orbit</button>
         <button type="button" data-m="grid">Grid<span class="hide-mob"> 4×2</span></button>
       </div>
     </div>
-    <div class="dock-shell" id="verDockShell" style="margin-top:14px">
+    <div class="dock-shell" id="verDockShell" style="margin-top:12px">
       <div class="planet-dock rose" role="tablist" id="verTabs"></div>
       <span class="dock-arrow" aria-hidden="true">›</span>
     </div>
   </div>
 
-  <!-- 3D Scroll & Swipe Orbit Arena around Rotating Rose Planet -->
+  <!-- 3D Orbit Arena (Desktop: sticky scroll-driven; Mobile: clean 1-screen swipeable stage!) -->
   <div class="orbit-scroll" id="orbitScroll">
     <div class="orbit-sticky">
       <div class="orbit-arena" id="orbitArena">
@@ -974,6 +994,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
         <div id="orbitCards"></div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;width:100%">
+        <div class="orb-dots" id="orbDots"></div>
         <div class="orbit-hud">
           <div class="oh-info">
             <div class="oh-meta"><b id="ohIdx">01 / 08</b><span>·</span><span id="ohNiche"></span><span>·</span><span id="ohDur"></span></div>
@@ -982,10 +1003,11 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
           <div class="oh-ctrl">
             <button class="oh-arr" id="ohPrev" type="button" aria-label="Prev">←</button>
             <button class="oh-arr" id="ohNext" type="button" aria-label="Next">→</button>
-            <button class="oh-play mag" id="ohWatch" type="button">Watch Full HD ▶</button>
+            <button class="oh-play mag" id="ohWatch" type="button">Watch Full HD ▶</button>
           </div>
         </div>
-        <div class="orb-hint-tag">SCROLL OR SWIPE ORBIT</div>
+        <div class="orb-hint-tag orb-hint-desk">SCROLL OR DRAG ORBIT</div>
+        <div class="orb-hint-tag orb-hint-mob">SWIPE OR USE ARROWS</div>
       </div>
     </div>
   </div>
@@ -1063,12 +1085,12 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   </div>
 </div>
 
-<script src="data.js?v=13"></script>
+<script src="data.js?v=14"></script>
 <script>
 const HOR = window.WORKS_HOR, VER = window.WORKS_VER, ALL = [...HOR, ...VER];
 const BY_ID = Object.fromEntries(ALL.map(w => [w.id, w]));
 const CHAPTERS = [{"t0": 0, "t1": 7, "c": "#ff7b54", "name": "Crypto · 2D/3D", "lbl": "CRYPTO · 2D/3D GRAPHICS"}, {"t0": 7, "t1": 13, "c": "#ffb870", "name": "3D Scenes", "lbl": "3D SCENES · BLENDER"}, {"t0": 13, "t1": 19, "c": "#f472b6", "name": "3D Reels", "lbl": "DARK LUXURY 3D REELS"}, {"t0": 19, "t1": 25, "c": "#6ee7b7", "name": "Atlas", "lbl": "ANIMATED ATLAS · 2 CAMS"}, {"t0": 25, "t1": 31, "c": "#7aa8ff", "name": "Tracking", "lbl": "IN-FRAME MOTION TRACKING"}, {"t0": 31, "t1": 35, "c": "#c084fc", "name": "3D Finale", "lbl": "3D PRODUCT FINALE"}];
-const WORLDS = [{"id": "cb_k1", "no": "01", "short": "2D/3D Tech", "kicker": "2D/3D · KEYNOTE", "title": "Dark tech & 3D motion on every beat", "desc": "Live charts, trading interfaces, orbiting 3D objects and razor-sharp typography locked to the speaker’s voice.", "chips": ["Blender 3D", "After Effects", "25 fps"], "poster": "../media/cb_k1.jpg?v=11", "meta": "1920×1080 · 16:9"}, {"id": "cb_k3", "no": "02", "short": "3D Scenes", "kicker": "3D SCENES · MOTION UI", "title": "Full-screen 3D metaphors, charts & custom UI", "desc": "3D spatial scenes, trading UI panels, animated data charts and bespoke visual storytelling crafted from scratch.", "chips": ["Blender 3D", "DaVinci", "Sound Design"], "poster": "../media/cb_k3.jpg?v=13", "meta": "1920×1080 · 3D"}, {"id": "anya_r_a1", "no": "03", "short": "3D Reels", "kicker": "9:16 · DARK PREMIUM", "title": "Vertical 3D Reels built to be shared", "desc": "Deep obsidian black, glowing rose-lit 3D hero objects filling the screen and effortless retention pacing.", "chips": ["9:16", "3D Hero", "Retention"], "poster": "../media/showreel.jpg?v=11", "meta": "9:16 × 3 · REELS"}, {"id": "sad_z6", "no": "04", "short": "Tracking", "kicker": "TRACKING · ATLAS", "title": "In-frame tracking & custom illustration", "desc": "Callouts locked directly onto moving surfaces, scientific cutaways and bespoke illustrated atlases.", "chips": ["Planar Track", "2D Cutaway", "2 Cameras"], "poster": "../media/sad_z6.jpg?v=11", "meta": "1920×1080 · TRACK"}];
+const WORLDS = [{"id": "cb_k1", "no": "01", "short": "2D/3D Tech", "kicker": "2D/3D · KEYNOTE", "title": "Dark tech & 3D motion on every beat", "desc": "Live charts, trading interfaces, orbiting 3D objects and razor-sharp typography locked to the speaker’s voice.", "chips": ["Blender 3D", "After Effects", "25 fps"], "poster": "../media/cb_k1.jpg?v=13", "meta": "1920×1080 · 16:9"}, {"id": "cb_k3", "no": "02", "short": "3D Scenes", "kicker": "3D SCENES · MOTION UI", "title": "Full-screen 3D metaphors, charts & custom UI", "desc": "3D spatial scenes, trading UI panels, animated data charts and bespoke visual storytelling crafted from scratch.", "chips": ["Blender 3D", "DaVinci", "Sound Design"], "poster": "../media/cb_k3.jpg?v=13", "meta": "1920×1080 · 3D"}, {"id": "anya_r_a1", "no": "03", "short": "3D Reels", "kicker": "9:16 · DARK PREMIUM", "title": "Vertical 3D Reels built to be shared", "desc": "Deep obsidian black, glowing rose-lit 3D hero objects filling the screen and effortless retention pacing.", "chips": ["9:16", "3D Hero", "Retention"], "poster": "../media/showreel.jpg?v=11", "meta": "9:16 × 3 · REELS"}, {"id": "sad_z6", "no": "04", "short": "Tracking", "kicker": "TRACKING · ATLAS", "title": "In-frame tracking & custom illustration", "desc": "Callouts locked directly onto moving surfaces, scientific cutaways and bespoke illustrated atlases.", "chips": ["Planar Track", "2D Cutaway", "2 Cameras"], "poster": "../media/sad_z6.jpg?v=11", "meta": "1920×1080 · TRACK"}];
 const HOR_TABS = [{"k": "all", "n": "All 16:9", "pl": "sun", "ring": true, "glow": "#ffd093"}, {"k": "gfx", "n": "Graphics & 3D", "pl": "saturn", "ring": true, "glow": "#f472b6"}, {"k": "conv", "n": "Sales videos", "pl": "mars", "ring": false, "glow": "#ff6b4a"}, {"k": "head", "n": "Talking head", "pl": "earth", "ring": false, "glow": "#60a5fa"}, {"k": "course", "n": "Courses", "pl": "emerald", "ring": false, "glow": "#34d399"}, {"k": "podcast", "n": "Podcasts", "pl": "nebula", "ring": true, "glow": "#c084fc"}, {"k": "translate", "n": "12 Languages", "pl": "ice", "ring": false, "glow": "#7dd3fc"}];
 const VER_TABS = [{"k": "all", "n": "All 9:16", "pl": "rose", "ring": true, "glow": "#f472b6"}, {"k": "dark3d", "n": "Dark 3D", "pl": "saturn", "ring": true, "glow": "#fb7185"}, {"k": "podcast", "n": "Podcasts", "pl": "nebula", "ring": false, "glow": "#c084fc"}, {"k": "expert", "n": "Expert", "pl": "sun", "ring": false, "glow": "#ffd093"}];
 const SPEAKERS = [["chernonog", "Stanislav Chernonog", "Speaker"], ["lebedeva", "Dilyara Lebedeva", "Podcast guest"], ["tolstyakov", "Dmitry Tolstyakov", "Podcast guest"], ["shamil", "Shamil Akhmadullin", "Speaker"], ["terushkin", "Roman Terushkin", "Speaker"], ["ero", "Tatiana Biseri", "Speaker"], ["larisa", "Larisa Semenova", "Speaker"], ["kochkin", "Pavel Kochkin", "Speaker"], ["masgutov", "Ruslan Masgutov", "Podcast guest"], ["sad", "Dmitry Zvonka", "Speaker"], ["gvalov", "Artem Gvalov", "Speaker"], ["anya", "Anna Rusanova", "Speaker"], ["rft", "RFT", "Podcast"], ["infocast", "INFOCAST", "Podcast"]];
@@ -1087,10 +1109,9 @@ const fmt = s => (s != null && !isNaN(s)) ? Math.floor(s/60)+':'+String(Math.flo
 const fmtTc = s => (s != null && !isNaN(s)) ? String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0') : '00:00';
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const isFinePtr = matchMedia('(pointer:fine)').matches;
-const isTouch = matchMedia('(hover:none)').matches;
 
 /* =========================================================================
-   0. MOBILE COSMIC DRAWER MENU
+   0. MOBILE COSMIC DRAWER MENU (iOS-safe anchor scrolling!)
    ========================================================================= */
 const navBurger = document.getElementById('navBurger');
 const mobDrawer = document.getElementById('mobDrawer');
@@ -1100,14 +1121,20 @@ function setDrawer(open){
   mobDrawer.setAttribute('aria-hidden', String(!open));
   navBurger.setAttribute('aria-expanded', String(open));
   topNav.classList.toggle('menu-open', open);
-  document.body.style.overflow = open ? 'hidden' : '';
 }
 navBurger.onclick = () => setDrawer(!mobDrawer.classList.contains('on'));
-mobDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+mobDrawer.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    setDrawer(false);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({behavior:'smooth'}));
+  });
+});
 addEventListener('resize', () => { if (innerWidth > 760 && mobDrawer.classList.contains('on')) setDrawer(false); });
 
 /* =========================================================================
-   1. WEBGL SHADERS (Adaptive Mobile DPR for silky 60fps & cool battery!)
+   1. WEBGL SHADERS (Adaptive Fine Near-BH Raymarching + Crisp Mobile 1.35 DPR!)
    ========================================================================= */
 const VS_SRC = `attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }`;
 
@@ -1136,7 +1163,7 @@ void main(){
   float aspect = u_res.x / max(1.0, u_res.y);
   float mob = 1.0 - smoothstep(0.55, 1.2, aspect);
 
-  vec2 sp = p + vec2(0.0, mix(0.135, 0.048, mob));
+  vec2 sp = p + vec2(0.0, mix(0.135, 0.045, mob));
   float camDist = mix(17.2, 30.8, mob);
   float yaw = u_mouse.x * 0.16;
   float pitch = 0.14 + u_mouse.y * 0.07;
@@ -1160,13 +1187,13 @@ void main(){
   bool hitBH = false; int hits = 0;
   float t = u_time * 0.30;
 
-  for(int i = 0; i < 112; i++){
+  for(int i = 0; i < 128; i++){
     float r = length(pos);
     minR = min(minR, r);
     if(r < 1.04){ hitBH = true; break; }
     if(r > 42.0) break;
 
-    float dt = clamp(0.052 * r, 0.030, 0.65);
+    float dt = clamp(0.052 * r, 0.030, 0.55);
     float r5 = r * r * r * r * r + 0.001;
     vec3 acc = -1.5 * h2 * pos / r5;
     vec3 prevPos = pos;
@@ -1184,14 +1211,14 @@ void main(){
         float spin = ang + 5.6 / sqrt(dr) - t * (1.45 / pow(dr, 0.72));
         float f1 = fbm(vec2(dr * 2.2, spin * 1.8));
         float f2 = fbm(vec2(dr * 5.8 - f1 * 1.4, spin * 3.2 + t * 0.25));
-        float rings = 0.48 + 0.52 * sin(dr * 22.0 + f1 * 5.2);
-        float radMask = smoothstep(1.64, 2.28, dr) * (1.0 - smoothstep(3.8, 7.6, dr));
+        float rings = 0.52 + 0.48 * sin(dr * 20.0 + f1 * 5.0);
+        float radMask = smoothstep(1.66, 2.38, dr) * (1.0 - smoothstep(3.8, 7.6, dr));
         float dopp = 0.66 + 0.64 * smoothstep(-4.8, 4.8, -hp.x);
         float temp = (1.0 - smoothstep(1.75, 6.4, dr)) * (0.60 + 0.40 * f2);
         vec3 dCol = mix(vec3(0.68, 0.16, 0.50), vec3(1.0, 0.52, 0.22), smoothstep(0.06, 0.48, temp));
         dCol = mix(dCol, vec3(1.0, 0.92, 0.76), smoothstep(0.46, 0.88, temp));
         float passWeight = (hits == 1) ? 1.0 : 0.58;
-        float density = radMask * (0.20 + 0.98 * f2 * rings) * passWeight;
+        float density = radMask * (0.22 + 0.96 * f2 * rings) * passWeight;
         accum += dCol * density * dopp * 1.28;
         diskAlpha = min(1.0, diskAlpha + density * 1.15);
       }
@@ -1451,7 +1478,7 @@ function initShader(canvasId, fsSrc, isVisibleFn, useMouse, alphaBg){
     }, {passive:true});
   }
   function resize(){
-    const dpr = innerWidth < 760 ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const w = Math.max(1, Math.floor(cv.clientWidth * dpr));
     const h = Math.max(1, Math.floor(cv.clientHeight * dpr));
     if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
@@ -1485,7 +1512,7 @@ const reelsPlanetOk = initShader('reelsPlanetGL', REELS_PLANET_FS, () => {
   return r.top < innerHeight + 180 && r.bottom > -180;
 }, false, true);
 if (!reelsPlanetOk){
-  document.querySelector('.orbit-planet-box').innerHTML = '<div class="p-sphere rose" style="width:210px;height:210px"></div>';
+  document.querySelector('.orbit-planet-box').innerHTML = '<div class="p-sphere rose" style="width:200px;height:200px"></div>';
 }
 
 const finaleEl = document.getElementById('finaleArch');
@@ -1496,11 +1523,11 @@ const archOk = initShader('archGL', ARCH_FS, () => {
 if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, rgba(255,176,108,.45), rgba(129,140,248,.18) 45%, #06040f 85%)'; }
 
 /* =========================================================================
-   2. DEEP-SPACE STARFIELD + WARP + SHOOTING METEORS + STARDUST (Desktop)
+   2. DEEP-SPACE STARFIELD (Ultra-lightweight 30fps on Mobile, 60fps on Desktop!)
    ========================================================================= */
 (function initSpace(){
   const cv = document.getElementById('spaceCanvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, stars = [], orbs = [], dust = [], meteors = [], lastY = scrollY, warp = 0, t = 0;
+  let W = 0, H = 0, stars = [], orbs = [], dust = [], meteors = [], lastY = scrollY, warp = 0, t = 0, tickN = 0;
   let mx = 0, my = 0, tmx = 0, tmy = 0, pmx = -999, pmy = -999;
 
   function resetStar(s, far){
@@ -1515,8 +1542,8 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({length: W < 760 ? 60 : 165}, () => { const s = {}; resetStar(s, false); return s; });
-    orbs = Array.from({length: W < 760 ? 4 : 7}, (_, i) => ({
+    stars = Array.from({length: W < 760 ? 55 : 165}, () => { const s = {}; resetStar(s, false); return s; });
+    orbs = W < 760 ? [] : Array.from({length: 7}, (_, i) => ({
       x: Math.random() * W, y: Math.random() * H, r: 28 + Math.random() * 54,
       vy: -0.14 - Math.random() * 0.2, ph: i * 1.5,
       col: i % 3 === 0 ? 'rgba(255,176,108,0.09)' : (i % 3 === 1 ? 'rgba(244,114,182,0.085)' : 'rgba(129,140,248,0.075)')
@@ -1549,19 +1576,21 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
 
   function frame(){
     if (!document.hidden){
+      tickN++;
       t += 0.012;
       mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
       warp *= 0.9;
 
       if (scrollY < H * 1.15 && !reduced){
-        pTitle.style.transform = `translate3d(0,${(scrollY * 0.38).toFixed(1)}px,0)`;
+        pTitle.style.transform = `translate3d(0,${(scrollY * 0.34).toFixed(1)}px,0)`;
         pTitle.style.opacity = Math.max(0, 1 - scrollY / (H * 0.58)).toFixed(3);
       }
       if (heroMon && W > 1020 && isFinePtr && !reduced){
         heroMon.style.transform = `rotateY(${(mx * -2.2).toFixed(2)}deg) rotateX(${(my * 1.6).toFixed(2)}deg)`;
       }
 
-      if (scrollY > H * 0.35){
+      // On narrow mobile, paint background starfield at 30fps so touch scrolling stays locked 60fps
+      if (scrollY > H * 0.35 && (W >= 760 || (tickN & 1) === 0)){
         ctx.fillStyle = '#06040f';
         ctx.fillRect(0, 0, W, H);
 
@@ -1624,7 +1653,7 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
   frame();
 })();
 
-/* 3. MAGNETIC GRAVITY BUTTONS + FLOATING PLAY CURSOR (Desktop fine pointer only) */
+/* 3. MAGNETIC GRAVITY BUTTONS + FLOATING PLAY CURSOR (Desktop only) */
 if (isFinePtr && !reduced){
   document.querySelectorAll('.mag').forEach(btn => {
     btn.addEventListener('pointermove', e => {
@@ -1656,7 +1685,7 @@ const orbDots = RAIL_STOPS.map(([id, label]) => {
   return { id, el: b };
 });
 
-/* 5. 4 VISUAL WORLDS (Desktop Sticky Rail + Mobile 1-Screen Compact Switcher!) */
+/* 5. 4 VISUAL WORLDS */
 const scrollBeam = document.getElementById('scrollBeam');
 const wScroll = document.getElementById('wScroll'), wBar = document.getElementById('wBar'), wList = document.getElementById('wList');
 const wMobTabs = document.getElementById('wMobTabs'), wMobDetail = document.getElementById('wMobDetail');
@@ -1708,7 +1737,7 @@ function setWorld(i){
 }
 setWorld(0);
 
-/* 6. ANIMATED PLANET FILTER HELPER + HORIZONTAL SCROLL FADE CUES */
+/* 6. ANIMATED PLANET FILTER HELPER (Horizontal-only centering — NEVER jumps vertical scroll on iOS!) */
 function makePlanetBtn(t, cnt, active, onClick){
   const b = document.createElement('button');
   b.className = 'p-btn'; b.role = 'tab'; b.type = 'button';
@@ -1719,7 +1748,10 @@ function makePlanetBtn(t, cnt, active, onClick){
     <span class="p-lbl">${t.n}<sup>${cnt}</sup></span>`;
   b.onclick = () => {
     onClick();
-    if (innerWidth <= 900) b.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    const dk = b.parentElement;
+    if (dk && dk.scrollWidth > dk.clientWidth + 4){
+      dk.scrollTo({ left: Math.max(0, b.offsetLeft - (dk.clientWidth - b.offsetWidth) / 2), behavior: 'smooth' });
+    }
   };
   return b;
 }
@@ -1736,10 +1768,26 @@ function bindDockFades(shellId, dockId){
   requestAnimationFrame(upd);
 }
 
-/* 7. SHOWREEL MONITOR */
-const reel = document.getElementById('reel'), laneV = document.getElementById('laneV'), laneA = document.getElementById('laneA');
+/* 7. SHOWREEL MONITOR (Auto-pauses offscreen on iOS, poster safe under video!) */
+const reel = document.getElementById('reel'), monScr = document.getElementById('monScr');
+const laneV = document.getElementById('laneV'), laneA = document.getElementById('laneA');
 const tlHead = document.getElementById('tlHead'), tlTc = document.getElementById('tlTc'), reelLbl = document.getElementById('reelLbl');
 const sndTxt = document.getElementById('sndTxt'), sndWave = document.getElementById('sndWave');
+
+reel.addEventListener('playing', () => monScr.classList.add('vplay'));
+reel.addEventListener('pause', () => { if (reel.currentTime < 0.05) monScr.classList.remove('vplay'); });
+if (reel.readyState >= 3 && !reel.paused) monScr.classList.add('vplay');
+
+// Pause 1080p Showreel automatically when scrolled out of view (saves iPhone GPU & battery!)
+let reelInView = true;
+new IntersectionObserver(es => {
+  reelInView = es[0].isIntersecting;
+  if (reelInView && !document.getElementById('modal').classList.contains('on')){
+    reel.play().catch(()=>{});
+  } else {
+    reel.pause();
+  }
+}, {threshold: 0.1}).observe(monScr);
 
 CHAPTERS.forEach((ch) => {
   const d = Math.max(1, ch.t1 - ch.t0);
@@ -1754,17 +1802,20 @@ function setMute(muted){
   reel.muted = muted; sndTxt.textContent = muted ? SND_OFF : SND_ON;
   sndWave.setAttribute('d', muted ? 'm23 9-6 6m0-6 6 6' : 'M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14');
 }
-const openShowreel = () => openModal({title:'Showreel 2026', kind:'hor', full:PFX+'media/showreel.mp4?v=11'}, null);
+const openShowreel = () => openModal({title:'Showreel 2026', kind:'hor', poster:PFX+'media/showreel.jpg?v=11', full:PFX+'media/showreel.mp4?v=11'}, null);
 document.getElementById('reelMute').onclick = e => { e.stopPropagation(); setMute(!reel.muted); reel.play().catch(()=>{}); };
 document.getElementById('heroPlayReel').onclick = openShowreel;
 document.getElementById('openReelBtn').onclick = openShowreel;
 document.getElementById('reelFull').onclick = e => { e.stopPropagation(); openShowreel(); };
-document.getElementById('monScr').onclick = () => { setMute(!reel.muted); reel.play().catch(()=>{}); };
+monScr.onclick = () => {
+  if (reel.paused){ reel.play().catch(()=>openShowreel()); }
+  else { setMute(!reel.muted); }
+};
 
 let lastCi = -1, lastSec = -1;
 const laneWrap = laneV.parentElement;
 (function tick(){
-  if (!reel.paused){
+  if (!reel.paused && reelInView){
     const dur = reel.duration || 35, cur = reel.currentTime || 0;
     const w = laneWrap.clientWidth || 1;
     tlHead.style.transform = `translate3d(${(Math.min(1, cur/dur)*w).toFixed(1)}px,0,0)`;
@@ -1779,14 +1830,15 @@ const laneWrap = laneV.parentElement;
   requestAnimationFrame(tick);
 })();
 
-/* 8. 16:9 CARDS WITH DESKTOP 3D TILT + MOBILE CORNER PLAY BADGE */
+/* 8. 16:9 CARDS (Poster ALWAYS safe underneath! Video only fades in after playing fires!) */
 function makeCard(w, spanCls, listRef, idx){
   const d = document.createElement('article'); d.className = 'card ' + spanCls;
   d.style.animationDelay = Math.min(idx * 45, 360) + 'ms';
   const badge = w.badge ? `<span class="c-badge">${w.badge}</span>` : '';
+  const vidHtml = isFinePtr ? `<video muted loop playsinline preload="none" src="${w.src}"></video>` : '';
   d.innerHTML = `<div class="card-media">
       <img loading="lazy" src="${w.poster}" alt="">
-      <video muted loop playsinline preload="none" src="${w.src}"></video>
+      ${vidHtml}
       <div class="play-hover"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></i></div>
       <span class="touch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
     </div>
@@ -1797,9 +1849,12 @@ function makeCard(w, spanCls, listRef, idx){
       </div>
       <div class="card-title">${nb(w.title)}</div>
     </div>`;
-  const v = d.querySelector('video');
   if (isFinePtr){
-    d.onmouseenter = () => { d.classList.add('play'); v.play().catch(()=>{}); };
+    const v = d.querySelector('video');
+    v.addEventListener('playing', () => d.classList.add('play'));
+    v.addEventListener('pause', () => d.classList.remove('play'));
+    v.addEventListener('error', () => d.classList.remove('play'));
+    d.onmouseenter = () => { v.play().catch(()=>{}); };
     d.onmouseleave = () => { d.classList.remove('play'); v.pause(); d.style.transform = ''; };
     d.onmousemove = e => {
       const r = d.getBoundingClientRect();
@@ -1832,7 +1887,6 @@ function drawHor(k){
     }
     while (idx < n){ horGrid.appendChild(makeCard(list[idx], 's4', list, idx)); idx++; }
   }
-  bindMobilePlay();
 }
 HOR_TABS.forEach((t, i) => {
   const cnt = t.k === 'all' ? HOR.length : HOR.filter(w => w.tags.includes(t.k)).length;
@@ -1845,47 +1899,66 @@ HOR_TABS.forEach((t, i) => {
 bindDockFades('horDockShell', 'horTabs');
 
 /* =========================================================================
-   9. 3D SCROLL & NATIVE TOUCH-SWIPE ORBITAL REELS ENGINE
+   9. 3D ORBITAL REELS ENGINE (Desktop: scroll-driven; Mobile: 1-screen swipe + arrows + dots!)
    ========================================================================= */
 const verTabsEl = document.getElementById('verTabs'), verGrid = document.getElementById('verGrid');
 const orbitCardsEl = document.getElementById('orbitCards'), orbitArena = document.getElementById('orbitArena');
+const orbDotsEl = document.getElementById('orbDots');
 const ohIdx = document.getElementById('ohIdx'), ohNiche = document.getElementById('ohNiche'), ohDur = document.getElementById('ohDur'), ohTitle = document.getElementById('ohTitle');
 const ohWatch = document.getElementById('ohWatch');
 let verList = [...VER], orbNodes = [], scrollOrbitAng = 0, manualOrbitAng = 0, curOrbitAng = 0, frontIdx = -1;
-let reelsMode = 'orbit';
+let reelsMode = 'orbit', orbitDirty = true;
+
+function focusOrbitIndex(i){
+  const step = (Math.PI * 2) / Math.max(1, verList.length);
+  const curAt = i * step + scrollOrbitAng + manualOrbitAng;
+  const diff = Math.atan2(Math.sin(-curAt), Math.cos(-curAt));
+  manualOrbitAng += diff;
+  orbitDirty = true;
+}
 
 function buildOrbit(list){
   verList = list;
   orbitCardsEl.innerHTML = '';
+  orbDotsEl.innerHTML = '';
   orbNodes = [];
   manualOrbitAng = 0;
+  curOrbitAng = scrollOrbitAng;
   frontIdx = -1;
+  orbitDirty = true;
+
   list.forEach((w, i) => {
     const el = document.createElement('div');
     el.className = 'orb-card';
+    const vidHtml = isFinePtr ? `<video muted loop playsinline preload="none" src="${w.src}"></video>` : '';
     el.innerHTML = `<div class="orb-media">
       <img loading="eager" src="${w.poster}" alt="">
-      <video muted loop playsinline preload="none" src="${w.src}"></video>
+      ${vidHtml}
       <div class="orb-play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></i></div>
       <span class="touch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
     </div>`;
+    const v = el.querySelector('video');
+    if (v){
+      v.addEventListener('playing', () => el.classList.add('play'));
+      v.addEventListener('pause', () => el.classList.remove('play'));
+      v.addEventListener('error', () => el.classList.remove('play'));
+    }
     el.onclick = () => {
       if (dragMoved) return;
-      if (i === frontIdx){
-        openModal(w, verList);
-      } else {
-        const step = (Math.PI * 2) / Math.max(1, verList.length);
-        const curAt = i * step + scrollOrbitAng + manualOrbitAng;
-        const diff = Math.atan2(Math.sin(-curAt), Math.cos(-curAt));
-        manualOrbitAng += diff;
-      }
+      if (i === frontIdx) openModal(w, verList);
+      else focusOrbitIndex(i);
     };
     orbitCardsEl.appendChild(el);
-    orbNodes.push({ el, v: el.querySelector('video'), w });
+    orbNodes.push({ el, v, w });
+
+    const dot = document.createElement('button');
+    dot.type = 'button'; dot.className = 'orb-dot' + (i === 0 ? ' on' : '');
+    dot.setAttribute('aria-label', `Reel ${i + 1}`);
+    dot.onclick = () => focusOrbitIndex(i);
+    orbDotsEl.appendChild(dot);
   });
   verGrid.innerHTML = '';
   list.forEach((w, i) => verGrid.appendChild(makeCard(w, '', list, i)));
-  bindMobilePlay();
   updateOrbitHUD(0);
 }
 
@@ -1897,20 +1970,22 @@ function updateOrbitHUD(i){
   ohDur.textContent = fmt(w.dur);
   ohTitle.textContent = w.title;
   ohWatch.onclick = () => openModal(w, verList);
+  [...orbDotsEl.children].forEach((d, k) => d.classList.toggle('on', k === i));
 }
 
 function stepOrbit(dir){
   const step = (Math.PI * 2) / Math.max(1, verList.length);
   manualOrbitAng -= dir * step;
+  orbitDirty = true;
 }
 document.getElementById('ohPrev').onclick = () => stepOrbit(-1);
 document.getElementById('ohNext').onclick = () => stepOrbit(1);
 
-// Desktop mouse drag + Mobile directional-lock touch swipe!
+// Desktop mouse drag
 let dragging = false, dragX = 0, dragMoved = false;
 orbitArena.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'mouse') return;
-  dragging = true; dragX = e.clientX; dragMoved = false;
+  dragging = true; dragX = e.clientX; dragMoved = false; orbitDirty = true;
 });
 addEventListener('pointermove', e => {
   if (!dragging || e.pointerType !== 'mouse') return;
@@ -1918,13 +1993,14 @@ addEventListener('pointermove', e => {
   if (Math.abs(dx) > 5) dragMoved = true;
   dragX = e.clientX;
   manualOrbitAng += dx * 0.0065;
+  orbitDirty = true;
 }, {passive:true});
 addEventListener('pointerup', e => {
   if (e.pointerType !== 'mouse') return;
-  dragging = false; setTimeout(() => { dragMoved = false; }, 40);
+  dragging = false; orbitDirty = true; setTimeout(() => { dragMoved = false; }, 40);
 });
 
-// Dedicated iOS/Android directional-lock touch swipe for 3D Reels Orbit!
+// Dedicated iOS/Android directional-lock touch swipe (zero scroll conflict!)
 let tStartX = 0, tStartY = 0, tStartAng = 0, tLock = null, tLastDx = 0;
 orbitArena.addEventListener('touchstart', e => {
   if (e.touches.length !== 1) return;
@@ -1938,22 +2014,21 @@ orbitArena.addEventListener('touchmove', e => {
   const dx = e.touches[0].clientX - tStartX;
   const dy = e.touches[0].clientY - tStartY;
   if (tLock === null && Math.hypot(dx, dy) > 8){
-    tLock = Math.abs(dx) > Math.abs(dy) * 1.1 ? 'h' : 'v';
+    tLock = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'h' : 'v';
   }
   if (tLock === 'h'){
     e.preventDefault();
-    dragging = true; dragMoved = true; tLastDx = dx;
+    dragging = true; dragMoved = true; tLastDx = dx; orbitDirty = true;
     manualOrbitAng = tStartAng + dx * 0.0095;
   }
 }, {passive:false});
 function endTouchSwipe(){
   if (tLock === 'h'){
     const step = (Math.PI * 2) / Math.max(1, verList.length);
-    // Crisp flick-to-next/prev if user swiped modestly in one direction
-    if (Math.abs(tLastDx) > 30 && Math.abs(tLastDx) < 110){
+    if (Math.abs(tLastDx) > 26 && Math.abs(tLastDx) < 120){
       manualOrbitAng = tStartAng + (tLastDx > 0 ? step : -step);
     }
-    dragging = false;
+    dragging = false; orbitDirty = true;
     setTimeout(() => { dragMoved = false; }, 50);
   }
   tLock = null;
@@ -1961,13 +2036,13 @@ function endTouchSwipe(){
 orbitArena.addEventListener('touchend', endTouchSwipe, {passive:true});
 orbitArena.addEventListener('touchcancel', endTouchSwipe, {passive:true});
 
-// Switch between 3D Orbit and Grid view
 document.querySelectorAll('#reelsModeSw button').forEach(btn => {
   btn.onclick = () => {
     reelsMode = btn.dataset.m;
     document.querySelectorAll('#reelsModeSw button').forEach(b => b.classList.toggle('on', b === btn));
     orbitEl.classList.toggle('hide', reelsMode !== 'orbit');
     verGrid.classList.toggle('show', reelsMode === 'grid');
+    if (reelsMode === 'orbit') orbitDirty = true;
   };
 });
 
@@ -1981,55 +2056,60 @@ VER_TABS.forEach((t, i) => {
 });
 bindDockFades('verDockShell', 'verTabs');
 
-// 60fps 3D Orbit layout loop with magnetic center snap
+addEventListener('resize', () => { orbitDirty = true; });
+
+// Zero-jank GPU-compositor 3D Orbit loop (skips DOM writes completely when settled!)
 (function animOrbit(){
   if (!document.hidden && reelsMode === 'orbit' && orbNodes.length){
-    const W = orbitArena.clientWidth || innerWidth;
-    const isMob = W < 760;
-    const rx = Math.min(520, W * (isMob ? 0.44 : 0.41));
     const n = orbNodes.length;
     const step = (Math.PI * 2) / n;
     const rawTarget = scrollOrbitAng + manualOrbitAng;
     const targetAng = dragging ? rawTarget : Math.round(rawTarget / step) * step;
-    curOrbitAng += (targetAng - curOrbitAng) * (dragging ? 0.28 : 0.13);
+    const delta = targetAng - curOrbitAng;
 
-    let bestI = 0, bestZ = -9;
-    for (let i = 0; i < n; i++){
-      const ang = i * step + curOrbitAng;
-      const z = Math.cos(ang);
-      if (z > bestZ){ bestZ = z; bestI = i; }
-      const x = Math.sin(ang) * rx;
-      const y = (isMob ? 26 : 34) + z * (isMob ? 24 : 52) - Math.sin(ang) * (isMob ? 8 : 20);
-      const depth = (z + 1) * 0.5;
-      const sc = (isMob ? 0.48 : 0.54) + (isMob ? 0.52 : 0.46) * depth;
-      const br = 0.36 + 0.64 * Math.pow(depth, 0.85);
-      const farOp = z < -0.25 ? Math.max(0, (z + 0.78) / 0.53) : 1;
-      const tiltY = -Math.sin(ang) * (isMob ? 22 : 26);
-      const zi = Math.round(50 + z * 44);
-      const nd = orbNodes[i];
-      nd.el.style.zIndex = zi;
-      nd.el.style.opacity = farOp.toFixed(3);
-      nd.el.style.pointerEvents = farOp < 0.15 ? 'none' : 'auto';
-      nd.el.style.filter = `brightness(${br.toFixed(3)})`;
-      nd.el.style.transform = `translate3d(-50%,-50%,0) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1000px) rotateY(${tiltY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
-    }
+    if (orbitDirty || Math.abs(delta) > 0.0005){
+      curOrbitAng = Math.abs(delta) < 0.0008 && !dragging ? targetAng : curOrbitAng + delta * (dragging ? 0.30 : 0.14);
+      if (curOrbitAng === targetAng && !dragging) orbitDirty = false;
 
-    if (bestI !== frontIdx){
-      frontIdx = bestI;
-      updateOrbitHUD(bestI);
-      const ar = orbitEl.getBoundingClientRect();
-      const inView = ar.top < innerHeight && ar.bottom > 0;
-      orbNodes.forEach((nd, i) => {
-        const isF = (i === bestI);
-        nd.el.classList.toggle('front', isF);
-        if (isF && inView){
-          nd.el.classList.add('play');
-          nd.v.play().catch(()=>{});
-        } else {
-          nd.el.classList.remove('play');
-          nd.v.pause();
-        }
-      });
+      const W = orbitArena.clientWidth || innerWidth;
+      const isMob = innerWidth <= 1020;
+      const rx = Math.min(520, W * (isMob ? 0.43 : 0.41));
+
+      let bestI = 0, bestZ = -9;
+      for (let i = 0; i < n; i++){
+        const ang = i * step + curOrbitAng;
+        const z = Math.cos(ang);
+        if (z > bestZ){ bestZ = z; bestI = i; }
+        const x = Math.sin(ang) * rx;
+        const y = (isMob ? 32 : 34) + z * (isMob ? 18 : 52) - Math.sin(ang) * (isMob ? 6 : 20);
+        const depth = (z + 1) * 0.5;
+        const sc = (isMob ? 0.56 : 0.54) + (isMob ? 0.44 : 0.46) * depth;
+        const dimOverlay = (1 - Math.pow(depth, 0.85)) * 0.62;
+        const farOp = z < -0.25 ? Math.max(0, (z + 0.78) / 0.53) : 1;
+        const tiltY = -Math.sin(ang) * (isMob ? 20 : 26);
+        const zi = Math.round(50 + z * 44);
+        const nd = orbNodes[i];
+        nd.el.style.zIndex = zi;
+        nd.el.style.opacity = farOp.toFixed(3);
+        nd.el.style.pointerEvents = farOp < 0.15 ? 'none' : 'auto';
+        nd.el.style.setProperty('--dim', dimOverlay.toFixed(3));
+        nd.el.style.transform = `translate3d(-50%,-50%,0) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1000px) rotateY(${tiltY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      }
+
+      if (bestI !== frontIdx){
+        frontIdx = bestI;
+        updateOrbitHUD(bestI);
+        const ar = orbitEl.getBoundingClientRect();
+        const inView = ar.top < innerHeight && ar.bottom > 0;
+        orbNodes.forEach((nd, i) => {
+          const isF = (i === bestI);
+          nd.el.classList.toggle('front', isF);
+          if (nd.v){
+            if (isF && inView) nd.v.play().catch(()=>{});
+            else { nd.el.classList.remove('play'); nd.v.pause(); }
+          }
+        });
+      }
     }
   }
   requestAnimationFrame(animOrbit);
@@ -2040,7 +2120,7 @@ function onScroll(){
   const maxS = document.documentElement.scrollHeight - innerHeight;
   const p = maxS > 0 ? Math.min(1, Math.max(0, scrollY / maxS)) : 0;
   scrollBeam.style.width = (p * 100).toFixed(2) + '%';
-  topNav.classList.toggle('scrolled', scrollY > 60);
+  topNav.classList.toggle('scrolled', scrollY > 50);
 
   let activeDot = 0;
   for (let i = 0; i < orbDots.length; i++){
@@ -2063,7 +2143,7 @@ function onScroll(){
   const mp = Math.min(1, Math.max(0, (innerHeight * 0.82 - mr.top) / (innerHeight * 0.42)));
   const rawEase = mp < 0.5 ? 2*mp*mp : 1 - Math.pow(-2*mp + 2, 2)/2;
   const ease = rawEase < 0.08 ? 0 : (rawEase > 0.88 ? 1 : rawEase);
-  const scaleM = innerWidth < 760 ? 0.86 : 1.0;
+  const scaleM = innerWidth < 760 ? 0.84 : 1.0;
   const fw = (272 - (272 - 128) * ease) * scaleM, fh = (153 + (228 - 153) * ease) * scaleM;
   morphFrame.style.width = fw.toFixed(1) + 'px';
   morphFrame.style.height = fh.toFixed(1) + 'px';
@@ -2075,42 +2155,22 @@ function onScroll(){
   pillW.classList.toggle('on-w', ease <= 0.5);
   pillV.classList.toggle('on-v', ease > 0.5);
 
+  // Scroll-driven orbit ONLY on desktop (>1020px); on mobile vertical scroll NEVER hijacks Reels!
   if (reelsMode === 'orbit'){
-    const or = orbitEl.getBoundingClientRect();
-    const oSpan = Math.max(1, orbitEl.offsetHeight - innerHeight);
-    const op = Math.min(1, Math.max(0, -or.top / oSpan));
-    const maxAngle = Math.PI * 2 * (Math.max(1, verList.length - 1) / Math.max(1, verList.length));
-    scrollOrbitAng = -op * maxAngle;
+    if (innerWidth > 1020){
+      const or = orbitEl.getBoundingClientRect();
+      const oSpan = Math.max(1, orbitEl.offsetHeight - innerHeight);
+      const op = Math.min(1, Math.max(0, -or.top / oSpan));
+      const maxAngle = Math.PI * 2 * (Math.max(1, verList.length - 1) / Math.max(1, verList.length));
+      const nextA = -op * maxAngle;
+      if (Math.abs(nextA - scrollOrbitAng) > 0.0005){ scrollOrbitAng = nextA; orbitDirty = true; }
+    } else if (scrollOrbitAng !== 0){
+      scrollOrbitAng = 0; orbitDirty = true;
+    }
   }
 }
 addEventListener('scroll', onScroll, {passive:true});
 
-// Mobile single-active-card autoplay (prevents iOS Safari multi-video decode stutter!)
-let io, playingCard = null;
-function bindMobilePlay(){
-  if (!isTouch) return;
-  io && io.disconnect();
-  playingCard = null;
-  io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      const c = e.target, vd = c.querySelector('video');
-      if (e.isIntersecting){
-        if (playingCard && playingCard !== c){
-          playingCard.classList.remove('play');
-          playingCard.querySelector('video')?.pause();
-        }
-        playingCard = c;
-        c.classList.add('play');
-        vd.play().catch(()=>{});
-      } else {
-        c.classList.remove('play');
-        vd.pause();
-        if (playingCard === c) playingCard = null;
-      }
-    });
-  }, {threshold:.65});
-  document.querySelectorAll('.card').forEach(c => io.observe(c));
-}
 drawHor('all');
 buildOrbit(VER);
 onScroll();
@@ -2130,22 +2190,33 @@ NICHES.forEach(([name, pl], idx) => {
   niEl.appendChild(s);
 });
 
-/* Modal Cinema */
+/* Modal Cinema (Synchronous iOS play() in user gesture + poster + spinner!) */
 const M = document.getElementById('modal'), mf = document.getElementById('mf'), mp = document.getElementById('mp'), mt = document.getElementById('mt');
 const mPrev = document.getElementById('mPrev'), mNext = document.getElementById('mNext');
 let modalList = [], modalIdx = -1;
 function openModal(w, list){
+  const prevV = mf.querySelector('video');
+  if (prevV){ prevV.pause(); prevV.removeAttribute('src'); prevV.load(); }
   reel.pause();
-  orbNodes.forEach(nd => { nd.v.pause(); });
-  if (playingCard){ playingCard.classList.remove('play'); playingCard.querySelector('video')?.pause(); }
+  orbNodes.forEach(nd => { if (nd.v) nd.v.pause(); });
   modalList = list || [];
   modalIdx = list ? list.findIndex(x => x.id === w.id) : -1;
   mPrev.style.display = mNext.style.display = modalIdx >= 0 ? '' : 'none';
   mp.className = 'mpanel' + (w.kind === 'reels' ? ' v' : '');
-  mf.innerHTML = `<video src="${w.full}" controls autoplay playsinline></video>`;
+  mf.innerHTML = '<div class="m-spin"></div>';
+  const vid = document.createElement('video');
+  vid.src = w.full;
+  if (w.poster) vid.poster = w.poster;
+  vid.controls = true;
+  vid.playsInline = true;
+  vid.setAttribute('playsinline', '');
+  vid.setAttribute('webkit-playsinline', '');
+  vid.preload = 'auto';
+  mf.appendChild(vid);
   mt.textContent = w.title;
   M.classList.add('on');
-  document.body.style.overflow = 'hidden';
+  const p = vid.play();
+  if (p && p.catch) p.catch(()=>{});
 }
 function stepModal(dir){
   if (modalIdx < 0 || !modalList.length) return;
@@ -2153,9 +2224,11 @@ function stepModal(dir){
   openModal(modalList[modalIdx], modalList);
 }
 function closeModal(){
-  M.classList.remove('on'); mf.innerHTML = '';
-  document.body.style.overflow = '';
-  reel.play().catch(()=>{});
+  const v = mf.querySelector('video');
+  if (v){ v.pause(); v.removeAttribute('src'); v.load(); }
+  M.classList.remove('on');
+  mf.innerHTML = '';
+  if (reelInView) reel.play().catch(()=>{});
 }
 mPrev.onclick = () => stepModal(-1); mNext.onclick = () => stepModal(1);
 document.getElementById('mx').onclick = closeModal; M.onclick = e => { if (e.target === M) closeModal(); };
