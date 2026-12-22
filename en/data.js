@@ -1,354 +1,360 @@
 window.WORKS=[
  {
+  "id": "cb_k1",
   "tags": [
+   "gfx",
+   "conv",
+   "head"
+  ],
+  "kind": "head",
+  "niche": "crypto · sales video",
+  "title": "Crypto breakdown: 2D/3D motion graphics on every beat",
+  "badge": "2D/3D",
+  "dur": 64,
+  "src": "../media/cb_k1.mp4",
+  "poster": "../media/cb_k1.jpg",
+  "full": "../media/full/cb_k1.mp4"
+ },
+ {
+  "id": "cb_k3",
+  "tags": [
+   "gfx",
+   "conv",
+   "head"
+  ],
+  "kind": "head",
+  "niche": "crypto · 3D motion",
+  "title": "Trading & risk: Blender 3D coin tower, glass UI, hook",
+  "badge": "3D",
+  "dur": 50,
+  "src": "../media/cb_k3.mp4",
+  "poster": "../media/cb_k3.jpg",
+  "full": "../media/full/cb_k3.mp4"
+ },
+ {
+  "id": "anya_zhor",
+  "tags": [
+   "gfx",
+   "head",
+   "course"
+  ],
+  "kind": "head",
+  "niche": "medicine · course",
+  "title": "Evening cravings: masked intro, motion titles & infographics",
+  "badge": "infographics",
+  "dur": 52,
+  "src": "../media/anya_zhor.mp4",
+  "poster": "../media/anya_zhor.jpg",
+  "full": "../media/full/anya_zhor.mp4"
+ },
+ {
+  "id": "anya_r_a1",
+  "tags": [
+   "reels",
+   "gfx"
+  ],
+  "kind": "reels",
+  "niche": "medicine · motion",
+  "title": "Your brain defends your peak weight",
+  "badge": "NEW",
+  "dur": 39,
+  "src": "../media/anya_r_a1.mp4",
+  "poster": "../media/anya_r_a1.jpg",
+  "full": "../media/full/anya_r_a1.mp4"
+ },
+ {
+  "id": "anya_r_a4",
+  "tags": [
+   "reels",
+   "gfx"
+  ],
+  "kind": "reels",
+  "niche": "medicine · motion",
+  "title": "Step method: how to outsmart your brain",
+  "badge": "NEW",
+  "dur": 46,
+  "src": "../media/anya_r_a4.mp4",
+  "poster": "../media/anya_r_a4.jpg",
+  "full": "../media/full/anya_r_a4.mp4"
+ },
+ {
+  "id": "anya_r_b1",
+  "tags": [
+   "reels",
+   "gfx"
+  ],
+  "kind": "reels",
+  "niche": "medicine · motion",
+  "title": "Evening cravings: physiology over willpower",
+  "badge": "NEW",
+  "dur": 46,
+  "src": "../media/anya_r_b1.mp4",
+  "poster": "../media/anya_r_b1.jpg",
+  "full": "../media/full/anya_r_b1.mp4"
+ },
+ {
+  "id": "anya_r_c2",
+  "tags": [
+   "reels",
+   "gfx"
+  ],
+  "kind": "reels",
+  "niche": "medicine · motion",
+  "title": "Normal weight and hidden diabetes risk",
+  "badge": "NEW",
+  "dur": 50,
+  "src": "../media/anya_r_c2.mp4",
+  "poster": "../media/anya_r_c2.jpg",
+  "full": "../media/full/anya_r_c2.mp4"
+ },
+ {
+  "id": "club_3d",
+  "tags": [
+   "gfx",
+   "course",
+   "conv"
+  ],
+  "kind": "head",
+  "niche": "wellness · 3D motion",
+  "title": "Online club: clean light 3D motion, UI schemes & split-screens",
+  "badge": "3D · UI",
+  "dur": 46,
+  "src": "../media/club_3d.mp4",
+  "poster": "../media/club_3d.jpg",
+  "full": "../media/full/club_3d.mp4"
+ },
+ {
+  "id": "sad_z6",
+  "tags": [
+   "gfx",
+   "head"
+  ],
+  "kind": "head",
+  "niche": "gardening · tracking",
+  "title": "Tree lichen explained: in-frame callouts & motion tracking",
+  "badge": "tracking",
+  "dur": 57,
+  "src": "../media/sad_z6.mp4",
+  "poster": "../media/sad_z6.jpg",
+  "full": "../media/full/sad_z6.mp4"
+ },
+ {
+  "id": "lar_99",
+  "tags": [
+   "gfx",
+   "head"
+  ],
+  "kind": "head",
+  "niche": "yoga · wellness",
+  "title": "Anatomy without myths: animated atlas & multicam edit",
+  "badge": "atlas",
+  "dur": 49,
+  "src": "../media/lar_99.mp4",
+  "poster": "../media/lar_99.jpg",
+  "full": "../media/full/lar_99.mp4"
+ },
+ {
+  "id": "kochkin",
+  "tags": [
+   "gfx",
    "conv",
    "course"
   ],
-  "niche": "sales video · course",
   "kind": "head",
-  "title": "Finding your purpose: neon, infographics, inserts",
+  "niche": "sales video · course",
+  "title": "Finding your purpose: neon, infographics & visual inserts",
+  "badge": "hit",
   "dur": 71,
   "src": "../media/kochkin.mp4",
   "poster": "../media/kochkin.jpg",
   "full": "../media/full/kochkin.mp4"
  },
  {
+  "id": "lar_translate",
   "tags": [
    "translate",
    "head"
   ],
-  "niche": "localization · 12 languages",
   "kind": "head",
-  "title": "One video in 12 languages: dubbing and translated graphics",
+  "niche": "localization · 12 languages",
+  "title": "One video in 12 languages: dubbing & localized motion graphics",
+  "badge": "12 langs",
   "dur": 62,
   "src": "../media/lar_translate.mp4",
   "poster": "../media/lar_translate.jpg",
   "full": "../media/full/lar_translate.mp4"
  },
  {
+  "id": "evenko_cash",
+  "tags": [
+   "gfx",
+   "head"
+  ],
+  "kind": "head",
+  "niche": "business · storytelling",
+  "title": "Where money leaks: editorial cards & crisp pacing",
+  "badge": "editorial",
+  "dur": 41,
+  "src": "../media/evenko_cash.mp4",
+  "poster": "../media/evenko_cash.jpg",
+  "full": "../media/full/evenko_cash.mp4"
+ },
+ {
+  "id": "anya_r_a3",
+  "tags": [
+   "reels",
+   "gfx"
+  ],
+  "kind": "reels",
+  "niche": "medicine · motion",
+  "title": "Dieting pulls the handbrake: emergency mode",
+  "badge": "NEW",
+  "dur": 50,
+  "src": "../media/anya_r_a3.mp4",
+  "poster": "../media/anya_r_a3.jpg",
+  "full": "../media/full/anya_r_a3.mp4"
+ },
+ {
+  "id": "lar_r99",
   "tags": [
    "reels"
   ],
-  "niche": "event",
   "kind": "reels",
-  "title": "Event decor teardown #1 — overview",
-  "dur": 129,
-  "src": "../media/dino1.mp4",
-  "poster": "../media/dino1.jpg",
-  "full": "../media/full/dino1.mp4"
+  "niche": "yoga · wellness",
+  "title": "Underarm bulges: it is not fat",
+  "badge": "",
+  "dur": 59,
+  "src": "../media/lar_r99.mp4",
+  "poster": "../media/lar_r99.jpg",
+  "full": "../media/full/lar_r99.mp4"
  },
  {
+  "id": "rftv_masgutov",
   "tags": [
-   "reels"
-  ],
-  "niche": "event",
-  "kind": "reels",
-  "title": "Event decor teardown #2 — the details",
-  "dur": 103,
-  "src": "../media/dino2.mp4",
-  "poster": "../media/dino2.jpg",
-  "full": "../media/full/dino2.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "event",
-  "kind": "reels",
-  "title": "Event decor teardown #3 — good contractor or bad one",
-  "dur": 131,
-  "src": "../media/dino3.mp4",
-  "poster": "../media/dino3.jpg",
-  "full": "../media/full/dino3.mp4"
- },
- {
-  "tags": [
+   "reels",
    "podcast"
   ],
+  "kind": "reels",
   "niche": "podcast",
-  "kind": "podcast",
-  "title": "Podcast teaser: “I have no degree”",
-  "dur": 39,
-  "src": "../media/rftt_diana.mp4",
-  "poster": "../media/rftt_diana.jpg",
-  "full": "../media/full/rftt_diana.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "yoga",
-  "kind": "head",
-  "title": "Legs without varicose veins: intro, exercise titles",
-  "dur": 79,
-  "src": "../media/lar_veins.mp4",
-  "poster": "../media/lar_veins.jpg",
-  "full": "../media/full/lar_veins.mp4"
- },
- {
-  "tags": [
-   "head",
-   "course",
-   "conv"
-  ],
-  "niche": "medicine · course",
-  "kind": "head",
-  "title": "5 habits that help you lose weight",
-  "dur": 44,
-  "src": "../media/anya_DXKWXpKb5tY.mp4",
-  "poster": "../media/anya_DXKWXpKb5tY.jpg",
-  "full": "../media/full/anya_DXKWXpKb5tY.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "fitness",
-  "kind": "head",
-  "title": "3 techniques for women’s health",
-  "dur": 44,
-  "src": "../media/ero_EURJVkpQSJE.mp4",
-  "poster": "../media/ero_EURJVkpQSJE.jpg",
-  "full": "../media/full/ero_EURJVkpQSJE.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "yoga",
-  "kind": "head",
-  "title": "Glutes workout: stock footage, collages, infographics",
-  "dur": 82,
-  "src": "../media/lar_glutes.mp4",
-  "poster": "../media/lar_glutes.jpg",
-  "full": "../media/full/lar_glutes.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "gardening",
-  "kind": "head",
-  "title": "How to prune a cherry tree in autumn",
-  "dur": 44,
-  "src": "../media/sad_E8vcTa5dvzo.mp4",
-  "poster": "../media/sad_E8vcTa5dvzo.jpg",
-  "full": "../media/full/sad_E8vcTa5dvzo.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "online education",
-  "kind": "head",
-  "title": "Intro and inserts: money and mindset",
-  "dur": 68,
-  "src": "../media/gvalov.mp4",
-  "poster": "../media/gvalov.jpg",
-  "full": "../media/full/gvalov.mp4"
- },
- {
-  "tags": [
-   "podcast"
-  ],
-  "niche": "podcast",
-  "kind": "podcast",
-  "title": "Podcast: making a true-crime docuseries",
-  "dur": 44,
-  "src": "../media/rft_gtAQhWnEEno.mp4",
-  "poster": "../media/rft_gtAQhWnEEno.jpg",
-  "full": "../media/full/rft_gtAQhWnEEno.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "parenting",
-  "kind": "head",
-  "title": "Conflict-prone kids: good or bad?",
-  "dur": 44,
-  "src": "../media/shamil_9pmqN1EgOxg.mp4",
-  "poster": "../media/shamil_9pmqN1EgOxg.jpg",
-  "full": "../media/full/shamil_9pmqN1EgOxg.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "gardening",
-  "kind": "head",
-  "title": "Top 10 garden tools",
-  "dur": 44,
-  "src": "../media/sad_iMtjyNC5mfw.mp4",
-  "poster": "../media/sad_iMtjyNC5mfw.jpg",
-  "full": "../media/full/sad_iMtjyNC5mfw.mp4"
- },
- {
-  "tags": [
-   "podcast"
-  ],
-  "niche": "medicine",
-  "kind": "podcast",
-  "title": "Podcast with an endocrinologist: how hormones shape your body",
-  "dur": 44,
-  "src": "../media/rft_asWhMUyWPJQ.mp4",
-  "poster": "../media/rft_asWhMUyWPJQ.jpg",
-  "full": "../media/full/rft_asWhMUyWPJQ.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "parenting",
-  "kind": "head",
-  "title": "When a mom loses authority: behavior types explained",
-  "dur": 44,
-  "src": "../media/shamil_nzDnXJ1bs6g.mp4",
-  "poster": "../media/shamil_nzDnXJ1bs6g.jpg",
-  "full": "../media/full/shamil_nzDnXJ1bs6g.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "fitness",
-  "kind": "head",
-  "title": "Women’s health: a technique that works",
-  "dur": 44,
-  "src": "../media/ero_jMt9BanIx1o.mp4",
-  "poster": "../media/ero_jMt9BanIx1o.jpg",
-  "full": "../media/full/ero_jMt9BanIx1o.mp4"
- },
- {
-  "tags": [
-   "podcast"
-  ],
-  "niche": "podcast",
-  "kind": "podcast",
-  "title": "Motion insert: animated letter in a podcast",
-  "dur": 19,
-  "src": "../media/rftm_obraz.mp4",
-  "poster": "../media/rftm_obraz.jpg",
-  "full": "../media/full/rftm_obraz.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "parenting",
-  "kind": "head",
-  "title": "Games that develop a child’s brain",
-  "dur": 44,
-  "src": "../media/shamil_MHb9KDDqHYs.mp4",
-  "poster": "../media/shamil_MHb9KDDqHYs.jpg",
-  "full": "../media/full/shamil_MHb9KDDqHYs.mp4"
- },
- {
-  "tags": [
-   "head"
-  ],
-  "niche": "gardening",
-  "kind": "head",
-  "title": "The worst garden tools",
-  "dur": 44,
-  "src": "../media/sad_oKAiag52V6s.mp4",
-  "poster": "../media/sad_oKAiag52V6s.jpg",
-  "full": "../media/full/sad_oKAiag52V6s.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "yoga",
-  "kind": "reels",
-  "title": "Legs without varicose veins",
-  "dur": 46,
-  "src": "../media/larv_veins.mp4",
-  "poster": "../media/larv_veins.jpg",
-  "full": "../media/full/larv_veins.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "yoga",
-  "kind": "reels",
-  "title": "Glutes in 5 minutes",
-  "dur": 24,
-  "src": "../media/larv_glutes.mp4",
-  "poster": "../media/larv_glutes.jpg",
-  "full": "../media/full/larv_glutes.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "yoga",
-  "kind": "reels",
-  "title": "−20 cm off your thighs",
-  "dur": 36,
-  "src": "../media/larv_thighs.mp4",
-  "poster": "../media/larv_thighs.jpg",
-  "full": "../media/full/larv_thighs.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "yoga",
-  "kind": "reels",
-  "title": "Breathing for weight loss",
-  "dur": 35,
-  "src": "../media/larv_breath.mp4",
-  "poster": "../media/larv_breath.jpg",
-  "full": "../media/full/larv_breath.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "podcast",
-  "kind": "reels",
   "title": "Vertical podcast teaser",
+  "badge": "",
   "dur": 37,
   "src": "../media/rftv_masgutov.mp4",
   "poster": "../media/rftv_masgutov.jpg",
   "full": "../media/full/rftv_masgutov.mp4"
  },
  {
+  "id": "rftv_shamil",
   "tags": [
-   "reels"
+   "reels",
+   "podcast"
   ],
-  "niche": "podcast",
   "kind": "reels",
+  "niche": "podcast",
   "title": "Vertical podcast teaser",
+  "badge": "",
   "dur": 46,
   "src": "../media/rftv_shamil.mp4",
   "poster": "../media/rftv_shamil.jpg",
   "full": "../media/full/rftv_shamil.mp4"
  },
  {
+  "id": "rftt_diana",
+  "tags": [
+   "podcast"
+  ],
+  "kind": "podcast",
+  "niche": "podcast",
+  "title": "Podcast teaser: “I have no degree”",
+  "badge": "",
+  "dur": 39,
+  "src": "../media/rftt_diana.mp4",
+  "poster": "../media/rftt_diana.jpg",
+  "full": "../media/full/rftt_diana.mp4"
+ },
+ {
+  "id": "rft_gtAQhWnEEno",
+  "tags": [
+   "podcast"
+  ],
+  "kind": "podcast",
+  "niche": "podcast",
+  "title": "Podcast: making a true-crime docuseries",
+  "badge": "",
+  "dur": 44,
+  "src": "../media/rft_gtAQhWnEEno.mp4",
+  "poster": "../media/rft_gtAQhWnEEno.jpg",
+  "full": "../media/full/rft_gtAQhWnEEno.mp4"
+ },
+ {
+  "id": "rftm_obraz",
+  "tags": [
+   "podcast",
+   "gfx"
+  ],
+  "kind": "podcast",
+  "niche": "podcast · motion",
+  "title": "Motion insert: animated letter in a podcast",
+  "badge": "motion",
+  "dur": 19,
+  "src": "../media/rftm_obraz.mp4",
+  "poster": "../media/rftm_obraz.jpg",
+  "full": "../media/full/rftm_obraz.mp4"
+ },
+ {
+  "id": "rft_asWhMUyWPJQ",
+  "tags": [
+   "podcast"
+  ],
+  "kind": "podcast",
+  "niche": "medicine · podcast",
+  "title": "Podcast with an endocrinologist: how hormones shape your body",
+  "badge": "",
+  "dur": 44,
+  "src": "../media/rft_asWhMUyWPJQ.mp4",
+  "poster": "../media/rft_asWhMUyWPJQ.jpg",
+  "full": "../media/full/rft_asWhMUyWPJQ.mp4"
+ },
+ {
+  "id": "ero_EURJVkpQSJE",
+  "tags": [
+   "head"
+  ],
+  "kind": "head",
+  "niche": "fitness",
+  "title": "3 techniques for women’s health",
+  "badge": "",
+  "dur": 44,
+  "src": "../media/ero_EURJVkpQSJE.mp4",
+  "poster": "../media/ero_EURJVkpQSJE.jpg",
+  "full": "../media/full/ero_EURJVkpQSJE.mp4"
+ },
+ {
+  "id": "shamil_9pmqN1EgOxg",
+  "tags": [
+   "head"
+  ],
+  "kind": "head",
+  "niche": "parenting",
+  "title": "Conflict-prone kids: good or bad?",
+  "badge": "",
+  "dur": 44,
+  "src": "../media/shamil_9pmqN1EgOxg.mp4",
+  "poster": "../media/shamil_9pmqN1EgOxg.jpg",
+  "full": "../media/full/shamil_9pmqN1EgOxg.mp4"
+ },
+ {
+  "id": "sad_QEn5CEC6Rcc",
   "tags": [
    "reels"
   ],
-  "niche": "gardening",
   "kind": "reels",
+  "niche": "gardening",
   "title": "Does your garden need compost?",
+  "badge": "",
   "dur": 48,
   "src": "../media/sad_QEn5CEC6Rcc.mp4",
   "poster": "../media/sad_QEn5CEC6Rcc.jpg",
   "full": "../media/full/sad_QEn5CEC6Rcc.mp4"
- },
- {
-  "tags": [
-   "reels"
-  ],
-  "niche": "gardening",
-  "kind": "reels",
-  "title": "The most useless garden tools",
-  "dur": 44,
-  "src": "../media/sad_qjDZ-Lwgdvc.mp4",
-  "poster": "../media/sad_qjDZ-Lwgdvc.jpg",
-  "full": "../media/full/sad_qjDZ-Lwgdvc.mp4"
  }
 ];
