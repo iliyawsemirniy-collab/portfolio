@@ -59,7 +59,7 @@ video,img,svg{display:block}
 .on-dot:hover i{background:var(--gold);border-color:var(--gold);transform:scale(1.2)}
 .on-dot.on i{background:var(--gold);border-color:#fff;box-shadow:0 0 14px var(--gold),0 0 0 4px rgba(255,208,147,.18);transform:scale(1.18)}
 
-/* TOP NAVIGATION (with solid top bleed shield so iOS 26 never leaks content above bar!) */
+/* TOP NAVIGATION (with solid top bleed shield for iOS 26!) */
 nav.top{position:fixed;top:0;left:0;right:0;z-index:70;
   transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 nav.top.scrolled,nav.top.menu-open{background:rgba(6,4,15,.92);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
@@ -80,7 +80,7 @@ nav.top.scrolled::before,nav.top.menu-open::before{content:"";position:absolute;
   border:1px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.04);transition:all .25s;white-space:nowrap}
 .nav-contact:hover{background:#fff;color:#06040f;border-color:#fff;box-shadow:0 0 28px rgba(255,208,147,.4)}
 
-/* Mobile Burger & Cosmic Drawer Menu (Hidden on Desktop) */
+/* Mobile Burger & Cosmic Drawer Menu */
 .nav-burger{display:none;width:38px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
   background:rgba(255,255,255,.05);place-items:center;position:relative;transition:border-color .2s,background .2s}
 .nav-burger:active{transform:scale(.94)}
@@ -131,28 +131,30 @@ nav.top.scrolled::before,nav.top.menu-open::before{content:"";position:absolute;
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .btn-solid{font:700 14px var(--disp);letter-spacing:.02em;padding:14px 26px;border-radius:4px;
   background:#ffffff;color:#06040f;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 16px 46px -8px rgba(255,190,130,.52);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s;will-change:transform}
-.btn-solid:hover{background:var(--gold);box-shadow:0 22px 54px -8px rgba(255,190,130,.85)}
+  box-shadow:0 16px 46px -8px rgba(255,190,130,.58);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s;will-change:transform;
+  animation:ctaGlow 3.6s ease-in-out infinite}
+@keyframes ctaGlow{0%,100%{box-shadow:0 14px 40px -8px rgba(255,190,130,.48)}50%{box-shadow:0 18px 54px -6px rgba(255,190,130,.85)}}
+.btn-solid:hover{background:var(--gold)}
 .btn-solid:active{transform:scale(.97)}
 .btn-ghost{font:700 14px var(--disp);letter-spacing:.02em;padding:14px 24px;border-radius:4px;
   border:1px solid rgba(255,255,255,.42);background:rgba(6,4,15,.55);backdrop-filter:blur(10px);
   color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,color .25s,background .25s;will-change:transform}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:rgba(6,4,15,.82)}
 .btn-ghost:active{transform:scale(.97)}
-.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 10px var(--mono);letter-spacing:.26em;color:rgba(255,255,255,.68)}
-.scroll-cue i{width:1px;height:30px;background:linear-gradient(180deg,var(--gold),transparent);animation:pulseBeam 2.2s ease-in-out infinite}
-@keyframes pulseBeam{0%,100%{opacity:.35;transform:scaleY(.72)}50%{opacity:1;transform:scaleY(1)}}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 10px var(--mono);letter-spacing:.26em;color:rgba(255,255,255,.72)}
+.scroll-cue i{width:1px;height:30px;background:linear-gradient(180deg,var(--gold),transparent);animation:pulseBeam 1.9s ease-in-out infinite}
+@keyframes pulseBeam{0%,100%{opacity:.3;transform:scaleY(.65)}50%{opacity:1;transform:scaleY(1.08)}}
 
 /* =========================================================================
-   ANIMATED 3D PLANET WIDGET SYSTEM
+   ANIMATED 3D PLANET WIDGET SYSTEM (High-contrast visible iOS Safari spin!)
    ========================================================================= */
 .dock-shell{position:relative;margin-top:24px}
 .planet-dock{position:relative;display:flex;align-items:flex-start;gap:14px;padding:14px 6px 6px;overflow-x:auto;scrollbar-width:none;max-width:100%;
   scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .planet-dock::-webkit-scrollbar{display:none}
 .planet-dock::before{content:"";position:absolute;left:24px;right:24px;top:40px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,208,147,.22) 15%,rgba(244,114,182,.26) 50%,rgba(129,140,248,.22) 85%,transparent);pointer-events:none}
-.planet-dock.rose::before{background:linear-gradient(90deg,transparent,rgba(244,114,182,.32) 20%,rgba(255,208,147,.25) 80%,transparent)}
+  background:linear-gradient(90deg,transparent,rgba(255,208,147,.26) 15%,rgba(244,114,182,.30) 50%,rgba(129,140,248,.26) 85%,transparent);pointer-events:none}
+.planet-dock.rose::before{background:linear-gradient(90deg,transparent,rgba(244,114,182,.36) 20%,rgba(255,208,147,.28) 80%,transparent)}
 
 .dock-shell::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;pointer-events:none;z-index:4;
   background:linear-gradient(90deg,rgba(6,4,15,0),rgba(6,4,15,.94) 85%);opacity:0;transition:opacity .25s}
@@ -170,52 +172,81 @@ nav.top.scrolled::before,nav.top.menu-open::before{content:"";position:absolute;
   transition:transform .25s,background .25s,border-color .25s;flex:none;min-width:108px;cursor:pointer;scroll-snap-align:center}
 .p-btn:hover{transform:translateY(-4px);background:rgba(255,255,255,.03)}
 .p-btn:active{transform:scale(.95)}
-.p-btn[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
-  border-color:color-mix(in srgb,var(--pg) 50%,transparent);box-shadow:0 16px 38px -14px color-mix(in srgb,var(--pg) 55%,transparent)}
+.p-btn[aria-selected=true]{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border-color:color-mix(in srgb,var(--pg) 55%,transparent);box-shadow:0 16px 38px -14px color-mix(in srgb,var(--pg) 60%,transparent)}
 
 .p-orb-wrap{position:relative;width:46px;height:46px;display:grid;place-items:center}
-.p-halo{position:absolute;inset:-6px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--pg) 55%,transparent);
-  opacity:0;transform:scale(.85);transition:all .35s;animation:spin 14s linear infinite}
+/* Every planet has a live orbiting satellite halo (subtle when inactive, glowing bright when selected!) */
+.p-halo{position:absolute;inset:-5px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--pg) 42%,transparent);
+  opacity:.36;transform:scale(.95);transition:opacity .3s,transform .3s;animation:spin 9s linear infinite}
 .p-halo::after{content:"";position:absolute;top:-2.5px;left:50%;width:5px;height:5px;border-radius:50%;
   background:#fff;box-shadow:0 0 10px var(--pg)}
-.p-btn:hover .p-halo,.p-btn[aria-selected=true] .p-halo{opacity:1;transform:scale(1)}
+.p-btn:hover .p-halo,.p-btn[aria-selected=true] .p-halo{opacity:1;transform:scale(1.04);border-color:color-mix(in srgb,var(--pg) 70%,transparent)}
 
+/* 3D Rotating Sphere — explicit Safari-safe animation (NO CSS var inside shorthand!) + high-contrast gliding bands/continents! */
 .p-sphere{position:relative;width:36px;height:36px;border-radius:50%;overflow:hidden;
-  box-shadow:inset -10px -8px 14px rgba(4,2,12,.88),inset 5px 5px 10px rgba(255,255,255,.28),0 0 18px -4px color-mix(in srgb,var(--pg) 70%,transparent);
+  transform:translateZ(0);-webkit-mask-image:-webkit-radial-gradient(white,black);
+  box-shadow:inset -9px -7px 13px rgba(4,2,12,.86),inset 5px 5px 10px rgba(255,255,255,.32),0 0 20px -4px color-mix(in srgb,var(--pg) 72%,transparent);
   transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.p-btn:hover .p-sphere,.p-btn[aria-selected=true] .p-sphere{transform:scale(1.14);
-  box-shadow:inset -10px -8px 14px rgba(4,2,12,.82),inset 6px 6px 12px rgba(255,255,255,.42),0 0 28px -2px var(--pg)}
-.p-sphere::before{content:"";position:absolute;inset:-2px;width:220%;height:100%;
-  animation:planetSpin var(--spd,16s) linear infinite;will-change:transform}
-.p-btn:hover .p-sphere::before{animation-duration:calc(var(--spd,16s) * .45)}
+.p-btn:hover .p-sphere,.p-btn[aria-selected=true] .p-sphere{transform:scale(1.14) translateZ(0);
+  box-shadow:inset -9px -7px 13px rgba(4,2,12,.80),inset 6px 6px 12px rgba(255,255,255,.45),0 0 28px -2px var(--pg)}
+.p-sphere::before{content:"";position:absolute;top:0;left:0;width:200%;height:100%;
+  animation:planetSpin 5.5s linear infinite;will-change:transform}
 .p-sphere::after{content:"";position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 28% 26%,rgba(255,255,255,.42) 0%,transparent 38%,rgba(5,3,16,.78) 88%)}
+  background:radial-gradient(circle at 28% 26%,rgba(255,255,255,.45) 0%,transparent 38%,rgba(5,3,16,.80) 88%)}
 
-@keyframes planetSpin{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes planetSpin{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinRev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes ringTilt{0%,100%{transform:rotate(-24deg) scaleY(1)}50%{transform:rotate(-16deg) scaleY(1.08)}}
 
-.p-ring{position:absolute;width:62px;height:18px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pg) 72%,#fff);
-  transform:rotate(-22deg);pointer-events:none;box-shadow:0 0 10px -2px var(--pg);opacity:.78;
-  clip-path:polygon(0 45%,100% 45%,100% 100%,0 100%)}
-.p-ring-back{position:absolute;width:62px;height:18px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pg) 45%,transparent);
-  transform:rotate(-22deg);pointer-events:none;opacity:.55;z-index:-1}
+.p-ring{position:absolute;width:62px;height:18px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pg) 76%,#fff);
+  transform:rotate(-22deg);pointer-events:none;box-shadow:0 0 10px -2px var(--pg);opacity:.82;
+  clip-path:polygon(0 45%,100% 45%,100% 100%,0 100%);animation:ringTilt 5s ease-in-out infinite}
+.p-ring-back{position:absolute;width:62px;height:18px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--pg) 48%,transparent);
+  transform:rotate(-22deg);pointer-events:none;opacity:.58;z-index:-1;animation:ringTilt 5s ease-in-out infinite}
 
-.p-sphere.sun{--spd:14s;background:#f59e0b}
-.p-sphere.sun::before{background:repeating-linear-gradient(108deg,#fff3c4 0%,#ffb86c 14%,#ff6b35 28%,#ffd093 42%,#fff3c4 50%)}
-.p-sphere.saturn{--spd:18s;background:#d946ef}
-.p-sphere.saturn::before{background:repeating-linear-gradient(100deg,#fbcfe8 0%,#f472b6 14%,#86198f 28%,#ffd093 40%,#fbcfe8 50%)}
-.p-sphere.mars{--spd:15s;background:#ea580c}
-.p-sphere.mars::before{background:repeating-linear-gradient(115deg,#ff9e58 0%,#ef4444 16%,#7c2d12 32%,#fb923c 44%,#ff9e58 50%)}
-.p-sphere.earth{--spd:20s;background:#2563eb}
-.p-sphere.earth::before{background:repeating-linear-gradient(105deg,#93c5fd 0%,#3b82f6 14%,#1e3a8a 26%,#38bdf8 38%,#e0f2fe 46%,#93c5fd 50%)}
-.p-sphere.emerald{--spd:19s;background:#059669}
-.p-sphere.emerald::before{background:repeating-linear-gradient(110deg,#a7f3d0 0%,#34d399 16%,#065f46 32%,#2dd4bf 44%,#a7f3d0 50%)}
-.p-sphere.nebula{--spd:17s;background:#7c3aed}
-.p-sphere.nebula::before{background:repeating-linear-gradient(104deg,#e9d5ff 0%,#a855f7 15%,#4c1d95 30%,#f472b6 43%,#e9d5ff 50%)}
-.p-sphere.ice{--spd:22s;background:#0284c7}
-.p-sphere.ice::before{background:repeating-linear-gradient(102deg,#e0f2fe 0%,#7dd3fc 16%,#1e40af 32%,#a5f3fc 44%,#e0f2fe 50%)}
-.p-sphere.rose{--spd:15s;background:#db2777}
-.p-sphere.rose::before{background:repeating-linear-gradient(108deg,#fce7f3 0%,#f472b6 16%,#500724 32%,#fb7185 44%,#fce7f3 50%)}
+/* High-contrast seamless planetary surface maps (clearly moving blobs + storm bands across 50% period!) */
+.p-sphere.sun{background:#f59e0b}
+.p-sphere.sun::before{animation-duration:4.6s;
+  background-image:radial-gradient(circle at 18% 36%,#fff9db 0%,transparent 22%),radial-gradient(circle at 68% 36%,#fff9db 0%,transparent 22%),
+    radial-gradient(circle at 38% 66%,#b45309 0%,transparent 24%),radial-gradient(circle at 88% 66%,#b45309 0%,transparent 24%),
+    repeating-linear-gradient(90deg,#ffd093 0%,#ff6b35 16%,#fff3c4 32%,#d97706 42%,#ffd093 50%)}
+.p-sphere.saturn{background:#c026d3}
+.p-sphere.saturn::before{animation-duration:5.8s;
+  background-image:radial-gradient(circle at 22% 45%,#fdf4ff 0%,transparent 20%),radial-gradient(circle at 72% 45%,#fdf4ff 0%,transparent 20%),
+    radial-gradient(circle at 42% 30%,#581c87 0%,transparent 22%),radial-gradient(circle at 92% 30%,#581c87 0%,transparent 22%),
+    repeating-linear-gradient(96deg,#f472b6 0%,#701a75 18%,#ffd093 34%,#ec4899 44%,#f472b6 50%)}
+.p-sphere.mars{background:#dc2626}
+.p-sphere.mars::before{animation-duration:5.0s;
+  background-image:radial-gradient(circle at 20% 42%,#450a0a 0%,transparent 22%),radial-gradient(circle at 70% 42%,#450a0a 0%,transparent 22%),
+    radial-gradient(circle at 40% 62%,#fed7aa 0%,transparent 18%),radial-gradient(circle at 90% 62%,#fed7aa 0%,transparent 18%),
+    repeating-linear-gradient(94deg,#fb923c 0%,#991b1b 20%,#fdba74 36%,#dc2626 45%,#fb923c 50%)}
+.p-sphere.earth{background:#1d4ed8}
+.p-sphere.earth::before{animation-duration:6.4s;
+  background-image:radial-gradient(circle at 18% 40%,#ffffff 0%,transparent 20%),radial-gradient(circle at 68% 40%,#ffffff 0%,transparent 20%),
+    radial-gradient(circle at 36% 62%,#34d399 0%,transparent 22%),radial-gradient(circle at 86% 62%,#34d399 0%,transparent 22%),
+    repeating-linear-gradient(92deg,#60a5fa 0%,#1e3a8a 22%,#bae6fd 38%,#2563eb 46%,#60a5fa 50%)}
+.p-sphere.emerald{background:#059669}
+.p-sphere.emerald::before{animation-duration:6.0s;
+  background-image:radial-gradient(circle at 24% 38%,#ecfdf5 0%,transparent 20%),radial-gradient(circle at 74% 38%,#ecfdf5 0%,transparent 20%),
+    radial-gradient(circle at 44% 66%,#064e3b 0%,transparent 24%),radial-gradient(circle at 94% 66%,#064e3b 0%,transparent 24%),
+    repeating-linear-gradient(94deg,#34d399 0%,#065f46 22%,#a7f3d0 38%,#14b8a6 46%,#34d399 50%)}
+.p-sphere.nebula{background:#7c3aed}
+.p-sphere.nebula::before{animation-duration:5.4s;
+  background-image:radial-gradient(circle at 20% 45%,#f5d0fe 0%,transparent 22%),radial-gradient(circle at 70% 45%,#f5d0fe 0%,transparent 22%),
+    radial-gradient(circle at 42% 35%,#3b0764 0%,transparent 24%),radial-gradient(circle at 92% 35%,#3b0764 0%,transparent 24%),
+    repeating-linear-gradient(95deg,#c084fc 0%,#4c1d95 20%,#f472b6 36%,#8b5cf6 46%,#c084fc 50%)}
+.p-sphere.ice{background:#0284c7}
+.p-sphere.ice::before{animation-duration:6.8s;
+  background-image:radial-gradient(circle at 22% 38%,#ffffff 0%,transparent 20%),radial-gradient(circle at 72% 38%,#ffffff 0%,transparent 20%),
+    radial-gradient(circle at 40% 66%,#1e3a8a 0%,transparent 24%),radial-gradient(circle at 90% 66%,#1e3a8a 0%,transparent 24%),
+    repeating-linear-gradient(92deg,#7dd3fc 0%,#1d4ed8 22%,#e0f2fe 38%,#0ea5e9 46%,#7dd3fc 50%)}
+.p-sphere.rose{background:#db2777}
+.p-sphere.rose::before{animation-duration:4.8s;
+  background-image:radial-gradient(circle at 18% 42%,#fce7f3 0%,transparent 22%),radial-gradient(circle at 68% 42%,#fce7f3 0%,transparent 22%),
+    radial-gradient(circle at 40% 62%,#4c0519 0%,transparent 24%),radial-gradient(circle at 90% 62%,#4c0519 0%,transparent 24%),
+    repeating-linear-gradient(95deg,#f472b6 0%,#831843 20%,#ffd093 36%,#fb7185 46%,#f472b6 50%)}
 
 .p-lbl{font:700 12.5px var(--disp);color:#b9c2d8;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:color .2s}
 .p-lbl sup{font:500 10px var(--mono);color:var(--mute)}
@@ -245,14 +276,14 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .mon-wrap{position:relative;perspective:1200px}
 .mon{position:relative;border-radius:18px;padding:12px;
   background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(15,10,36,.92) 46%,rgba(244,114,182,.09));
-  border:1px solid rgba(255,255,255,.15);
-  box-shadow:0 48px 130px -24px rgba(0,0,0,.92),0 0 90px -28px rgba(255,158,88,.22);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 48px 130px -24px rgba(0,0,0,.92),0 0 90px -28px rgba(255,158,88,.25);
   transition:transform .25s ease-out;will-change:transform}
 .mon-top{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 10px;gap:10px}
 .mon-top .badge-live{display:inline-flex;align-items:center;gap:8px;font:500 10.5px var(--mono);letter-spacing:.12em;color:var(--gold);text-transform:uppercase;min-width:0;overflow:hidden}
 .mon-top .badge-live span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mon-top .badge-live i{width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:rec 1.5s infinite;flex:none}
-@keyframes rec{50%{opacity:.25}}
+.mon-top .badge-live i{width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:rec 1.4s infinite;flex:none}
+@keyframes rec{50%{opacity:.22}}
 .mon-top .res{font:500 10.5px var(--mono);color:#9aa5bf;flex:none}
 .mon .scr{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer}
 .mon .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
@@ -338,10 +369,10 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
   background:rgba(6,4,15,.96);border-bottom:1px solid var(--line);font:500 10.5px var(--mono);letter-spacing:.12em}
 .vf-bar .vf-l{display:inline-flex;align-items:center;gap:8px;color:var(--gold);min-width:0;overflow:hidden}
 .vf-bar .vf-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vf-bar .vf-l i{width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);flex:none}
+.vf-bar .vf-l i{width:6px;height:6px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:rec 1.5s infinite;flex:none}
 .vf-bar .vf-r{color:#c8d2e6;flex:none}
 .vf-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#04030c}
-.vf-slide{position:absolute;inset:0;opacity:0;transform:scale(1.03);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.vf-slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
 .vf-slide.on{opacity:1;transform:scale(1)}
 .vf-slide img{width:100%;height:100%;object-fit:cover}
 .vf-foot{padding:13px 18px;background:rgba(8,6,20,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -350,13 +381,13 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .vf-box:hover .vf-go{background:var(--gold);color:#06040f}
 
 /* =========================================================================
-   LEVEL 03 — 16:9 CARDS (0% CROP, POSTER ALWAYS SAFE UNDER VIDEO!)
+   LEVEL 03 — 16:9 CARDS (0% CROP, POSTER ALWAYS SAFE UNDER VIDEO)
    ========================================================================= */
 .hgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start;margin-top:26px}
 .card{--mx:50%;--my:50%;position:relative;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;
   display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .32s;
   transform-style:preserve-3d;will-change:transform;animation:cardPop .55s cubic-bezier(.16,1,.3,1) both}
-@keyframes cardPop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cardPop{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
 .card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(360px circle at var(--mx) var(--my),rgba(255,208,147,.18),transparent 62%)}
 .card:hover::before{opacity:1}
@@ -392,7 +423,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .card-title{font-weight:700;font-size:clamp(14.5px,1.18vw,17px);line-height:1.3;color:#f3f5fc;text-wrap:balance}
 .card.s6 .card-title,.card.s12 .card-title{font-size:clamp(17px,1.45vw,21px);font-weight:900;letter-spacing:-.015em}
 
-/* LEVEL 04 — COSMIC RING PORTAL: 16:9 -> 9:16 */
+/* LEVEL 04 — COSMIC RING PORTAL: 16:9 -> 9:16 (Counter-rotating rings!) */
 .morph-sec{margin-top:114px;padding:90px 0;position:relative;overflow:hidden;
   background:radial-gradient(60% 85% at 50% 50%,rgba(244,114,182,.14),rgba(129,140,248,.07) 44%,rgba(6,4,15,0) 78%)}
 .morph-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:38px;align-items:center}
@@ -404,9 +435,11 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .m-pill.on-v{border-color:var(--rose);color:var(--rose);box-shadow:0 0 24px -6px rgba(244,114,182,.65)}
 .morph-stage{width:330px;height:280px;display:grid;place-items:center;position:relative}
 .morph-ring{position:absolute;width:274px;height:274px;border-radius:50%;
-  border:1.5px solid rgba(255,208,147,.22);
-  box-shadow:0 0 42px rgba(244,114,182,.18),inset 0 0 42px rgba(244,114,182,.12);pointer-events:none}
-.morph-ring-2{position:absolute;width:244px;height:244px;border-radius:50%;border:1px dashed rgba(255,208,147,.26);animation:spin 32s linear infinite;pointer-events:none}
+  border:1.5px solid rgba(255,208,147,.26);border-top-color:var(--rose);border-right-color:var(--gold);
+  box-shadow:0 0 42px rgba(244,114,182,.22),inset 0 0 42px rgba(244,114,182,.12);pointer-events:none;
+  animation:spin 18s linear infinite}
+.morph-ring-2{position:absolute;width:244px;height:244px;border-radius:50%;border:1px dashed rgba(255,208,147,.34);
+  animation:spinRev 24s linear infinite;pointer-events:none}
 .morph-frame{position:relative;border-radius:14px;border:2px solid var(--gold);
   background:linear-gradient(145deg,rgba(255,208,147,.12),rgba(244,114,182,.12));
   box-shadow:0 0 60px -10px rgba(244,114,182,.4),inset 0 0 28px rgba(255,255,255,.05);
@@ -419,7 +452,6 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 
 /* =========================================================================
    LEVEL 05 — 9:16 3D ORBITAL REELS AROUND ROTATING ROSE WEBGL PLANET
-   Desktop: sticky 280vh scroll orbit. Mobile: ZERO scroll-trap, clean 1-screen swipeable stage!
    ========================================================================= */
 .ver-sec{padding-top:84px;position:relative;overflow-x:clip}
 .ver-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px}
@@ -435,22 +467,22 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .orbit-arena:active{cursor:grabbing}
 
 .orbit-track{position:absolute;width:min(1120px,94vw);height:250px;border-radius:50%;
-  border:1px solid rgba(244,114,182,.22);box-shadow:0 0 60px rgba(244,114,182,.14),inset 0 0 60px rgba(129,140,248,.1);
-  transform:translateY(38px) rotate(-4deg);pointer-events:none;z-index:10}
+  border:1px solid rgba(244,114,182,.28);box-shadow:0 0 60px rgba(244,114,182,.18),inset 0 0 60px rgba(129,140,248,.12);
+  transform:translateY(38px) rotate(-4deg);pointer-events:none;z-index:10;animation:orbitPulse 5s ease-in-out infinite}
 .orbit-track-2{position:absolute;width:min(880px,78vw);height:185px;border-radius:50%;
-  border:1px dashed rgba(255,208,147,.2);transform:translateY(38px) rotate(-4deg);pointer-events:none;z-index:10}
+  border:1px dashed rgba(255,208,147,.26);transform:translateY(38px) rotate(-4deg);pointer-events:none;z-index:10}
+@keyframes orbitPulse{0%,100%{opacity:.72}50%{opacity:1}}
 
 .orbit-planet-box{position:absolute;width:clamp(250px,30vw,420px);aspect-ratio:1;z-index:50;pointer-events:none;
-  transform:translateY(-64px);display:grid;place-items:center;filter:drop-shadow(0 0 64px rgba(244,114,182,.38))}
+  transform:translateY(-64px);display:grid;place-items:center;filter:drop-shadow(0 0 64px rgba(244,114,182,.42))}
 #reelsPlanetGL{width:100%;height:100%}
 
-/* Pure GPU compositor depth shading (::after opacity instead of slow iOS filter:brightness!) */
 .orb-card{position:absolute;left:50%;top:50%;width:clamp(158px,15.5vw,210px);border-radius:16px;overflow:hidden;
   background:#0a0717;border:1.5px solid rgba(244,114,182,.32);cursor:pointer;
   will-change:transform,opacity;transition:border-color .28s,box-shadow .28s}
 .orb-card::after{content:"";position:absolute;inset:0;z-index:4;background:#06040f;opacity:var(--dim,0);pointer-events:none}
 .orb-card.front{border-color:rgba(244,114,182,.92);
-  box-shadow:0 30px 76px -16px rgba(0,0,0,.95),0 0 50px -12px rgba(244,114,182,.6)}
+  box-shadow:0 30px 76px -16px rgba(0,0,0,.95),0 0 54px -10px rgba(244,114,182,.65)}
 .orb-card .orb-media{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#04030a}
 .orb-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .orb-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .32s}
@@ -460,7 +492,6 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .orb-card .orb-play i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.95);color:#06040f;display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.7)}
 .orb-card .orb-play svg{width:18px;height:18px;margin-left:3px}
 
-/* Pagination dots for instant mobile Reel switching */
 .orb-dots{display:none;justify-content:center;align-items:center;gap:7px;padding:6px 0 8px;position:relative;z-index:98}
 .orb-dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.22);transition:all .24s;padding:0}
 .orb-dot.on{width:22px;background:linear-gradient(90deg,var(--rose),var(--gold));box-shadow:0 0 12px rgba(244,114,182,.7)}
@@ -495,56 +526,59 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .vgrid .c-niche{color:#f9a8d4}
 .vgrid .c-badge{background:rgba(244,114,182,.15);border-color:rgba(244,114,182,.38);color:#fbcfe8}
 
-/* SPEAKERS */
+/* SPEAKERS — LIVE ROTATING COSMIC ORBITAL RINGS AROUND EVERY AVATAR! */
 .speakers{display:grid;grid-template-columns:repeat(7,1fr);gap:36px 14px}
 .sp{display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .3s,transform .3s}
 @media (hover:hover){
   .speakers:hover .sp:not(:hover){opacity:.52}
   .sp:hover .ring{transform:scale(1.09);box-shadow:0 0 36px -6px rgba(255,208,147,.6)}
 }
-.ring{position:relative;width:128px;aspect-ratio:1;max-width:100%;border-radius:50%;padding:3px;
-  background:conic-gradient(from 210deg,var(--amber),var(--gold),var(--rose),var(--indigo),var(--ice),var(--amber));
+.ring{position:relative;width:128px;aspect-ratio:1;max-width:100%;border-radius:50%;padding:3px;overflow:hidden;
   transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);background:#120d26;transition:transform .4s}
-.sp .lab{margin-top:-13px;position:relative;font:500 11px var(--mono);background:#f6f7fd;color:#06040f;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.ring::before{content:"";position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--amber),var(--gold),var(--rose),var(--indigo),var(--ice),var(--amber));
+  animation:spin 8s linear infinite;will-change:transform}
+.ring img{position:relative;z-index:2;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg);background:#120d26}
+.sp .lab{margin-top:-13px;position:relative;z-index:3;font:500 11px var(--mono);background:#f6f7fd;color:#06040f;padding:3px 9px;border-radius:3px;white-space:nowrap}
 .sp .nm{margin-top:10px;font-weight:700;font-size:14.5px;line-height:1.25;text-wrap:balance}
 
-/* NICHES AS ANIMATED MINI-PLANET CONSTELLATION */
+/* NICHES AS ANIMATED FLOATING MINI-PLANET CONSTELLATION */
 .niches{display:flex;flex-wrap:wrap;gap:12px}
 .niche-pl{display:inline-flex;align-items:center;gap:10px;padding:9px 17px 9px 11px;border-radius:999px;
-  border:1px solid var(--line);background:rgba(15,10,36,.74);transition:all .28s;
-  animation:floatPl 5.5s ease-in-out var(--dly,0s) infinite}
-.niche-pl .p-sphere{width:22px;height:22px;flex:none;box-shadow:inset -6px -5px 8px rgba(4,2,12,.85),inset 3px 3px 6px rgba(255,255,255,.32)}
+  border:1px solid var(--line);background:rgba(15,10,36,.78);transition:all .28s;
+  animation:floatPl 3.8s ease-in-out var(--dly,0s) infinite}
+.niche-pl .p-sphere{width:22px;height:22px;flex:none;box-shadow:inset -6px -5px 8px rgba(4,2,12,.85),inset 3px 3px 6px rgba(255,255,255,.36)}
 .niche-pl span{font-weight:700;font-size:clamp(13.5px,1.15vw,16px);color:#e4e9f7;transition:color .2s}
 @media (hover:hover){
   .niche-pl:hover{border-color:rgba(255,208,147,.58);background:rgba(25,17,56,.92);transform:translateY(-4px) scale(1.03);
     box-shadow:0 14px 32px -10px rgba(255,176,108,.4)}
   .niche-pl:hover span{color:var(--gold)}
 }
-@keyframes floatPl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes floatPl{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}
 
 /* =========================================================================
-   FINALE — 3D ROTATING EXOPLANET HORIZON SUNRISE
+   FINALE — 3D ROTATING EXOPLANET HORIZON SUNRISE (BRIGHT, GRAND, UNMISTAKABLE!)
    ========================================================================= */
 .finale-arch{margin-top:116px;position:relative;min-height:690px;overflow:hidden;
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 #archGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.arch-fade-top{position:absolute;top:0;left:0;right:0;height:190px;z-index:2;pointer-events:none;
+.arch-fade-top{position:absolute;top:0;left:0;right:0;height:180px;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,var(--bg) 0%,rgba(6,4,15,.85) 38%,transparent 100%)}
 .arch-rim{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .arch-scrim{position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(52% 48% at 50% 45%,rgba(6,4,15,.76) 0%,rgba(6,4,15,.40) 56%,rgba(6,4,15,.16) 100%)}
-.arch-content{position:relative;z-index:4;padding:120px 24px 104px;max-width:740px}
+  background:radial-gradient(54% 40% at 50% 34%,rgba(6,4,15,.68) 0%,rgba(6,4,15,.22) 60%,rgba(6,4,15,0) 100%)}
+.arch-content{position:relative;z-index:4;padding:96px 24px 168px;max-width:740px}
 .arch-content .kick{justify-content:center;color:var(--gold);text-shadow:0 2px 14px rgba(6,4,15,.95)}
 .arch-content h2{font-size:clamp(44px,7.2vw,96px);line-height:.96;letter-spacing:-.03em;margin-top:8px}
 .arch-content h2 a{color:#fff;text-shadow:0 8px 44px rgba(6,4,15,.9),0 0 36px rgba(255,196,128,.38);transition:.25s}
 .arch-content h2 a:hover{color:var(--gold)}
-.arch-content .hint{margin:24px auto 0;color:rgba(246,247,253,.95);font-size:15.5px;max-width:540px;line-height:1.6;
+.arch-content .hint{margin:22px auto 0;color:rgba(246,247,253,.96);font-size:15.5px;max-width:540px;line-height:1.6;
   text-shadow:0 2px 18px rgba(6,4,15,1),0 0 14px rgba(6,4,15,.95)}
-.arch-btn-wrap{margin-top:30px;display:flex;justify-content:center}
+.arch-btn-wrap{margin-top:28px;display:flex;justify-content:center}
 .btn-big{font:700 clamp(15.5px,1.4vw,18px) var(--disp);padding:17px 32px;border-radius:4px;
   background:#ffffff;color:#06040f;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  box-shadow:0 20px 60px rgba(6,4,15,.75),0 0 42px rgba(255,180,100,.4);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s;will-change:transform}
+  box-shadow:0 20px 60px rgba(6,4,15,.75),0 0 42px rgba(255,180,100,.45);transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s;will-change:transform;
+  animation:ctaGlow 3.6s ease-in-out infinite}
 .btn-big:hover{background:var(--gold)}
 .btn-big:active{transform:scale(.97)}
 
@@ -552,7 +586,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   padding:24px 0 28px;color:var(--mute);font:500 12px var(--mono)}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-/* MODAL CINEMA (Native iOS-safe, poster + loading ring, 100dvh!) */
+/* MODAL CINEMA */
 .modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(5,4,13,.96);backdrop-filter:blur(12px);
   padding:14px;overscroll-behavior:contain;overflow-y:auto}
 .modal.on{display:grid}
@@ -571,10 +605,9 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
 .m-spin{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
 .m-spin::after{content:"";width:32px;height:32px;border-radius:50%;border:2.5px solid rgba(255,255,255,.18);border-top-color:var(--gold);animation:spin .8s linear infinite}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .7s,transform .75s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* Touch device refinements */
 @media (hover:none){
   .touch-play{display:grid}
   .orb-card.front .touch-play{display:grid}
@@ -601,14 +634,14 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .speakers{grid-template-columns:repeat(4,1fr)}
 
-  /* ZERO STICKY SCROLL-TRAP ON MOBILE/TABLET! Clean 1-screen swipeable 3D Orbit! */
+  /* Clean 1-screen mobile 3D Orbit (rotates on scroll AND swipe, ZERO sticky cutoff!) */
   .orbit-scroll{height:auto;margin-top:6px}
   .orbit-sticky{position:static;height:auto;min-height:0;max-height:none;padding:0;overflow:visible}
   .orbit-arena{height:396px;flex:none;width:100%;overflow:visible}
-  .orbit-planet-box{width:238px;transform:translateY(-92px)}
+  .orbit-planet-box{width:240px;transform:translateY(-92px)}
   .orbit-track{height:164px;transform:translateY(32px) rotate(-4deg)}
   .orbit-track-2{height:124px;transform:translateY(32px) rotate(-4deg)}
-  .orb-card{width:162px;border-radius:14px}
+  .orb-card{width:160px;border-radius:14px}
   .orb-dots{display:flex}
   .orb-hint-desk{display:none}
   .orb-hint-mob{display:block}
@@ -696,7 +729,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .mode-sw button{min-height:40px;font-size:13px}
 
   .orbit-arena{height:386px}
-  .orbit-planet-box{width:228px;transform:translateY(-86px)}
+  .orbit-planet-box{width:232px;transform:translateY(-88px)}
   .orb-card{width:156px}
   .orbit-hud{width:calc(100% - 28px);flex-direction:column;align-items:stretch;padding:11px 13px;gap:9px}
   .oh-meta{flex-wrap:wrap;font-size:10px}
@@ -722,8 +755,8 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
 
   .lane .seg::after,.tl-hint,.c-pill{display:none!important}
 
-  .finale-arch{margin-top:70px;min-height:500px}
-  .arch-content{padding:78px 16px 64px}
+  .finale-arch{margin-top:70px;min-height:600px}
+  .arch-content{padding:52px 16px 235px}
   .arch-content h2{font-size:clamp(36px,11.5vw,56px)}
   .arch-btn-wrap{margin-top:22px}
   .btn-big{width:min(320px,100%);min-height:50px;padding:15px 20px;font-size:15px}
@@ -753,7 +786,6 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .sp .lab{font-size:9px;padding:2px 5px}
   .vgrid .card-title{font-size:12.5px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -958,7 +990,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
         <span class="m-pill on-w" id="pillW">ШИРОКИЙ ЭКРАН · 16:9</span>
         <span class="m-pill" id="pillV">ВЕРТИКАЛЬ · 9:16</span>
       </div>
-      <p class="sub" style="margin-top:8px">Строго 9:16 без обрезки: крутите рилсы по орбите вокруг планеты и нажимайте на любой для просмотра.</p>
+      <p class="sub" style="margin-top:8px">Строго 9:16 без обрезки: листайте или свайпайте рилсы по орбите вокруг планеты и нажимайте на любой для просмотра.</p>
     </div>
   </div>
 </div>
@@ -971,7 +1003,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
         <div class="kick rose">04 · 9:16 ОРБИТА РИЛСОВ</div>
         <h2>Рилсы и Shorts</h2>
         <div class="h-rule"></div>
-        <p class="sub">Крутите рилсы вокруг планеты. Нажмите на боковой, чтобы вывести вперёд, и на центральный для Full HD.</p>
+        <p class="sub">Листайте или свайпайте: рилсы вращаются вокруг планеты. Нажмите на боковой, чтобы вывести вперёд, и на центральный для Full HD.</p>
       </div>
       <div class="mode-sw" id="reelsModeSw">
         <button type="button" class="on" data-m="orbit">3D-орбита</button>
@@ -984,7 +1016,6 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
     </div>
   </div>
 
-  <!-- 3D Orbit Arena (Desktop: sticky scroll-driven; Mobile: clean 1-screen swipeable stage!) -->
   <div class="orbit-scroll" id="orbitScroll">
     <div class="orbit-sticky">
       <div class="orbit-arena" id="orbitArena">
@@ -1007,12 +1038,11 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
           </div>
         </div>
         <div class="orb-hint-tag orb-hint-desk">ЛИСТАЙТЕ ИЛИ КРУТИТЕ ОРБИТУ</div>
-        <div class="orb-hint-tag orb-hint-mob">СВАЙПАЙТЕ ИЛИ КРУТИТЕ СТРЕЛКАМИ</div>
+        <div class="orb-hint-tag orb-hint-mob">ЛИСТАЙТЕ ИЛИ СВАЙПАЙТЕ ОРБИТУ</div>
       </div>
     </div>
   </div>
 
-  <!-- Alternative Grid view -->
   <div class="wrap"><div class="vgrid" id="verGrid"></div></div>
 </section>
 
@@ -1085,7 +1115,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   </div>
 </div>
 
-<script src="data.js?v=14"></script>
+<script src="data.js?v=15"></script>
 <script>
 const HOR = window.WORKS_HOR, VER = window.WORKS_VER, ALL = [...HOR, ...VER];
 const BY_ID = Object.fromEntries(ALL.map(w => [w.id, w]));
@@ -1107,11 +1137,10 @@ function nb(s){
 }
 const fmt = s => (s != null && !isNaN(s)) ? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0') : '';
 const fmtTc = s => (s != null && !isNaN(s)) ? String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0') : '00:00';
-const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const isFinePtr = matchMedia('(pointer:fine)').matches;
 
 /* =========================================================================
-   0. MOBILE COSMIC DRAWER MENU (iOS-safe anchor scrolling!)
+   0. MOBILE COSMIC DRAWER MENU
    ========================================================================= */
 const navBurger = document.getElementById('navBurger');
 const mobDrawer = document.getElementById('mobDrawer');
@@ -1134,7 +1163,10 @@ mobDrawer.querySelectorAll('a[href^="#"]').forEach(a => {
 addEventListener('resize', () => { if (innerWidth > 760 && mobDrawer.classList.contains('on')) setDrawer(false); });
 
 /* =========================================================================
-   1. WEBGL SHADERS (Adaptive Fine Near-BH Raymarching + Crisp Mobile 1.35 DPR!)
+   1. LIVING 3D WEBGL SHADERS (ALWAYS ROTATING ON BOTH iOS & DESKTOP!)
+      (A) HERO GARGANTUA: autonomous 3D camera sway on mobile + vivid swirling plasma!
+      (B) REELS ROSE-OBSIDIAN PLANET: unmistakable 0.64 rad/s 3D axial spin + bright plasma fissures & orbiting ring waves!
+      (C) FINALE 3D EXOPLANET: elevated grand curved globe on mobile, 0.38 rad/s continents + 0.58 rad/s luminous clouds + golden city lights!
    ========================================================================= */
 const VS_SRC = `attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }`;
 
@@ -1164,16 +1196,19 @@ void main(){
   float mob = 1.0 - smoothstep(0.55, 1.2, aspect);
 
   vec2 sp = p + vec2(0.0, mix(0.135, 0.045, mob));
-  float camDist = mix(17.2, 30.8, mob);
-  float yaw = u_mouse.x * 0.16;
-  float pitch = 0.14 + u_mouse.y * 0.07;
+  float camDist = mix(17.2, 30.6, mob) + sin(u_time * 0.45) * 0.45 * mob;
+  // Autonomous silky 3D camera sway on mobile so Gargantua breathes in real 3D space!
+  float autoYaw = sin(u_time * 0.36) * 0.14 * mob;
+  float autoPitch = cos(u_time * 0.28) * 0.075 * mob;
+  float yaw = u_mouse.x * 0.16 + autoYaw;
+  float pitch = 0.14 + u_mouse.y * 0.07 + autoPitch;
 
   vec3 ro = vec3(sin(yaw) * cos(pitch), sin(pitch), -cos(yaw) * cos(pitch)) * camDist;
   vec3 fwd = normalize(-ro);
   vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), fwd));
   vec3 up = cross(fwd, right);
 
-  float roll = -0.13 + u_mouse.x * 0.03;
+  float roll = -0.13 + u_mouse.x * 0.03 + sin(u_time * 0.31) * 0.055 * mob;
   float cr = cos(roll), sr = sin(roll);
   vec2 rp = vec2(cr * sp.x - sr * sp.y, sr * sp.x + cr * sp.y);
   vec3 rd = normalize(fwd * mix(1.48, 1.18, mob) + right * rp.x + up * rp.y);
@@ -1185,7 +1220,8 @@ void main(){
   vec3 accum = vec3(0.0);
   float diskAlpha = 0.0, minR = 999.0;
   bool hitBH = false; int hits = 0;
-  float t = u_time * 0.30;
+  // Expressive live plasma vortex velocity!
+  float t = u_time * 0.82;
 
   for(int i = 0; i < 128; i++){
     float r = length(pos);
@@ -1208,18 +1244,18 @@ void main(){
       if(dr > 1.62 && dr < 7.8){
         hits++;
         float ang = atan(hp.z, hp.x);
-        float spin = ang + 5.6 / sqrt(dr) - t * (1.45 / pow(dr, 0.72));
-        float f1 = fbm(vec2(dr * 2.2, spin * 1.8));
-        float f2 = fbm(vec2(dr * 5.8 - f1 * 1.4, spin * 3.2 + t * 0.25));
-        float rings = 0.52 + 0.48 * sin(dr * 20.0 + f1 * 5.0);
-        float radMask = smoothstep(1.66, 2.38, dr) * (1.0 - smoothstep(3.8, 7.6, dr));
-        float dopp = 0.66 + 0.64 * smoothstep(-4.8, 4.8, -hp.x);
-        float temp = (1.0 - smoothstep(1.75, 6.4, dr)) * (0.60 + 0.40 * f2);
-        vec3 dCol = mix(vec3(0.68, 0.16, 0.50), vec3(1.0, 0.52, 0.22), smoothstep(0.06, 0.48, temp));
-        dCol = mix(dCol, vec3(1.0, 0.92, 0.76), smoothstep(0.46, 0.88, temp));
+        float spin = ang + 5.6 / sqrt(dr) - t * (1.55 / pow(dr, 0.70));
+        float f1 = fbm(vec2(dr * 2.1, spin * 1.9));
+        float f2 = fbm(vec2(dr * 5.6 - f1 * 1.4, spin * 3.1 + t * 0.35));
+        float rings = 0.46 + 0.54 * sin(dr * 20.0 + f1 * 5.2 - t * 1.4);
+        float radMask = smoothstep(1.66, 2.34, dr) * (1.0 - smoothstep(3.8, 7.6, dr));
+        float dopp = 0.64 + 0.68 * smoothstep(-4.8, 4.8, -hp.x);
+        float temp = (1.0 - smoothstep(1.75, 6.4, dr)) * (0.58 + 0.42 * f2);
+        vec3 dCol = mix(vec3(0.68, 0.16, 0.52), vec3(1.0, 0.52, 0.22), smoothstep(0.06, 0.48, temp));
+        dCol = mix(dCol, vec3(1.0, 0.93, 0.78), smoothstep(0.45, 0.86, temp));
         float passWeight = (hits == 1) ? 1.0 : 0.58;
-        float density = radMask * (0.22 + 0.96 * f2 * rings) * passWeight;
-        accum += dCol * density * dopp * 1.28;
+        float density = radMask * (0.20 + 1.02 * f2 * rings) * passWeight;
+        accum += dCol * density * dopp * 1.30;
         diskAlpha = min(1.0, diskAlpha + density * 1.15);
       }
     }
@@ -1243,14 +1279,14 @@ void main(){
       vec2 sg = skyUV * sc; vec2 sid = floor(sg), sf = fract(sg) - 0.5;
       float rnd = hash(sid + float(l) * 19.3);
       if(rnd > 0.968){
-        float tw = 0.72 + 0.28 * sin(u_time * (1.5 + rnd * 4.0) + rnd * 60.0);
+        float tw = 0.68 + 0.32 * sin(u_time * (1.8 + rnd * 4.5) + rnd * 60.0);
         float st = 1.0 - smoothstep(0.0, 0.145, length(sf));
         vec3 stCol = mix(vec3(0.76, 0.88, 1.0), vec3(1.0, 0.84, 0.66), fract(rnd * 13.7));
-        col += stCol * st * tw * (l == 0 ? 1.1 : 0.65) * titleQuiet;
+        col += stCol * st * tw * (l == 0 ? 1.15 : 0.68) * titleQuiet;
       }
     }
     float pr = exp(-max(0.0, minR - 1.50) * 18.0);
-    col += vec3(1.0, 0.82, 0.60) * pr * 0.48 * (1.0 - diskAlpha * 0.85);
+    col += vec3(1.0, 0.82, 0.60) * pr * (0.46 + 0.08 * sin(u_time * 2.0)) * (1.0 - diskAlpha * 0.85);
   }
   col += accum;
   float fl = exp(-abs(rp.y) * 115.0) * exp(-abs(rp.x) * 2.1);
@@ -1293,13 +1329,15 @@ void main(){
   float R = 0.66;
   float d = length(p);
 
-  float a = -0.22;
+  // Gently wobbling tilted planetary ring with travelling golden-rose shimmer waves!
+  float a = -0.22 + sin(u_time * 0.55) * 0.045;
   vec2 rp = vec2(cos(a)*p.x - sin(a)*p.y, sin(a)*p.x + cos(a)*p.y);
-  float rrad = length(vec2(rp.x, rp.y * 4.2));
-  float ringBand = smoothstep(0.76, 0.80, rrad) * (1.0 - smoothstep(0.95, 1.0, rrad));
-  float ringDet = 0.6 + 0.4 * sin(rrad * 95.0 - u_time * 1.2);
-  vec3 ringCol = mix(vec3(0.96, 0.45, 0.72), vec3(1.0, 0.82, 0.62), smoothstep(0.78, 0.96, rrad));
-  float ringA = ringBand * ringDet * 0.72;
+  float rrad = length(vec2(rp.x, rp.y * 4.1));
+  float rang = atan(rp.y * 4.1, rp.x);
+  float ringBand = smoothstep(0.75, 0.79, rrad) * (1.0 - smoothstep(0.95, 1.0, rrad));
+  float ringDet = 0.52 + 0.48 * sin(rrad * 88.0 - u_time * 3.0) * (0.72 + 0.28 * sin(rang * 3.0 - u_time * 1.8));
+  vec3 ringCol = mix(vec3(0.98, 0.44, 0.74), vec3(1.0, 0.85, 0.62), smoothstep(0.77, 0.96, rrad));
+  float ringA = ringBand * ringDet * 0.82;
 
   vec3 col = vec3(0.0);
   float alpha = 0.0;
@@ -1309,31 +1347,39 @@ void main(){
     alpha = max(alpha, ringA);
   }
 
-  float outGlow = exp(-max(0.0, d - R) * 6.5) * 0.65;
+  float outGlow = exp(-max(0.0, d - R) * 6.0) * 0.72;
   col += vec3(0.96, 0.44, 0.72) * outGlow;
-  alpha = max(alpha, outGlow * 0.9);
+  alpha = max(alpha, outGlow * 0.92);
 
   if(d < R){
     float z = sqrt(max(0.0, 1.0 - (d/R)*(d/R)));
     vec3 n = normalize(vec3(p / R, z));
-    float ang = u_time * 0.24;
+    // Unmistakable silky 3D axial spin!
+    float ang = u_time * 0.64;
     float c = cos(ang), s = sin(ang);
     vec3 rn = vec3(c * n.x + s * n.z, n.y, -s * n.x + c * n.z);
 
-    float q = fbm3(rn * 2.8 + vec3(0.0, rn.y * 1.4, 0.0));
-    float bands = fbm3(rn * vec3(2.2, 5.4, 2.2) + q * 1.5);
-    float veins = pow(1.0 - abs(bands * 2.0 - 1.0), 3.6);
+    // Secondary swirling upper clouds rotating slightly faster for 3D depth
+    float ang2 = u_time * 0.92;
+    float c2 = cos(ang2), s2 = sin(ang2);
+    vec3 rn2 = vec3(c2 * n.x + s2 * n.z, n.y, -s2 * n.x + c2 * n.z);
+
+    float q = fbm3(rn * 2.9 + vec3(0.0, rn.y * 1.4, 0.0));
+    float bands = fbm3(rn * vec3(2.4, 5.2, 2.4) + q * 1.6);
+    float wisps = smoothstep(0.56, 0.82, fbm3(rn2 * vec3(3.2, 6.0, 3.2)));
+    float veins = pow(1.0 - abs(bands * 2.0 - 1.0), 3.2);
 
     vec3 lightDir = normalize(vec3(-0.55, 0.48, 0.68));
     float diff = max(0.0, dot(n, lightDir));
-    float rim = pow(1.0 - z, 3.0);
+    float rim = pow(1.0 - z, 2.8);
 
-    vec3 surf = mix(vec3(0.04, 0.02, 0.10), vec3(0.28, 0.09, 0.28), bands);
-    surf = mix(surf, vec3(0.96, 0.45, 0.72), smoothstep(0.55, 0.85, q) * (0.28 + 0.72 * diff));
-    surf += vec3(1.0, 0.62, 0.80) * veins * (0.35 + 0.65 * (1.0 - diff));
-    surf *= (0.22 + 0.95 * diff);
-    surf += vec3(1.0, 0.56, 0.78) * rim * 1.15;
-    surf += vec3(1.0, 0.82, 0.64) * pow(rim, 2.2) * max(0.0, dot(n, lightDir) + 0.35) * 0.8;
+    vec3 surf = mix(vec3(0.04, 0.02, 0.11), vec3(0.36, 0.11, 0.36), smoothstep(0.32, 0.72, bands));
+    surf = mix(surf, vec3(1.0, 0.50, 0.78), smoothstep(0.52, 0.82, q) * (0.35 + 0.65 * diff));
+    surf += vec3(1.0, 0.86, 0.74) * wisps * (0.30 + 0.55 * diff);
+    surf += vec3(1.0, 0.65, 0.84) * veins * (0.45 + 0.55 * (1.0 - diff));
+    surf *= (0.28 + 0.95 * diff);
+    surf += vec3(1.0, 0.56, 0.80) * rim * 1.25;
+    surf += vec3(1.0, 0.84, 0.64) * pow(rim, 2.0) * max(0.0, dot(n, lightDir) + 0.35) * 0.85;
 
     float edge = 1.0 - smoothstep(R - 0.015, R, d);
     col = mix(col, surf, edge);
@@ -1341,11 +1387,11 @@ void main(){
   }
 
   if(rp.y <= 0.0){
-    col += ringCol * ringA * 0.92;
+    col += ringCol * ringA * 0.95;
     alpha = max(alpha, ringA);
   }
 
-  col = aces(col * 1.12);
+  col = aces(col * 1.15);
   gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
 }
 `;
@@ -1378,72 +1424,84 @@ vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59)
 
 void main(){
   vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  float aspect = u_res.x / max(1.0, u_res.y);
+  float mob = 1.0 - smoothstep(0.65, 1.25, aspect);
   float t = u_time;
 
   vec3 col = vec3(0.020, 0.014, 0.052);
-  float neb = fbm3(vec3(p * 2.4, t * 0.02));
-  col += mix(vec3(0.08, 0.04, 0.18), vec3(0.28, 0.10, 0.25), neb) * 0.44 * smoothstep(-0.35, 0.35, p.y);
+  float neb = fbm3(vec3(p * 2.4, t * 0.05));
+  col += mix(vec3(0.08, 0.04, 0.18), vec3(0.28, 0.10, 0.26), neb) * 0.44 * smoothstep(-0.35, 0.35, p.y);
 
-  vec2 sg = (p + vec2(t * 0.002, 0.0)) * 115.0;
+  // Twinkling drifting starfield
+  vec2 sg = (p + vec2(t * 0.004, 0.0)) * 110.0;
   float rnd = hash2(floor(sg));
-  if(rnd > 0.975){
-    float tw = 0.72 + 0.28 * sin(t * (1.8 + rnd * 3.5) + rnd * 50.0);
+  if(rnd > 0.974){
+    float tw = 0.68 + 0.32 * sin(t * (2.2 + rnd * 4.0) + rnd * 50.0);
     float st = (1.0 - smoothstep(0.0, 0.15, length(fract(sg) - 0.5))) * tw;
-    col += mix(vec3(0.8, 0.9, 1.0), vec3(1.0, 0.85, 0.68), fract(rnd * 11.3)) * st * 0.88 * smoothstep(-0.2, 0.3, p.y);
+    col += mix(vec3(0.8, 0.9, 1.0), vec3(1.0, 0.85, 0.68), fract(rnd * 11.3)) * st * 0.92 * smoothstep(-0.2, 0.3, p.y);
   }
 
-  vec2 pc = vec2(0.0, -2.42);
-  float R = 2.18;
+  // GRAND 3D ROTATING EXOPLANET SPHERE — raised cleanly on mobile so the full glowing globe commands the bottom!
+  float R = mix(2.18, 1.38, mob);
+  vec2 pc = vec2(0.0, mix(-2.40, -1.52, mob));
   vec2 q = p - pc;
   float d = length(q);
-  vec2 sunPos = vec2(-0.24, -0.25);
+  vec2 sunPos = vec2(mix(-0.24, -0.14, mob), mix(-0.22, -0.15, mob));
   float sunD = length(p - sunPos);
 
   if(d < R){
     float z = sqrt(max(0.0, 1.0 - dot(q, q) / (R * R)));
     vec3 n = normalize(vec3(q / R, z));
 
-    float angS = t * 0.14;
+    // Clearly visible, buttery smooth axial 3D rotation!
+    float angS = t * 0.38;
     float cS = cos(angS), sS = sin(angS);
     vec3 rotSurf = vec3(cS * n.x + sS * n.z, n.y, -sS * n.x + cS * n.z);
 
-    float angC = t * 0.20;
+    // Faster cloud layer for unmistakable 3D atmospheric parallax!
+    float angC = t * 0.58;
     float cC = cos(angC), sC = sin(angC);
     vec3 rotCloud = vec3(cC * n.x + sC * n.z, n.y, -sC * n.x + cC * n.z);
 
-    float land = fbm3(rotSurf * 6.5);
-    float clouds = fbm3(rotCloud * 9.5 + vec3(land * 0.9, 0.0, 0.0));
+    float land = fbm3(rotSurf * 5.2);
+    float ridge = smoothstep(0.56, 0.74, land);
+    float clouds = fbm3(rotCloud * 7.8 + vec3(land * 0.8, 0.0, 0.0));
     float depth = R - d;
 
-    vec3 ocean = vec3(0.022, 0.018, 0.068);
-    vec3 cont  = vec3(0.11, 0.055, 0.19);
-    vec3 surf = mix(ocean, cont, smoothstep(0.46, 0.62, land));
+    // Vivid cosmic sapphire ocean + rich sculpted amethyst-rose continents!
+    vec3 ocean = vec3(0.025, 0.032, 0.125);
+    vec3 cont  = vec3(0.24, 0.11, 0.36);
+    vec3 surf = mix(ocean, cont, smoothstep(0.45, 0.60, land));
+    surf = mix(surf, vec3(0.58, 0.28, 0.52), ridge * 0.72);
 
-    float sunProx = exp(-abs(p.x - sunPos.x) * 2.1);
-    vec3 cloudCol = mix(vec3(0.32, 0.42, 0.78), vec3(1.0, 0.72, 0.50), sunProx);
-    surf = mix(surf, cloudCol * 0.55, smoothstep(0.50, 0.78, clouds) * 0.78);
+    // Bright swirling atmospheric cloud bands visibly gliding across the sphere!
+    float sunProx = exp(-abs(p.x - sunPos.x) * 2.0);
+    vec3 cloudCol = mix(vec3(0.48, 0.64, 1.0), vec3(1.0, 0.80, 0.58), sunProx);
+    surf = mix(surf, cloudCol * 0.78, smoothstep(0.48, 0.76, clouds) * 0.85);
 
-    float cityClusters = smoothstep(0.54, 0.72, land) * pow(fbm3(rotSurf * 24.0), 3.0);
-    float nightMask = smoothstep(0.04, 0.24, depth) * (1.0 - smoothstep(0.28, 0.65, depth));
-    surf += vec3(1.0, 0.74, 0.42) * cityClusters * nightMask * 2.4;
+    // Luminous golden continental city clusters clearly gliding across the turning globe!
+    float cityClusters = smoothstep(0.52, 0.70, land) * pow(fbm3(rotSurf * 20.0), 2.5);
+    float nightMask = smoothstep(0.02, 0.16, depth) * (1.0 - smoothstep(0.26, 0.62, depth));
+    surf += vec3(1.0, 0.80, 0.46) * cityClusters * nightMask * 4.2;
 
-    float rim = exp(-depth * 30.0);
-    surf += mix(vec3(0.28, 0.54, 0.96), vec3(1.0, 0.70, 0.40), sunProx) * rim * 1.15;
+    // Electric golden-sapphire horizon rim light
+    float rim = exp(-depth * 24.0);
+    surf += mix(vec3(0.32, 0.62, 1.0), vec3(1.0, 0.74, 0.44), sunProx) * rim * 1.45;
     col = surf;
   } else {
     float h = d - R;
-    float sunProx = exp(-abs(p.x - sunPos.x) * 2.1);
-    vec3 atmCol = mix(vec3(0.32, 0.58, 0.98), vec3(1.0, 0.68, 0.38), sunProx);
-    vec3 roseHaze = mix(vec3(0.52, 0.24, 0.64), vec3(0.96, 0.46, 0.68), sunProx);
-    col += atmCol * exp(-h * 40.0) * 1.2;
-    col += roseHaze * exp(-h * 11.0) * 0.44;
-    col += vec3(1.0, 0.84, 0.60) * exp(-sunD * 5.6) * 0.78;
-    col += vec3(1.0, 0.95, 0.85) * exp(-sunD * 28.0) * 0.95;
-    float fl = exp(-abs(p.y - sunPos.y) * 165.0) * exp(-abs(p.x - sunPos.x) * 1.9);
-    col += vec3(1.0, 0.80, 0.56) * fl * 0.62;
+    float sunProx = exp(-abs(p.x - sunPos.x) * 2.0);
+    vec3 atmCol = mix(vec3(0.32, 0.60, 1.0), vec3(1.0, 0.70, 0.40), sunProx);
+    vec3 roseHaze = mix(vec3(0.56, 0.25, 0.68), vec3(0.98, 0.48, 0.70), sunProx);
+    col += atmCol * exp(-h * 34.0) * 1.35;
+    col += roseHaze * exp(-h * 10.0) * 0.48;
+    col += vec3(1.0, 0.84, 0.60) * exp(-sunD * 5.2) * 0.85;
+    col += vec3(1.0, 0.96, 0.86) * exp(-sunD * 26.0) * 1.0;
+    float fl = exp(-abs(p.y - sunPos.y) * 155.0) * exp(-abs(p.x - sunPos.x) * 1.8);
+    col += vec3(1.0, 0.82, 0.58) * fl * 0.65;
   }
 
-  col = aces(col * 1.08);
+  col = aces(col * 1.12);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -1492,7 +1550,7 @@ function initShader(canvasId, fsSrc, isVisibleFn, useMouse, alphaBg){
       gl.useProgram(pr);
       if (alphaBg){ gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); }
       gl.uniform2f(uRes, cv.width, cv.height);
-      gl.uniform1f(uTime, reduced ? 2.5 : (performance.now() - t0) * 0.001);
+      gl.uniform1f(uTime, (performance.now() - t0) * 0.001);
       if (uMouse) gl.uniform2f(uMouse, mx, my);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
@@ -1509,7 +1567,7 @@ const orbitEl = document.getElementById('orbitScroll');
 const reelsPlanetOk = initShader('reelsPlanetGL', REELS_PLANET_FS, () => {
   if (orbitEl.classList.contains('hide')) return false;
   const r = orbitEl.getBoundingClientRect();
-  return r.top < innerHeight + 180 && r.bottom > -180;
+  return r.top < innerHeight + 240 && r.bottom > -240;
 }, false, true);
 if (!reelsPlanetOk){
   document.querySelector('.orbit-planet-box').innerHTML = '<div class="p-sphere rose" style="width:200px;height:200px"></div>';
@@ -1518,16 +1576,16 @@ if (!reelsPlanetOk){
 const finaleEl = document.getElementById('finaleArch');
 const archOk = initShader('archGL', ARCH_FS, () => {
   const r = finaleEl.getBoundingClientRect();
-  return r.top < innerHeight + 160 && r.bottom > -160;
+  return r.top < innerHeight + 220 && r.bottom > -220;
 }, false, false);
 if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, rgba(255,176,108,.45), rgba(129,140,248,.18) 45%, #06040f 85%)'; }
 
 /* =========================================================================
-   2. DEEP-SPACE STARFIELD (Ultra-lightweight 30fps on Mobile, 60fps on Desktop!)
+   2. DEEP-SPACE STARFIELD + NEBULA ORBS + METEORS + WARP + 3D BREATHING MONITOR
    ========================================================================= */
 (function initSpace(){
   const cv = document.getElementById('spaceCanvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, stars = [], orbs = [], dust = [], meteors = [], lastY = scrollY, warp = 0, t = 0, tickN = 0;
+  let W = 0, H = 0, stars = [], orbs = [], dust = [], meteors = [], lastY = scrollY, warp = 0, t = 0;
   let mx = 0, my = 0, tmx = 0, tmy = 0, pmx = -999, pmy = -999;
 
   function resetStar(s, far){
@@ -1542,11 +1600,11 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({length: W < 760 ? 55 : 165}, () => { const s = {}; resetStar(s, false); return s; });
-    orbs = W < 760 ? [] : Array.from({length: 7}, (_, i) => ({
-      x: Math.random() * W, y: Math.random() * H, r: 28 + Math.random() * 54,
-      vy: -0.14 - Math.random() * 0.2, ph: i * 1.5,
-      col: i % 3 === 0 ? 'rgba(255,176,108,0.09)' : (i % 3 === 1 ? 'rgba(244,114,182,0.085)' : 'rgba(129,140,248,0.075)')
+    stars = Array.from({length: W < 760 ? 75 : 165}, () => { const s = {}; resetStar(s, false); return s; });
+    orbs = Array.from({length: W < 760 ? 4 : 7}, (_, i) => ({
+      x: Math.random() * W, y: Math.random() * H, r: 34 + Math.random() * 54,
+      vy: -0.18 - Math.random() * 0.22, ph: i * 1.5,
+      col: i % 3 === 0 ? 'rgba(255,176,108,0.11)' : (i % 3 === 1 ? 'rgba(244,114,182,0.10)' : 'rgba(129,140,248,0.09)')
     }));
   }
   resize(); addEventListener('resize', resize);
@@ -1555,7 +1613,7 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
     addEventListener('pointermove', e => {
       tmx = (e.clientX / Math.max(1, W) - 0.5) * 2;
       tmy = (e.clientY / Math.max(1, H) - 0.5) * 2;
-      if (!reduced && Math.hypot(e.clientX - pmx, e.clientY - pmy) > 10 && dust.length < 36){
+      if (Math.hypot(e.clientX - pmx, e.clientY - pmy) > 10 && dust.length < 36){
         pmx = e.clientX; pmy = e.clientY;
         dust.push({
           x: e.clientX, y: e.clientY,
@@ -1569,55 +1627,58 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
 
   addEventListener('scroll', () => {
     const dy = scrollY - lastY; lastY = scrollY;
-    warp = Math.min(46, warp + Math.abs(dy) * 0.26);
+    warp = Math.min(46, warp + Math.abs(dy) * 0.28);
   }, {passive:true});
 
   const pTitle = document.getElementById('pTitle'), heroMon = document.getElementById('heroMon');
 
   function frame(){
     if (!document.hidden){
-      tickN++;
-      t += 0.012;
+      t += 0.015;
       mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
       warp *= 0.9;
 
-      if (scrollY < H * 1.15 && !reduced){
+      if (scrollY < H * 1.15){
         pTitle.style.transform = `translate3d(0,${(scrollY * 0.34).toFixed(1)}px,0)`;
         pTitle.style.opacity = Math.max(0, 1 - scrollY / (H * 0.58)).toFixed(3);
       }
-      if (heroMon && W > 1020 && isFinePtr && !reduced){
-        heroMon.style.transform = `rotateY(${(mx * -2.2).toFixed(2)}deg) rotateX(${(my * 1.6).toFixed(2)}deg)`;
+      if (heroMon){
+        if (W > 1020 && isFinePtr){
+          heroMon.style.transform = `rotateY(${(mx * -2.2).toFixed(2)}deg) rotateX(${(my * 1.6).toFixed(2)}deg)`;
+        } else {
+          // Subtle living 3D cinema float on mobile!
+          heroMon.style.transform = `rotateY(${(Math.sin(t * 0.9) * 1.6).toFixed(2)}deg) rotateX(${(Math.cos(t * 0.7) * 1.1).toFixed(2)}deg)`;
+        }
       }
 
-      // On narrow mobile, paint background starfield at 30fps so touch scrolling stays locked 60fps
-      if (scrollY > H * 0.35 && (W >= 760 || (tickN & 1) === 0)){
+      if (scrollY > H * 0.35){
         ctx.fillStyle = '#06040f';
         ctx.fillRect(0, 0, W, H);
 
         for (const o of orbs){
-          if (!reduced){ o.y += o.vy; if (o.y < -o.r * 2) o.y = H + o.r * 2; }
-          const ox = o.x + Math.sin(t + o.ph) * 20 - mx * 12;
+          o.y += o.vy; if (o.y < -o.r * 2) o.y = H + o.r * 2;
+          const ox = o.x + Math.sin(t + o.ph) * 22 - mx * 12;
           const og = ctx.createRadialGradient(ox, o.y, 1, ox, o.y, o.r);
           og.addColorStop(0, o.col); og.addColorStop(1, 'rgba(6,4,15,0)');
           ctx.fillStyle = og; ctx.beginPath(); ctx.arc(ox, o.y, o.r, 0, 6.283); ctx.fill();
         }
 
-        if (!reduced && meteors.length < 1 && Math.random() < 0.0045){
-          meteors.push({ x: Math.random() * W * 0.8 + W * 0.1, y: Math.random() * H * 0.35, vx: 11 + Math.random() * 6, vy: 4 + Math.random() * 3, life: 1 });
+        if (meteors.length < 1 && Math.random() < 0.008){
+          meteors.push({ x: Math.random() * W * 0.8 + W * 0.1, y: Math.random() * H * 0.35, vx: 10 + Math.random() * 6, vy: 4 + Math.random() * 3, life: 1 });
         }
         for (let i = meteors.length - 1; i >= 0; i--){
           const m = meteors[i];
           m.x += m.vx; m.y += m.vy; m.life -= 0.022;
           if (m.life <= 0){ meteors.splice(i, 1); continue; }
           const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 7, m.y - m.vy * 7);
-          g.addColorStop(0, `rgba(255,232,198,${(m.life * 0.85).toFixed(2)})`);
+          g.addColorStop(0, `rgba(255,232,198,${(m.life * 0.9).toFixed(2)})`);
           g.addColorStop(1, 'rgba(244,114,182,0)');
           ctx.strokeStyle = g; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 7, m.y - m.vy * 7); ctx.stroke();
         }
 
         const cx0 = W * 0.5 - mx * 34, cy0 = H * 0.5 - my * 26;
-        const spd = reduced ? 0 : (1.05 + warp * 1.35);
+        const spd = 1.15 + warp * 1.4;
         const fov = W * 0.72;
         for (const s of stars){
           s.pz = s.z; s.z -= spd;
@@ -1625,11 +1686,11 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
           const sx = cx0 + (s.x / s.z) * fov, sy2 = cy0 + (s.y / s.z) * fov;
           if (sx < -30 || sx > W + 30 || sy2 < -30 || sy2 > H + 30){ resetStar(s, true); continue; }
           const depth = Math.max(0, Math.min(1, 1 - s.z / (W * 1.35)));
-          ctx.globalAlpha = 0.16 + depth * 0.72;
-          if (warp > 2.4){
+          ctx.globalAlpha = 0.18 + depth * 0.74;
+          if (warp > 2.2){
             const px = cx0 + (s.x / Math.min(s.pz + warp * 1.5, W * 2)) * fov;
             const py = cy0 + (s.y / Math.min(s.pz + warp * 1.5, W * 2)) * fov;
-            ctx.strokeStyle = s.c; ctx.lineWidth = Math.max(0.7, s.r * depth * 1.3);
+            ctx.strokeStyle = s.c; ctx.lineWidth = Math.max(0.7, s.r * depth * 1.35);
             ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx, sy2); ctx.stroke();
           } else {
             ctx.fillStyle = s.c;
@@ -1653,8 +1714,8 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
   frame();
 })();
 
-/* 3. MAGNETIC GRAVITY BUTTONS + FLOATING PLAY CURSOR (Desktop only) */
-if (isFinePtr && !reduced){
+/* 3. MAGNETIC GRAVITY BUTTONS + FLOATING PLAY CURSOR (Desktop) */
+if (isFinePtr){
   document.querySelectorAll('.mag').forEach(btn => {
     btn.addEventListener('pointermove', e => {
       const r = btn.getBoundingClientRect();
@@ -1737,7 +1798,7 @@ function setWorld(i){
 }
 setWorld(0);
 
-/* 6. ANIMATED PLANET FILTER HELPER (Horizontal-only centering — NEVER jumps vertical scroll on iOS!) */
+/* 6. ANIMATED PLANET FILTER HELPER (Horizontal-only centering) */
 function makePlanetBtn(t, cnt, active, onClick){
   const b = document.createElement('button');
   b.className = 'p-btn'; b.role = 'tab'; b.type = 'button';
@@ -1768,7 +1829,7 @@ function bindDockFades(shellId, dockId){
   requestAnimationFrame(upd);
 }
 
-/* 7. SHOWREEL MONITOR (Auto-pauses offscreen on iOS, poster safe under video!) */
+/* 7. SHOWREEL MONITOR */
 const reel = document.getElementById('reel'), monScr = document.getElementById('monScr');
 const laneV = document.getElementById('laneV'), laneA = document.getElementById('laneA');
 const tlHead = document.getElementById('tlHead'), tlTc = document.getElementById('tlTc'), reelLbl = document.getElementById('reelLbl');
@@ -1778,7 +1839,6 @@ reel.addEventListener('playing', () => monScr.classList.add('vplay'));
 reel.addEventListener('pause', () => { if (reel.currentTime < 0.05) monScr.classList.remove('vplay'); });
 if (reel.readyState >= 3 && !reel.paused) monScr.classList.add('vplay');
 
-// Pause 1080p Showreel automatically when scrolled out of view (saves iPhone GPU & battery!)
 let reelInView = true;
 new IntersectionObserver(es => {
   reelInView = es[0].isIntersecting;
@@ -1830,7 +1890,7 @@ const laneWrap = laneV.parentElement;
   requestAnimationFrame(tick);
 })();
 
-/* 8. 16:9 CARDS (Poster ALWAYS safe underneath! Video only fades in after playing fires!) */
+/* 8. 16:9 CARDS (Poster always safe under video!) */
 function makeCard(w, spanCls, listRef, idx){
   const d = document.createElement('article'); d.className = 'card ' + spanCls;
   d.style.animationDelay = Math.min(idx * 45, 360) + 'ms';
@@ -1860,11 +1920,9 @@ function makeCard(w, spanCls, listRef, idx){
       const r = d.getBoundingClientRect();
       const lx = e.clientX - r.left, ly = e.clientY - r.top;
       d.style.setProperty('--mx', lx + 'px'); d.style.setProperty('--my', ly + 'px');
-      if (!reduced){
-        const rx = ((ly / r.height) - 0.5) * -5.5;
-        const ry = ((lx / r.width) - 0.5) * 6.5;
-        d.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-      }
+      const rx = ((ly / r.height) - 0.5) * -5.5;
+      const ry = ((lx / r.width) - 0.5) * 6.5;
+      d.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
     };
   }
   d.onclick = () => openModal(w, listRef);
@@ -1899,7 +1957,9 @@ HOR_TABS.forEach((t, i) => {
 bindDockFades('horDockShell', 'horTabs');
 
 /* =========================================================================
-   9. 3D ORBITAL REELS ENGINE (Desktop: scroll-driven; Mobile: 1-screen swipe + arrows + dots!)
+   9. 3D ORBITAL REELS ENGINE
+      Desktop: sticky 280vh scroll orbit.
+      Mobile: compact 1-screen stage that ALSO rotates smoothly on page scroll + touch swipe + dots + arrows + subtle zero-gravity float!
    ========================================================================= */
 const verTabsEl = document.getElementById('verTabs'), verGrid = document.getElementById('verGrid');
 const orbitCardsEl = document.getElementById('orbitCards'), orbitArena = document.getElementById('orbitArena');
@@ -1907,13 +1967,14 @@ const orbDotsEl = document.getElementById('orbDots');
 const ohIdx = document.getElementById('ohIdx'), ohNiche = document.getElementById('ohNiche'), ohDur = document.getElementById('ohDur'), ohTitle = document.getElementById('ohTitle');
 const ohWatch = document.getElementById('ohWatch');
 let verList = [...VER], orbNodes = [], scrollOrbitAng = 0, manualOrbitAng = 0, curOrbitAng = 0, frontIdx = -1;
-let reelsMode = 'orbit', orbitDirty = true;
+let reelsMode = 'orbit', orbitDirty = true, mobOrbitTouched = false;
 
 function focusOrbitIndex(i){
   const step = (Math.PI * 2) / Math.max(1, verList.length);
   const curAt = i * step + scrollOrbitAng + manualOrbitAng;
   const diff = Math.atan2(Math.sin(-curAt), Math.cos(-curAt));
   manualOrbitAng += diff;
+  mobOrbitTouched = true;
   orbitDirty = true;
 }
 
@@ -1923,6 +1984,7 @@ function buildOrbit(list){
   orbDotsEl.innerHTML = '';
   orbNodes = [];
   manualOrbitAng = 0;
+  mobOrbitTouched = false;
   curOrbitAng = scrollOrbitAng;
   frontIdx = -1;
   orbitDirty = true;
@@ -1976,6 +2038,7 @@ function updateOrbitHUD(i){
 function stepOrbit(dir){
   const step = (Math.PI * 2) / Math.max(1, verList.length);
   manualOrbitAng -= dir * step;
+  mobOrbitTouched = true;
   orbitDirty = true;
 }
 document.getElementById('ohPrev').onclick = () => stepOrbit(-1);
@@ -2000,7 +2063,7 @@ addEventListener('pointerup', e => {
   dragging = false; orbitDirty = true; setTimeout(() => { dragMoved = false; }, 40);
 });
 
-// Dedicated iOS/Android directional-lock touch swipe (zero scroll conflict!)
+// Dedicated iOS/Android directional-lock touch swipe
 let tStartX = 0, tStartY = 0, tStartAng = 0, tLock = null, tLastDx = 0;
 orbitArena.addEventListener('touchstart', e => {
   if (e.touches.length !== 1) return;
@@ -2018,7 +2081,7 @@ orbitArena.addEventListener('touchmove', e => {
   }
   if (tLock === 'h'){
     e.preventDefault();
-    dragging = true; dragMoved = true; tLastDx = dx; orbitDirty = true;
+    dragging = true; dragMoved = true; mobOrbitTouched = true; tLastDx = dx; orbitDirty = true;
     manualOrbitAng = tStartAng + dx * 0.0095;
   }
 }, {passive:false});
@@ -2058,22 +2121,24 @@ bindDockFades('verDockShell', 'verTabs');
 
 addEventListener('resize', () => { orbitDirty = true; });
 
-// Zero-jank GPU-compositor 3D Orbit loop (skips DOM writes completely when settled!)
-(function animOrbit(){
+// Living GPU-compositor 3D Orbit loop (smooth orbital rotation + subtle zero-G satellite float when visible!)
+(function animOrbit(now){
   if (!document.hidden && reelsMode === 'orbit' && orbNodes.length){
-    const n = orbNodes.length;
-    const step = (Math.PI * 2) / n;
-    const rawTarget = scrollOrbitAng + manualOrbitAng;
-    const targetAng = dragging ? rawTarget : Math.round(rawTarget / step) * step;
-    const delta = targetAng - curOrbitAng;
-
-    if (orbitDirty || Math.abs(delta) > 0.0005){
+    const ar = orbitEl.getBoundingClientRect();
+    const inView = ar.top < innerHeight + 120 && ar.bottom > -120;
+    if (inView || orbitDirty){
+      const n = orbNodes.length;
+      const step = (Math.PI * 2) / n;
+      const rawTarget = scrollOrbitAng + manualOrbitAng;
+      const targetAng = dragging ? rawTarget : Math.round(rawTarget / step) * step;
+      const delta = targetAng - curOrbitAng;
       curOrbitAng = Math.abs(delta) < 0.0008 && !dragging ? targetAng : curOrbitAng + delta * (dragging ? 0.30 : 0.14);
       if (curOrbitAng === targetAng && !dragging) orbitDirty = false;
 
       const W = orbitArena.clientWidth || innerWidth;
       const isMob = innerWidth <= 1020;
       const rx = Math.min(520, W * (isMob ? 0.43 : 0.41));
+      const ft = (now || 0) * 0.0018;
 
       let bestI = 0, bestZ = -9;
       for (let i = 0; i < n; i++){
@@ -2081,7 +2146,8 @@ addEventListener('resize', () => { orbitDirty = true; });
         const z = Math.cos(ang);
         if (z > bestZ){ bestZ = z; bestI = i; }
         const x = Math.sin(ang) * rx;
-        const y = (isMob ? 32 : 34) + z * (isMob ? 18 : 52) - Math.sin(ang) * (isMob ? 6 : 20);
+        const bob = Math.sin(ft + i * 1.15) * (isMob ? 4.5 : 3.5);
+        const y = (isMob ? 32 : 34) + z * (isMob ? 18 : 52) - Math.sin(ang) * (isMob ? 6 : 20) + bob;
         const depth = (z + 1) * 0.5;
         const sc = (isMob ? 0.56 : 0.54) + (isMob ? 0.44 : 0.46) * depth;
         const dimOverlay = (1 - Math.pow(depth, 0.85)) * 0.62;
@@ -2099,8 +2165,6 @@ addEventListener('resize', () => { orbitDirty = true; });
       if (bestI !== frontIdx){
         frontIdx = bestI;
         updateOrbitHUD(bestI);
-        const ar = orbitEl.getBoundingClientRect();
-        const inView = ar.top < innerHeight && ar.bottom > 0;
         orbNodes.forEach((nd, i) => {
           const isF = (i === bestI);
           nd.el.classList.toggle('front', isF);
@@ -2155,17 +2219,20 @@ function onScroll(){
   pillW.classList.toggle('on-w', ease <= 0.5);
   pillV.classList.toggle('on-v', ease > 0.5);
 
-  // Scroll-driven orbit ONLY on desktop (>1020px); on mobile vertical scroll NEVER hijacks Reels!
+  // Scroll-driven 3D Orbit on BOTH Desktop (full 360°) AND Mobile (smooth 2-Reel glide as you scroll past, unless user swiped manually!)
   if (reelsMode === 'orbit'){
+    const or = orbitEl.getBoundingClientRect();
     if (innerWidth > 1020){
-      const or = orbitEl.getBoundingClientRect();
       const oSpan = Math.max(1, orbitEl.offsetHeight - innerHeight);
       const op = Math.min(1, Math.max(0, -or.top / oSpan));
       const maxAngle = Math.PI * 2 * (Math.max(1, verList.length - 1) / Math.max(1, verList.length));
       const nextA = -op * maxAngle;
       if (Math.abs(nextA - scrollOrbitAng) > 0.0005){ scrollOrbitAng = nextA; orbitDirty = true; }
-    } else if (scrollOrbitAng !== 0){
-      scrollOrbitAng = 0; orbitDirty = true;
+    } else if (!mobOrbitTouched){
+      const op = Math.min(1, Math.max(0, (innerHeight * 0.85 - or.top) / (innerHeight * 0.95)));
+      const step = (Math.PI * 2) / Math.max(1, verList.length);
+      const nextA = -op * step * 2.0;
+      if (Math.abs(nextA - scrollOrbitAng) > 0.0005){ scrollOrbitAng = nextA; orbitDirty = true; }
     }
   }
 }
@@ -2185,12 +2252,12 @@ SPEAKERS.forEach(([k, n, l]) => {
 const niEl = document.getElementById('niches');
 NICHES.forEach(([name, pl], idx) => {
   const s = document.createElement('div'); s.className = 'niche-pl';
-  s.style.setProperty('--dly', (idx * -0.42).toFixed(2) + 's');
+  s.style.setProperty('--dly', (idx * -0.35).toFixed(2) + 's');
   s.innerHTML = `<span class="p-sphere ${pl}"></span><span>${name}</span>`;
   niEl.appendChild(s);
 });
 
-/* Modal Cinema (Synchronous iOS play() in user gesture + poster + spinner!) */
+/* Modal Cinema */
 const M = document.getElementById('modal'), mf = document.getElementById('mf'), mp = document.getElementById('mp'), mt = document.getElementById('mt');
 const mPrev = document.getElementById('mPrev'), mNext = document.getElementById('mNext');
 let modalList = [], modalIdx = -1;
