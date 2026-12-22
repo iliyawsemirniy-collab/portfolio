@@ -33,7 +33,7 @@ video,img,svg{display:block}
 .nw{white-space:nowrap}
 .wrap{width:min(1260px,100% - 36px);margin:0 auto;position:relative;z-index:2}
 
-.scroll-beam{position:fixed;top:0;left:0;height:2px;width:0;z-index:80;pointer-events:none;
+.scroll-beam{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;z-index:80;pointer-events:none;
   background:linear-gradient(90deg,var(--gold),var(--amber),var(--rose));box-shadow:0 0 14px var(--gold)}
 
 #spaceCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -113,11 +113,11 @@ nav.top.scrolled::before,nav.top.menu-open::before{content:"";position:absolute;
 /* =========================================================================
    HERO — INTERSTELLAR 3D RAYMARCHED BLACK HOLE «GARGANTUA»
    ========================================================================= */
-.hero{position:relative;height:100svh;height:100dvh;min-height:560px;max-height:1100px;overflow:hidden;z-index:2;isolation:isolate;
+.hero{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;z-index:2;isolation:isolate;
   display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-#heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#heroGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 .hero-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,4,15,.46) 0,rgba(6,4,15,.08) 24%,transparent 68%,rgba(6,4,15,.72) 90%,var(--bg) 100%)}
+  background:linear-gradient(180deg,rgba(6,4,15,.46) 0,rgba(6,4,15,.08) 24%,transparent 68%,rgba(6,4,15,.62) 88%,rgba(6,4,15,0) 100%)}
 .hero-title-wrap{position:relative;z-index:3;margin-top:clamp(62px,7.2vh,92px);text-align:center;padding:0 20px;will-change:transform,opacity}
 .hero-title{font-weight:900;font-size:clamp(48px,7.4vw,108px);line-height:1;letter-spacing:.34em;text-indent:.34em;
   color:#ffffff;text-shadow:0 0 44px rgba(255,196,130,.32),0 10px 44px rgba(6,4,15,.85);
@@ -425,7 +425,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 
 /* LEVEL 04 — COSMIC RING PORTAL: 16:9 -> 9:16 (Counter-rotating rings!) */
 .morph-sec{margin-top:114px;padding:90px 0;position:relative;overflow:hidden;
-  background:radial-gradient(60% 85% at 50% 50%,rgba(244,114,182,.14),rgba(129,140,248,.07) 44%,rgba(6,4,15,0) 78%)}
+  background:radial-gradient(62% 44% at 50% 50%,rgba(244,114,182,.15),rgba(129,140,248,.07) 50%,rgba(6,4,15,0) 84%)}
 .morph-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:38px;align-items:center}
 .morph-side{display:flex;flex-direction:column;gap:12px}
 .morph-side.r{text-align:right;align-items:flex-end}
@@ -433,7 +433,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
 .m-pill{font:500 10.5px var(--mono);letter-spacing:.1em;padding:7px 12px;border-radius:4px;border:1px solid var(--line2);color:var(--dim);background:rgba(12,9,28,.86);transition:.3s;white-space:nowrap}
 .m-pill.on-w{border-color:var(--gold);color:var(--gold);box-shadow:0 0 24px -6px rgba(255,208,147,.55)}
 .m-pill.on-v{border-color:var(--rose);color:var(--rose);box-shadow:0 0 24px -6px rgba(244,114,182,.65)}
-.morph-stage{width:330px;height:280px;display:grid;place-items:center;position:relative}
+.morph-stage{width:330px;height:280px;display:grid;place-items:center;position:relative;contain:layout size}
 .morph-ring{position:absolute;width:274px;height:274px;border-radius:50%;
   border:1.5px solid rgba(255,208,147,.26);border-top-color:var(--rose);border-right-color:var(--gold);
   box-shadow:0 0 42px rgba(244,114,182,.22),inset 0 0 42px rgba(244,114,182,.12);pointer-events:none;
@@ -473,8 +473,8 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
   border:1px dashed rgba(255,208,147,.26);transform:translateY(38px) rotate(-4deg);pointer-events:none;z-index:10}
 @keyframes orbitPulse{0%,100%{opacity:.72}50%{opacity:1}}
 
-.orbit-planet-box{position:absolute;width:clamp(250px,30vw,420px);aspect-ratio:1;z-index:50;pointer-events:none;
-  transform:translateY(-64px);display:grid;place-items:center;filter:drop-shadow(0 0 64px rgba(244,114,182,.42))}
+.orbit-planet-box{position:absolute;width:clamp(330px,39.6vw,554px);aspect-ratio:1;z-index:50;pointer-events:none;
+  transform:translateY(-64px);display:grid;place-items:center}
 #reelsPlanetGL{width:100%;height:100%}
 
 .orb-card{position:absolute;left:50%;top:50%;width:clamp(158px,15.5vw,210px);border-radius:16px;overflow:hidden;
@@ -561,7 +561,7 @@ h2{font-weight:900;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-h
    ========================================================================= */
 .finale-arch{margin-top:116px;position:relative;min-height:690px;overflow:hidden;
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-#archGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#archGL{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 240px);mask-image:linear-gradient(180deg,transparent 0,#000 240px)}
 .arch-fade-top{position:absolute;top:0;left:0;right:0;height:180px;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,var(--bg) 0%,rgba(6,4,15,.85) 38%,transparent 100%)}
 .arch-rim{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
@@ -605,7 +605,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
 .m-spin{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
 .m-spin::after{content:"";width:32px;height:32px;border-radius:50%;border:2.5px solid rgba(255,255,255,.18);border-top-color:var(--gold);animation:spin .8s linear infinite}
 
-.reveal{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .7s,transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .7s,transform .75s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
 @media (hover:none){
@@ -637,14 +637,24 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   /* Clean 1-screen mobile 3D Orbit (rotates on scroll AND swipe, ZERO sticky cutoff!) */
   .orbit-scroll{height:auto;margin-top:6px}
   .orbit-sticky{position:static;height:auto;min-height:0;max-height:none;padding:0;overflow:visible}
-  .orbit-arena{height:396px;flex:none;width:100%;overflow:visible}
-  .orbit-planet-box{width:240px;transform:translateY(-92px)}
-  .orbit-track{height:164px;transform:translateY(32px) rotate(-4deg)}
-  .orbit-track-2{height:124px;transform:translateY(32px) rotate(-4deg)}
-  .orb-card{width:160px;border-radius:14px}
+  .orbit-arena{height:430px;flex:none;width:100%;overflow:visible}
+  .orbit-planet-box{width:330px;transform:translateY(-92px)}
+  .orbit-track{width:108vw;height:150px;transform:translateY(62px) rotate(-4deg)}
+  .orbit-track-2{width:84vw;height:108px;transform:translateY(62px) rotate(-4deg)}
+  .orb-card{width:min(140px,36vw);border-radius:14px}
   .orb-dots{display:flex}
   .orb-hint-desk{display:none}
   .orb-hint-mob{display:block}
+}
+/* Touch/tablet perf: no live backdrop blur, no full-screen grain layer, no box-shadow animations = buttery iOS scroll */
+@media (max-width:1020px){
+  nav.top.scrolled,nav.top.menu-open{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,4,15,.97)}
+  .orbit-hud,.stats,.btn-ghost,.w-rail,.touch-play,.modal{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .orbit-hud{background:rgba(12,8,28,.97)}
+  .grain{display:none}
+  .btn-solid,.btn-big{animation:none}
+  .card{will-change:auto}
+  .orbit-track{animation:none}
 }
 @media (max-width:760px){
   .hide-mob{display:none}
@@ -728,9 +738,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   .mode-sw{width:100%;display:grid;grid-template-columns:1fr 1fr}
   .mode-sw button{min-height:40px;font-size:13px}
 
-  .orbit-arena{height:386px}
-  .orbit-planet-box{width:232px;transform:translateY(-88px)}
-  .orb-card{width:156px}
+  .orbit-arena{height:430px}
   .orbit-hud{width:calc(100% - 28px);flex-direction:column;align-items:stretch;padding:11px 13px;gap:9px}
   .oh-meta{flex-wrap:wrap;font-size:10px}
   .oh-title{white-space:normal;line-height:1.25;font-size:14.5px}
@@ -1066,21 +1074,8 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
 </section>
 
 <!-- LEVEL 07 · FINALE 3D ROTATING EXOPLANET SUNRISE -->
-<section class="finale-arch reveal" id="finaleArch">
+<section class="finale-arch" id="finaleArch">
   <canvas id="archGL"></canvas>
-  <div class="arch-fade-top"></div>
-  <svg class="arch-rim" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="rimArc" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#ffd093" stop-opacity="0"/>
-        <stop offset="28%" stop-color="#ffd093" stop-opacity=".32"/>
-        <stop offset="50%" stop-color="#f472b6" stop-opacity=".42"/>
-        <stop offset="72%" stop-color="#ffd093" stop-opacity=".32"/>
-        <stop offset="100%" stop-color="#ffd093" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <path d="M40,290 C280,105 1160,105 1400,290" fill="none" stroke="url(#rimArc)" stroke-width="1.5"/>
-  </svg>
   <div class="arch-scrim"></div>
   <div class="arch-content">
     <div class="kick">HAVE A PROJECT? MESSAGE ME</div>
@@ -1115,7 +1110,7 @@ footer{position:relative;z-index:4;background:rgba(6,4,15,.96);border-top:1px so
   </div>
 </div>
 
-<script src="data.js?v=15"></script>
+<script src="data.js?v=16"></script>
 <script>
 const HOR = window.WORKS_HOR, VER = window.WORKS_VER, ALL = [...HOR, ...VER];
 const BY_ID = Object.fromEntries(ALL.map(w => [w.id, w]));
@@ -1138,6 +1133,10 @@ function nb(s){
 const fmt = s => (s != null && !isNaN(s)) ? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0') : '';
 const fmtTc = s => (s != null && !isNaN(s)) ? String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0') : '00:00';
 const isFinePtr = matchMedia('(pointer:fine)').matches;
+const isTouchDev = !isFinePtr;
+let lastScrollT = 0;
+addEventListener('scroll', () => { lastScrollT = performance.now(); }, {passive:true});
+const narrow = () => innerWidth <= 1020;
 
 /* =========================================================================
    0. MOBILE COSMIC DRAWER MENU
@@ -1325,9 +1324,11 @@ float fbm3(vec3 p){
 vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 
 void main(){
-  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y) * 2.0;
+  // Content shrunk inside the canvas + soft fade to ZERO before the canvas edge = no square frame ever
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y) * 2.0 * 1.32;
   float R = 0.66;
   float d = length(p);
+  float boxFade = 1.0 - smoothstep(1.02, 1.28, d);
 
   // Gently wobbling tilted planetary ring with travelling golden-rose shimmer waves!
   float a = -0.22 + sin(u_time * 0.55) * 0.045;
@@ -1337,7 +1338,7 @@ void main(){
   float ringBand = smoothstep(0.75, 0.79, rrad) * (1.0 - smoothstep(0.95, 1.0, rrad));
   float ringDet = 0.52 + 0.48 * sin(rrad * 88.0 - u_time * 3.0) * (0.72 + 0.28 * sin(rang * 3.0 - u_time * 1.8));
   vec3 ringCol = mix(vec3(0.98, 0.44, 0.74), vec3(1.0, 0.85, 0.62), smoothstep(0.77, 0.96, rrad));
-  float ringA = ringBand * ringDet * 0.82;
+  float ringA = ringBand * ringDet * 0.82 * boxFade;
 
   vec3 col = vec3(0.0);
   float alpha = 0.0;
@@ -1347,7 +1348,7 @@ void main(){
     alpha = max(alpha, ringA);
   }
 
-  float outGlow = exp(-max(0.0, d - R) * 6.0) * 0.72;
+  float outGlow = exp(-max(0.0, d - R) * 5.2) * 0.78 * boxFade;
   col += vec3(0.96, 0.44, 0.72) * outGlow;
   alpha = max(alpha, outGlow * 0.92);
 
@@ -1497,8 +1498,8 @@ void main(){
     col += roseHaze * exp(-h * 10.0) * 0.48;
     col += vec3(1.0, 0.84, 0.60) * exp(-sunD * 5.2) * 0.85;
     col += vec3(1.0, 0.96, 0.86) * exp(-sunD * 26.0) * 1.0;
-    float fl = exp(-abs(p.y - sunPos.y) * 155.0) * exp(-abs(p.x - sunPos.x) * 1.8);
-    col += vec3(1.0, 0.82, 0.58) * fl * 0.65;
+    float fl = exp(-abs(p.y - sunPos.y) * 155.0) * exp(-abs(p.x - sunPos.x) * 4.2);
+    col += vec3(1.0, 0.82, 0.58) * fl * 0.45;
   }
 
   col = aces(col * 1.12);
@@ -1506,7 +1507,7 @@ void main(){
 }
 `;
 
-function initShader(canvasId, fsSrc, isVisibleFn, useMouse, alphaBg){
+function initShader(canvasId, fsSrc, isVisibleFn, useMouse, alphaBg, dprMob = 1.25){
   const cv = document.getElementById(canvasId);
   if (!cv) return false;
   const gl = cv.getContext('webgl', {alpha: !!alphaBg, premultipliedAlpha: false, antialias: false, powerPreference:'high-performance'});
@@ -1535,16 +1536,26 @@ function initShader(canvasId, fsSrc, isVisibleFn, useMouse, alphaBg){
       tmy = (e.clientY / Math.max(1, innerHeight) - 0.5) * 2;
     }, {passive:true});
   }
+  // Cached CSS size via ResizeObserver: zero forced layout per frame (was 3 layout reads/frame = scroll jank on iOS)
+  let cssW = cv.clientWidth, cssH = cv.clientHeight, frameN = 0;
+  if (window.ResizeObserver){
+    new ResizeObserver(es => { const r = es[0].contentRect; cssW = r.width; cssH = r.height; }).observe(cv);
+  } else {
+    addEventListener('resize', () => { cssW = cv.clientWidth; cssH = cv.clientHeight; });
+  }
   function resize(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = Math.max(1, Math.floor(cv.clientWidth * dpr));
-    const h = Math.max(1, Math.floor(cv.clientHeight * dpr));
+    const dpr = narrow() ? Math.min(window.devicePixelRatio || 1, dprMob) : Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.max(1, Math.floor(cssW * dpr));
+    const h = Math.max(1, Math.floor(cssH * dpr));
     if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
   }
-  resize(); addEventListener('resize', resize);
+  resize();
   const t0 = performance.now();
   function draw(){
-    if (!document.hidden && isVisibleFn()){
+    frameN++;
+    // While finger-scrolling on a phone, render shaders every other frame so the GPU leaves room for silky native scroll
+    const scrollingMob = isTouchDev && (performance.now() - lastScrollT < 160);
+    if (!document.hidden && isVisibleFn() && !(scrollingMob && (frameN & 1))){
       resize();
       mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
       gl.useProgram(pr);
@@ -1560,24 +1571,21 @@ function initShader(canvasId, fsSrc, isVisibleFn, useMouse, alphaBg){
   return true;
 }
 
-const heroOk = initShader('heroGL', HERO_FS, () => scrollY < innerHeight * 1.15, true, false);
+const heroOk = initShader('heroGL', HERO_FS, () => scrollY < innerHeight * 1.15, true, false, 1.25);
 if (!heroOk){ document.getElementById('hero').style.background = 'radial-gradient(ellipse 52% 22% at 50% 56%, rgba(255,176,116,.55), rgba(244,114,182,.25) 38%, #06040f 75%)'; }
 
 const orbitEl = document.getElementById('orbitScroll');
-const reelsPlanetOk = initShader('reelsPlanetGL', REELS_PLANET_FS, () => {
-  if (orbitEl.classList.contains('hide')) return false;
-  const r = orbitEl.getBoundingClientRect();
-  return r.top < innerHeight + 240 && r.bottom > -240;
-}, false, true);
+let orbitNear = false;
+new IntersectionObserver(es => { orbitNear = es[0].isIntersecting; }, {rootMargin:'240px 0px'}).observe(orbitEl);
+const reelsPlanetOk = initShader('reelsPlanetGL', REELS_PLANET_FS, () => orbitNear && !orbitEl.classList.contains('hide'), false, true, 1.6);
 if (!reelsPlanetOk){
   document.querySelector('.orbit-planet-box').innerHTML = '<div class="p-sphere rose" style="width:200px;height:200px"></div>';
 }
 
 const finaleEl = document.getElementById('finaleArch');
-const archOk = initShader('archGL', ARCH_FS, () => {
-  const r = finaleEl.getBoundingClientRect();
-  return r.top < innerHeight + 220 && r.bottom > -220;
-}, false, false);
+let finaleNear = false;
+new IntersectionObserver(es => { finaleNear = es[0].isIntersecting; }, {rootMargin:'220px 0px'}).observe(finaleEl);
+const archOk = initShader('archGL', ARCH_FS, () => finaleNear, false, false, 1.1);
 if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, rgba(255,176,108,.45), rgba(129,140,248,.18) 45%, #06040f 85%)'; }
 
 /* =========================================================================
@@ -1585,7 +1593,7 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
    ========================================================================= */
 (function initSpace(){
   const cv = document.getElementById('spaceCanvas'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, stars = [], orbs = [], dust = [], meteors = [], lastY = scrollY, warp = 0, t = 0;
+  let W = 0, H = 0, stars = [], orbs = [], dust = [], meteors = [], lastY = scrollY, warp = 0, t = 0, cleared = true;
   let mx = 0, my = 0, tmx = 0, tmy = 0, pmx = -999, pmy = -999;
 
   function resetStar(s, far){
@@ -1595,7 +1603,11 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
     s.pz = s.z; s.r = 0.55 + Math.random() * 1.25;
     s.c = ['#ffffff','#ffe6c7','#fbcfe8','#c7d2fe'][Math.floor(Math.random()*4)];
   }
+  let lastRW = -1, lastRH = -1;
   function resize(){
+    // iOS toolbar collapse only nudges the height: never reallocate the canvas for that (was a flash + jank)
+    if (lastRW === innerWidth && Math.abs(lastRH - innerHeight) < 200) return;
+    lastRW = innerWidth; lastRH = innerHeight;
     const dpr = innerWidth < 760 ? 1.0 : Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
@@ -1606,6 +1618,16 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
       vy: -0.18 - Math.random() * 0.22, ph: i * 1.5,
       col: i % 3 === 0 ? 'rgba(255,176,108,0.11)' : (i % 3 === 1 ? 'rgba(244,114,182,0.10)' : 'rgba(129,140,248,0.09)')
     }));
+    // Pre-rendered nebula sprites (no gradient allocation every frame)
+    orbs.forEach(o => {
+      const s = document.createElement('canvas'); const sz = Math.ceil(o.r * 2);
+      s.width = s.height = sz;
+      const sc = s.getContext('2d');
+      const g = sc.createRadialGradient(sz / 2, sz / 2, 1, sz / 2, sz / 2, sz / 2);
+      g.addColorStop(0, o.col); g.addColorStop(1, 'rgba(6,4,15,0)');
+      sc.fillStyle = g; sc.fillRect(0, 0, sz, sz);
+      o.spr = s;
+    });
   }
   resize(); addEventListener('resize', resize);
 
@@ -1639,28 +1661,27 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
       warp *= 0.9;
 
       if (scrollY < H * 1.15){
-        pTitle.style.transform = `translate3d(0,${(scrollY * 0.34).toFixed(1)}px,0)`;
-        pTitle.style.opacity = Math.max(0, 1 - scrollY / (H * 0.58)).toFixed(3);
+        // Touch: opacity-only fade (JS-driven translate lags behind the iOS compositor scroll and looks jittery)
+        if (isFinePtr) pTitle.style.transform = `translate3d(0,${(scrollY * 0.34).toFixed(1)}px,0)`;
+        pTitle.style.opacity = Math.max(0, 1 - scrollY / (H * 0.62)).toFixed(3);
       }
-      if (heroMon){
-        if (W > 1020 && isFinePtr){
-          heroMon.style.transform = `rotateY(${(mx * -2.2).toFixed(2)}deg) rotateX(${(my * 1.6).toFixed(2)}deg)`;
-        } else {
-          // Subtle living 3D cinema float on mobile!
-          heroMon.style.transform = `rotateY(${(Math.sin(t * 0.9) * 1.6).toFixed(2)}deg) rotateX(${(Math.cos(t * 0.7) * 1.1).toFixed(2)}deg)`;
-        }
+      if (heroMon && W > 1020 && isFinePtr){
+        heroMon.style.transform = `rotateY(${(mx * -2.2).toFixed(2)}deg) rotateX(${(my * 1.6).toFixed(2)}deg)`;
       }
 
-      if (scrollY > H * 0.35){
+      // Stars fade in gradually with scroll (no sudden pop, no seam under the hero)
+      const fadeIn = Math.min(1, Math.max(0, (scrollY - H * 0.15) / (H * 0.55)));
+      if (fadeIn > 0.002){
+        cleared = false;
+        ctx.globalAlpha = 1;
         ctx.fillStyle = '#06040f';
         ctx.fillRect(0, 0, W, H);
+        ctx.globalAlpha = fadeIn;
 
         for (const o of orbs){
           o.y += o.vy; if (o.y < -o.r * 2) o.y = H + o.r * 2;
           const ox = o.x + Math.sin(t + o.ph) * 22 - mx * 12;
-          const og = ctx.createRadialGradient(ox, o.y, 1, ox, o.y, o.r);
-          og.addColorStop(0, o.col); og.addColorStop(1, 'rgba(6,4,15,0)');
-          ctx.fillStyle = og; ctx.beginPath(); ctx.arc(ox, o.y, o.r, 0, 6.283); ctx.fill();
+          ctx.drawImage(o.spr, ox - o.r, o.y - o.r);
         }
 
         if (meteors.length < 1 && Math.random() < 0.008){
@@ -1686,7 +1707,7 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
           const sx = cx0 + (s.x / s.z) * fov, sy2 = cy0 + (s.y / s.z) * fov;
           if (sx < -30 || sx > W + 30 || sy2 < -30 || sy2 > H + 30){ resetStar(s, true); continue; }
           const depth = Math.max(0, Math.min(1, 1 - s.z / (W * 1.35)));
-          ctx.globalAlpha = 0.18 + depth * 0.74;
+          ctx.globalAlpha = (0.18 + depth * 0.74) * fadeIn;
           if (warp > 2.2){
             const px = cx0 + (s.x / Math.min(s.pz + warp * 1.5, W * 2)) * fov;
             const py = cy0 + (s.y / Math.min(s.pz + warp * 1.5, W * 2)) * fov;
@@ -1707,7 +1728,7 @@ if (!archOk){ finaleEl.style.background = 'radial-gradient(90% 60% at 50% 88%, r
           ctx.beginPath(); ctx.arc(d.x, d.y, d.r * d.life, 0, 6.283); ctx.fill();
         }
         ctx.globalAlpha = 1;
-      }
+      } else if (!cleared){ ctx.clearRect(0, 0, W, H); cleared = true; }
     }
     requestAnimationFrame(frame);
   }
@@ -1778,7 +1799,7 @@ WORLDS.forEach((w, i) => {
   wMobTabs.appendChild(mtb);
 
   const sl = document.createElement('div'); sl.className = 'vf-slide';
-  sl.innerHTML = `<img loading="lazy" src="${w.poster}" alt="">`;
+  sl.innerHTML = `<img loading="lazy" decoding="async" src="${w.poster}" alt="">`;
   vfStage.appendChild(sl);
 });
 const wItems = [...wList.children], wMobBtns = [...wMobTabs.children], wSlides = [...vfStage.querySelectorAll('.vf-slide')];
@@ -1897,7 +1918,7 @@ function makeCard(w, spanCls, listRef, idx){
   const badge = w.badge ? `<span class="c-badge">${w.badge}</span>` : '';
   const vidHtml = isFinePtr ? `<video muted loop playsinline preload="none" src="${w.src}"></video>` : '';
   d.innerHTML = `<div class="card-media">
-      <img loading="lazy" src="${w.poster}" alt="">
+      <img loading="lazy" decoding="async" src="${w.poster}" alt="">
       ${vidHtml}
       <div class="play-hover"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></i></div>
       <span class="touch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
@@ -1967,7 +1988,7 @@ const orbDotsEl = document.getElementById('orbDots');
 const ohIdx = document.getElementById('ohIdx'), ohNiche = document.getElementById('ohNiche'), ohDur = document.getElementById('ohDur'), ohTitle = document.getElementById('ohTitle');
 const ohWatch = document.getElementById('ohWatch');
 let verList = [...VER], orbNodes = [], scrollOrbitAng = 0, manualOrbitAng = 0, curOrbitAng = 0, frontIdx = -1;
-let reelsMode = 'orbit', orbitDirty = true, mobOrbitTouched = false;
+let reelsMode = 'orbit', orbitDirty = true, mobOrbitTouched = false, arenaW = 0;
 
 function focusOrbitIndex(i){
   const step = (Math.PI * 2) / Math.max(1, verList.length);
@@ -1994,7 +2015,7 @@ function buildOrbit(list){
     el.className = 'orb-card';
     const vidHtml = isFinePtr ? `<video muted loop playsinline preload="none" src="${w.src}"></video>` : '';
     el.innerHTML = `<div class="orb-media">
-      <img loading="eager" src="${w.poster}" alt="">
+      <img loading="eager" decoding="async" src="${w.poster}" alt="">
       ${vidHtml}
       <div class="orb-play"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></i></div>
       <span class="touch-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
@@ -2080,11 +2101,10 @@ orbitArena.addEventListener('touchmove', e => {
     tLock = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'h' : 'v';
   }
   if (tLock === 'h'){
-    e.preventDefault();
     dragging = true; dragMoved = true; mobOrbitTouched = true; tLastDx = dx; orbitDirty = true;
     manualOrbitAng = tStartAng + dx * 0.0095;
   }
-}, {passive:false});
+}, {passive:true});
 function endTouchSwipe(){
   if (tLock === 'h'){
     const step = (Math.PI * 2) / Math.max(1, verList.length);
@@ -2119,13 +2139,12 @@ VER_TABS.forEach((t, i) => {
 });
 bindDockFades('verDockShell', 'verTabs');
 
-addEventListener('resize', () => { orbitDirty = true; });
+addEventListener('resize', () => { orbitDirty = true; arenaW = 0; });
 
 // Living GPU-compositor 3D Orbit loop (smooth orbital rotation + subtle zero-G satellite float when visible!)
 (function animOrbit(now){
   if (!document.hidden && reelsMode === 'orbit' && orbNodes.length){
-    const ar = orbitEl.getBoundingClientRect();
-    const inView = ar.top < innerHeight + 120 && ar.bottom > -120;
+    const inView = orbitNear;
     if (inView || orbitDirty){
       const n = orbNodes.length;
       const step = (Math.PI * 2) / n;
@@ -2135,9 +2154,11 @@ addEventListener('resize', () => { orbitDirty = true; });
       curOrbitAng = Math.abs(delta) < 0.0008 && !dragging ? targetAng : curOrbitAng + delta * (dragging ? 0.30 : 0.14);
       if (curOrbitAng === targetAng && !dragging) orbitDirty = false;
 
-      const W = orbitArena.clientWidth || innerWidth;
+      if (!arenaW) arenaW = orbitArena.clientWidth || innerWidth;
+      const W = arenaW;
       const isMob = innerWidth <= 1020;
-      const rx = Math.min(520, W * (isMob ? 0.43 : 0.41));
+      // Mobile: wide orbit so neighbour Reels keep a clean gap from the front one (like desktop), far ones slide off-screen
+      const rx = isMob ? W * 0.505 : Math.min(520, W * 0.41);
       const ft = (now || 0) * 0.0018;
 
       let bestI = 0, bestZ = -9;
@@ -2146,19 +2167,20 @@ addEventListener('resize', () => { orbitDirty = true; });
         const z = Math.cos(ang);
         if (z > bestZ){ bestZ = z; bestI = i; }
         const x = Math.sin(ang) * rx;
-        const bob = Math.sin(ft + i * 1.15) * (isMob ? 4.5 : 3.5);
-        const y = (isMob ? 32 : 34) + z * (isMob ? 18 : 52) - Math.sin(ang) * (isMob ? 6 : 20) + bob;
+        const bob = Math.sin(ft + i * 1.15) * 3.5;
+        const y = isMob ? (40 + z * 26 - Math.sin(ang) * 8 + bob) : (34 + z * 52 - Math.sin(ang) * 20 + bob);
         const depth = (z + 1) * 0.5;
-        const sc = (isMob ? 0.56 : 0.54) + (isMob ? 0.44 : 0.46) * depth;
+        const sc = isMob ? (0.50 + 0.36 * depth + 0.14 * Math.pow(Math.max(0, z), 6)) : (0.54 + 0.46 * depth);
         const dimOverlay = (1 - Math.pow(depth, 0.85)) * 0.62;
         const farOp = z < -0.25 ? Math.max(0, (z + 0.78) / 0.53) : 1;
         const tiltY = -Math.sin(ang) * (isMob ? 20 : 26);
         const zi = Math.round(50 + z * 44);
         const nd = orbNodes[i];
-        nd.el.style.zIndex = zi;
-        nd.el.style.opacity = farOp.toFixed(3);
-        nd.el.style.pointerEvents = farOp < 0.15 ? 'none' : 'auto';
-        nd.el.style.setProperty('--dim', dimOverlay.toFixed(3));
+        if (nd.zi !== zi){ nd.zi = zi; nd.el.style.zIndex = zi; }
+        const opS = farOp.toFixed(2);
+        if (nd.op !== opS){ nd.op = opS; nd.el.style.opacity = opS; nd.el.style.pointerEvents = farOp < 0.15 ? 'none' : 'auto'; }
+        const dimS = dimOverlay.toFixed(2);
+        if (nd.dm !== dimS){ nd.dm = dimS; nd.el.style.setProperty('--dim', dimS); }
         nd.el.style.transform = `translate3d(-50%,-50%,0) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1000px) rotateY(${tiltY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
       }
 
@@ -2183,10 +2205,11 @@ addEventListener('resize', () => { orbitDirty = true; });
 function onScroll(){
   const maxS = document.documentElement.scrollHeight - innerHeight;
   const p = maxS > 0 ? Math.min(1, Math.max(0, scrollY / maxS)) : 0;
-  scrollBeam.style.width = (p * 100).toFixed(2) + '%';
+  scrollBeam.style.transform = `scaleX(${p.toFixed(4)})`;
   topNav.classList.toggle('scrolled', scrollY > 50);
 
   let activeDot = 0;
+  if (innerWidth > 1100)
   for (let i = 0; i < orbDots.length; i++){
     const sec = document.getElementById(orbDots[i].id);
     if (sec && sec.getBoundingClientRect().top <= innerHeight * 0.45) activeDot = i;
@@ -2209,8 +2232,9 @@ function onScroll(){
   const ease = rawEase < 0.08 ? 0 : (rawEase > 0.88 ? 1 : rawEase);
   const scaleM = innerWidth < 760 ? 0.84 : 1.0;
   const fw = (272 - (272 - 128) * ease) * scaleM, fh = (153 + (228 - 153) * ease) * scaleM;
-  morphFrame.style.width = fw.toFixed(1) + 'px';
-  morphFrame.style.height = fh.toFixed(1) + 'px';
+  const fwS = fw.toFixed(1) + 'px', fhS = fh.toFixed(1) + 'px';
+  if (morphFrame.style.width !== fwS) morphFrame.style.width = fwS;
+  if (morphFrame.style.height !== fhS) morphFrame.style.height = fhS;
   morphFrame.style.borderColor = ease > 0.5 ? '#f472b6' : '#ffd093';
   const rw = ease === 0 ? 1920 : (ease === 1 ? 1080 : Math.round(1920 - (1920 - 1080) * ease));
   const rh = ease === 0 ? 1080 : (ease === 1 ? 1920 : Math.round(1080 + (1920 - 1080) * ease));
@@ -2236,7 +2260,12 @@ function onScroll(){
     }
   }
 }
-addEventListener('scroll', onScroll, {passive:true});
+let scrollQueued = false;
+addEventListener('scroll', () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { scrollQueued = false; onScroll(); });
+}, {passive:true});
 
 drawHor('all');
 buildOrbit(VER);
@@ -2246,7 +2275,7 @@ onScroll();
 const spEl = document.getElementById('speakers');
 SPEAKERS.forEach(([k, n, l]) => {
   const d = document.createElement('div'); d.className = 'sp';
-  d.innerHTML = `<div class="ring"><img loading="lazy" src="${PFX}media/sp/${k}.jpg" alt="${n}"></div><span class="lab">${l}</span><span class="nm">${n}</span>`;
+  d.innerHTML = `<div class="ring"><img loading="lazy" decoding="async" src="${PFX}media/sp/${k}.jpg" alt="${n}"></div><span class="lab">${l}</span><span class="nm">${n}</span>`;
   spEl.appendChild(d);
 });
 const niEl = document.getElementById('niches');
